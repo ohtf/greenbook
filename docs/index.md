@@ -4,7 +4,7 @@
 
 The UK childhood immunisation schedule - [Green Book](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) Chapter 11 - is published as human-readable PDFs. As of 2026 there is **no computable version**: every digital system that needs the schedule re-implements it by hand from the PDF, a lossy and error-prone derivative.
 
-greenbook is a proof-of-concept for the other way round: a **computable, versioned schedule** as the upstream source of truth, and an **evaluation engine** that takes a patient's FHIR vaccination history and answers - honestly - whether they are up to date for their age.
+greenbook is a proof-of-concept for the other way round: a **computable, versioned schedule** as the upstream source of truth, and an **evaluation engine** that takes a patient's FHIR vaccination history and reports whether they are up to date for their age.
 
 [:octicons-arrow-right-24: What the Green Book is](green-book/what-it-is.md) ·
 [:octicons-arrow-right-24: Why a computable version](green-book/why-computable.md) ·

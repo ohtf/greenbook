@@ -70,7 +70,7 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 - A **Schedule** contains many **Series**; each **Series** has an ordered set of **Doses**.
 - A **Series** references exactly one **Product class** (for conformance) and one or more **Antigens** (for coverage).
 - A **Product class** groups one or more **Products**; a **Product** covers one or more **Antigens**.
-- A **Product class** may serve more than one **Series** — e.g. `MMR` maps to both the MMR first-dose and MMR second-dose series.
+- A **Product class** may serve more than one **Series** - e.g. `MMR` maps to both the MMR first-dose and MMR second-dose series.
 - A **Recorded dose** is matched to at most one **Series** by **Product class**; if none matches, it is an **Unmatched dose**.
 - **Conformance** is determined per **Series**; **Coverage** is determined per **Antigen**.
 - In historical evaluation, each expected **Dose** is selected from the **Schedule version** in force when that dose first became due for the **Patient**. Future not-yet-due doses are projected from the version in force on the evaluation date.
@@ -79,25 +79,25 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 
 > **Dev:** "A child got one Infanrix Hexa dose. That product covers Hib, so does it count toward the Hib/MenC booster **series**?"
 
-> **Clinical informaticist:** "No. For **conformance** we match by **product class**, not **antigen**. Infanrix Hexa is class `6-in-1`, so it only counts toward the `6in1-primary` series. The Hib/MenC booster is class `Hib/MenC` — only a Menitorix dose conforms there."
+> **Clinical informaticist:** "No. For **conformance** we match by **product class**, not **antigen**. Infanrix Hexa is class `6-in-1`, so it only counts toward the `6in1-primary` series. The Hib/MenC booster is class `Hib/MenC` - only a Menitorix dose conforms there."
 
 > **Dev:** "But the child *is* protected against Hib after that dose?"
 
-> **Clinical informaticist:** "Right — that's **coverage**, a separate question answered over **antigens**. Hib coverage is satisfied; Hib/MenC booster conformance is not. Two questions, two answers."
+> **Clinical informaticist:** "Right - that's **coverage**, a separate question answered over **antigens**. Hib coverage is satisfied; Hib/MenC booster conformance is not. Two questions, two answers."
 
 > **Dev:** "And if they were given a 5-in-1 dose, which has no class in the 2026 schedule?"
 
-> **Clinical informaticist:** "Against that **schedule version** it's an **unmatched dose** — it conforms to nothing here. Under **historical versioning** it would conform if the dose slot it filled was due under a schedule version that asked for 5-in-1."
+> **Clinical informaticist:** "Against that **schedule version** it's an **unmatched dose** - it conforms to nothing here. Under **historical versioning** it would conform if the dose slot it filled was due under a schedule version that asked for 5-in-1."
 
-> **Dev:** "Last one — `MMR` is one **product class** but there are two MMR **series**, first and second dose?"
+> **Dev:** "Last one - `MMR` is one **product class** but there are two MMR **series**, first and second dose?"
 
-> **Clinical informaticist:** "Yes. One class can serve several series; the **doses** and their ages distinguish them. Series is the programme unit; product class is the conformance key — don't conflate them."
+> **Clinical informaticist:** "Yes. One class can serve several series; the **doses** and their ages distinguish them. Series is the programme unit; product class is the conformance key - don't conflate them."
 
 ## Flagged ambiguities
 
 - **"coverage"** was originally used broadly ("comparing coverage… two different levels"). It is now reserved strictly for the **antigen / disease** view. The schedule-adherence sense is **Conformance**. See [conformance vs coverage](./conformance-vs-coverage.md).
-- **"matching"** meant *antigen overlap* in the POC; it now means **product-class** matching for conformance. Antigen overlap is retained but only feeds **Coverage** — do not call it "matching".
+- **"matching"** meant *antigen overlap* in the POC; it now means **product-class** matching for conformance. Antigen overlap is retained but only feeds **Coverage** - do not call it "matching".
 - **"fully vaccinated"** was overloaded: "all applicable series `Complete`" versus "up-to-date for age". **Resolved**: the two senses are reported separately. **Up-to-date for age** is the headline age-relative status (`OverallStatus`); **Fully vaccinated** is retained as a strict, age-independent flag. A "fully immunised for life stage" status was considered and rejected as an unstable moving target. The loose clinical phrase "fully vaccinated" is therefore never the headline term here.
 - **"dose"** spans *expected* dose (defined in a series) and *recorded* dose (administered, in the record). Qualify which is meant; use **Recorded dose** / **Valid dose** for the administered side.
 - **Series vs product class** are 1:1 in the current GB data, which invites conflation. They are distinct: a series is the authoring/programme unit; a product class is the conformance key. `MMR` (one class, two series) is the canonical disambiguator.
-- **"Immunisation" vs "Immunization"** — en-GB is the domain spelling and used in our own types; the American `Immunization` is a FHIR wire-format resource name only.
+- **"Immunisation" vs "Immunization"** - en-GB is the domain spelling and used in our own types; the American `Immunization` is a FHIR wire-format resource name only.

@@ -62,7 +62,7 @@ The infant series are still `COMPLETE`, but the series due at 12 months are now 
           ! given before earliest_age ...
 ```
 
-The engine does not call them "invalid" or hide them - they were real clinical events, [labelled honestly](concepts/status-model.md) as outside the standard schedule.
+The engine does not call them "invalid" or hide them - they were real clinical events, [labelled](concepts/status-model.md) as outside the standard schedule.
 
 ## Unmatched doses
 

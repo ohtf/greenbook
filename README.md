@@ -2,11 +2,11 @@
 
 greenbook evaluates a patient's FHIR vaccination history against a computable, versioned representation of the NHS routine childhood immunisation schedule (the [Green Book](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11)), reporting whether they are up-to-date for their age, which doses are missing, and (strictly) whether every dose the schedule defines has been given - per series and in aggregate.
 
-For the UK, the childhood vaccination schedule is currently published as human-readable PDF files that serve as the **primary source of truth**. As of 2026 there is no computable version of the schedule. This prototype is an attempt to explore a proof-of-concept for a **computable schedule format** and **evaluation engine**, with the long-term goal of creating a versioned, computable Green Book that can be maintained in parallel with the human-readable version and eventually replace it as the upstream primary publication and 'source of truth', with downstream PDFs being generated from the computable version rather than the other way around.
+For the UK, the childhood vaccination schedule is currently published as human-readable PDF files that serve as the **primary source of truth**. As of 2026 there is no computable version of the schedule. This prototype explores a **computable schedule format** and **evaluation engine**, with the goal of a versioned, computable Green Book maintained in parallel with the human-readable version, so that downstream PDFs are generated from the computable version rather than the reverse.
 
-### What is the long-term potential of getting this right?
+### Goal
 
-The long-term goal is that vaccination and public health experts could eventually author schedule changes **directly** in a computable format, and all downstream publications - PDFs, websites, and of course clinical digital tools - would be generated from this one 'upstream' and trusted computable source. It would replace the current 'digital paper' workflow where a PDF is published from a Word document and clinical code has to be written as a (potentially inaccurate) reverse-engineered derivative of it.
+The goal is that vaccination and public health experts author schedule changes **directly** in a computable format, and all downstream publications - PDFs, websites, and clinical digital tools - are generated from this one upstream computable source. This replaces the current workflow where a PDF is published from a Word document and clinical code is written as a reverse-engineered derivative of it, which can introduce errors.
 
 ## Repository
 

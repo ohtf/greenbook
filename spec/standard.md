@@ -498,10 +498,10 @@ When the FHIR `Patient.gender` field is `other` or `unknown`, the evaluator trea
 
 Evaluation answers two distinct questions, with two different matching rules. See [conformance vs coverage](./conformance-vs-coverage.md).
 
-- **Schedule conformance** — "did the patient receive the doses the Green Book asked for, at valid ages and intervals?" The Green Book names *products* per appointment, so conformance matches a dose to a series by **product class**, not antigen overlap. This is what determines series completion and overall status below.
-- **Antigen coverage** — "what diseases is the patient protected against?" Computed separately by aggregating the antigens of every product received, independent of series. (Deferred; the data model supports it additively.)
+- **Schedule conformance** - "did the patient receive the doses the Green Book asked for, at valid ages and intervals?" The Green Book names *products* per appointment, so conformance matches a dose to a series by **product class**, not antigen overlap. This is what determines series completion and overall status below.
+- **Antigen coverage** - "what diseases is the patient protected against?" Computed separately by aggregating the antigens of every product received, independent of series. (Deferred; the data model supports it additively.)
 
-Matching by product class is what prevents a 6-in-1 dose — which contains Hib, tetanus, diphtheria and polio — from being incorrectly counted against the Hib/MenC or Td/IPV booster series.
+Matching by product class is what prevents a 6-in-1 dose - which contains Hib, tetanus, diphtheria and polio - from being incorrectly counted against the Hib/MenC or Td/IPV booster series.
 
 ### Dose validity (conformance)
 

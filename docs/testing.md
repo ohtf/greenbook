@@ -43,7 +43,7 @@ The schedule TOML is the source of truth for the evaluator, but if you want the 
 s/download-green-book.sh
 ```
 
-It is idempotent — re-runs skip files already present. Pass `--force` to re-download.
+It is idempotent - re-runs skip files already present. Pass `--force` to re-download.
 
 ## 3. Build the crate
 
@@ -95,10 +95,10 @@ If you omit `--evaluated-at` it defaults to today; the same fixture will give di
 
 The README [Walkthrough](https://github.com/pacharanero/greenbook/blob/main/README.md#walkthrough) is the canonical, annotated tour of the output across several demonstration fixtures. In brief, for this on-schedule infant the salient lines are:
 
-- `Up-to-date status: UP_TO_DATE_FOR_AGE` — the headline, age-relative answer: every dose due so far has been given. Distinct from `Fully vaccinated: no`, the strict "every dose at every age" flag, which is correctly `no` for a 6-month-old.
-- `[COMPLETE   ] 6-in-1 (3/3 due, 3 total) - up to date` — three valid doses, all on or after `earliest_age`.
-- `[PARTIAL    ] MenB (2/2 due, 3 total) - up to date` — dose 3 isn't due until 12 months, so the patient is still up to date despite the series being incomplete.
-- `[NONE       ] MMR (first dose) (0/0 due, 1 total) - up to date` — nothing due yet.
+- `Up-to-date status: UP_TO_DATE_FOR_AGE` - the headline, age-relative answer: every dose due so far has been given. Distinct from `Fully vaccinated: no`, the strict "every dose at every age" flag, which is correctly `no` for a 6-month-old.
+- `[COMPLETE   ] 6-in-1 (3/3 due, 3 total) - up to date` - three valid doses, all on or after `earliest_age`.
+- `[PARTIAL    ] MenB (2/2 due, 3 total) - up to date` - dose 3 isn't due until 12 months, so the patient is still up to date despite the series being incomplete.
+- `[NONE       ] MMR (first dose) (0/0 due, 1 total) - up to date` - nothing due yet.
 
 The booster series (Hib/MenC, Td/IPV) show no doses and no spurious `OUT-OF-SCHEDULE` entries: conformance matches doses to series by **product class**, so a 6-in-1 dose is never dragged into a booster series via shared antigens. See [conformance vs coverage](concepts/conformance-vs-coverage.md) for the conformance-vs-coverage decision behind this.
 
