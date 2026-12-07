@@ -594,4 +594,6 @@ The human-readable verbose report may show the schedule-selection rationale. JSO
 
 Schedule files for historical versions are curated manually, working back from the current schedule using Green Book chapter revisions and JCVI/DoH publications as sources. The change history on the GOV.UK Green Book Chapter 11 page provides a useful skeleton for reconstruction.
 
+Provenance is file-level for v1: one `source_document` and `source_url` per schedule file is sufficient. Historical reconstruction that combines changes from several publications may later need per-series or per-dose citations, but file-level provenance is enough for the initial historical set. Pre-URL-era sources are handled by archiving the source document in this repository and citing that archived copy as the authoritative source.
+
 Likely scope for full historical coverage: approximately 1990 to present, covering roughly 8-12 distinct schedule versions. This is a bounded, tractable curation task.
