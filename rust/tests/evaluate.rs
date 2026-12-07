@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 use chrono::NaiveDate;
 use greenbook::evaluate::{OverallStatus, SeriesCompletionStatus};
 use greenbook::{evaluate, load_product_map, load_schedule, parse_fhir_bundle};

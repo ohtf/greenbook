@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 //! Shared conformance suite: assert the Rust engine reproduces the committed
 //! golden outputs in `conformance/expected/`. Every implementation runs the same
 //! cases against the same goldens (see conformance/README.md), so all stay in

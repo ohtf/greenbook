@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+
 # Download canonical Green Book source PDFs into ./pdf/.
 #
 # Filenames are normalised to:
@@ -52,12 +56,16 @@ for entry in "${DOWNLOADS[@]}"; do
   target="$OUT_DIR/$filename"
 
   if [ -e "$target" ] && [ "$force" -eq 0 ]; then
-    printf 'skip   %s (already present; pass --force to redownload)\n' "$target"
+    printf 'skip   %s (already present; pass --force to redownload)
+' "$target"
     continue
   fi
 
-  printf 'fetch  %s\n' "$url"
-  printf '  ->   %s\n' "$target"
+  printf 'fetch  %s
+' "$url"
+  printf '  ->   %s
+' "$target"
   curl --fail --location --silent --show-error --output "$target" "$url"
-  printf 'ok     %s (%s bytes)\n' "$target" "$(filesize "$target")"
+  printf 'ok     %s (%s bytes)
+' "$target" "$(filesize "$target")"
 done

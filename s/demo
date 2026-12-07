@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+
 # Serve the web demo locally and open it in a browser.
 #
 # The demo embeds its data (no fetch) so it also works straight from file://,

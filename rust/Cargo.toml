@@ -2,9 +2,9 @@
 name = "greenbook"
 version = "0.0.1"
 edition = "2021"
-license = "AGPL-3.0"
+license = "AGPL-3.0-or-later"
 description = "Computable, versioned UK childhood immunisation schedule (Green Book) and FHIR vaccination evaluator"
-repository = "https://github.com/bawmedical/greenbook"
+repository = "https://github.com/ohtf/greenbook"
 readme = "README.md"
 
 [dependencies]

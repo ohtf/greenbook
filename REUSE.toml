@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+version = 1
+
+# Fallback for project code, configuration, generated manifests, and assets
+# that cannot reliably carry an inline header. Existing in-file metadata wins.
+[[annotations]]
+path = [
+    ".github/**",
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "conformance/**",
+    "docker-compose.yml",
+    "docs/demo/**",
+    "docs/presentation/**",
+    "docs/stylesheets/**",
+    "docs/assets/**",
+    "mkdocs.yml",
+    "requirements.txt",
+    "rules/*.toml",
+    "rust/Cargo.lock",
+    "rust/Cargo.toml",
+    "rust/README.md",
+    "js/README.md",
+    "js/package.json",
+    "sources/**",
+    "test-data/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Marcus Baw and Baw Medical Ltd"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Written documentation, specification, and clinical content use the
+# repository's content licence. Existing SPDX identifiers are retained
+# by closest precedence.
+[[annotations]]
+path = [
+    "README.md",
+    "docs/**/*.md",
+    "spec/**/*.md",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Marcus Baw and Baw Medical Ltd"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

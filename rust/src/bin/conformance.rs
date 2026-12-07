@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 //! Conformance golden generator (Rust is the reference implementation).
 //!
 //!   cargo run --bin conformance -- --generate   # (re)write conformance/expected/

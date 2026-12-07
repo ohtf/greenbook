@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 use chrono::{Local, NaiveDate};
 use clap::{CommandFactory, Parser, Subcommand};
 use clap_complete::{generate, Shell};

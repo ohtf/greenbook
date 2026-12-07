@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Shared conformance suite for the JS implementation: run the engine over every
  * case in conformance/cases.json and assert it reproduces the committed golden
