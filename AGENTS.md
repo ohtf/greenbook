@@ -1,42 +1,42 @@
-# AGENTS.md
+# Agent Instructions
+
+greenbook is a proof-of-concept computable UK childhood immunisation schedule (the Green Book) and an evaluation engine that reads a patient's FHIR R4 vaccination history and reports whether they are up to date for their age. It is a read-only evaluation tool, not a clinical decision support tool, and is not deployed in any clinical setting. See [SAFETY.md](SAFETY.md) for the clinical safety position.
+
+This file is the entry point for AI coding agents. Read it before changing anything.
+
+## Read First
+
+- [README.md](README.md) - setup and project overview.
+- [spec/standard.md](spec/standard.md) - the data formats and evaluation semantics. Language-neutral.
+- [spec/conformance-vs-coverage.md](spec/conformance-vs-coverage.md) - the central modelling decision.
+- [spec/roadmap.md](spec/roadmap.md) - planned work, status checkboxes, and the house-style audit (HS-1 to HS-19).
+- [spec/queries.md](spec/queries.md) - open design questions (currently one: product-map versioning).
+- [SAFETY.md](SAFETY.md) - clinical safety position and hazard log.
+- [pacharanero/house-style](https://github.com/pacharanero/house-style) - cross-repo engineering standards, adopted by this repo.
 
 ## Repository Shape
 
-greenbook is a proof-of-concept computable UK Green Book schedule plus evaluators.
-
-- `spec/` is the language-neutral source of design truth. Start with `spec/standard.md`, `spec/conformance-vs-coverage.md`, and `spec/roadmap.md`.
+- `spec/` is the language-neutral source of design truth.
 - `rules/` holds canonical TOML sources: schedule versions (`schedule-*.toml`) and product maps (`product-map-*.toml`).
 - `rust/` is the reference implementation and conformance-golden generator.
 - `js/` is a peer JavaScript implementation, kept aligned to Rust through the shared conformance suite.
 - `conformance/` contains FHIR fixtures, case metadata, and Rust-generated expected JSON outputs.
 - `docs/demo/` is a static demo. `docs/demo/engine.js` and `docs/demo/data.js` are generated; edit `js/greenbook.js` or canonical sources, then regenerate.
 
-## Current State
+## Core Invariants
 
-The core current-schedule evaluator is implemented in Rust and JS:
+- Conformance is matched by `product_class`, never by antigen overlap. Antigen overlap is the coverage computation, which is separate. See [spec/conformance-vs-coverage.md](spec/conformance-vs-coverage.md).
+- The Rust reference output is the source of truth for the conformance goldens. JS must reproduce it; do not change one port without the other.
+- Generated demo files (`docs/demo/engine.js`, `docs/demo/data.js`) are not hand-edited. Edit `js/greenbook.js` or canonical sources, then run `node docs/demo/build-data.mjs`.
+- Schedule files cite a `source_document` and `source_url`. Do not invent historical schedule content without a source.
 
-- FHIR R4 bundle parsing.
-- TOML schedule and product-map loading.
-- Product-class conformance matching, separate from antigen coverage.
-- Eligibility checks, including sex/birth-cohort uncertainty flags.
-- Up-to-date-for-age headline status plus strict `fully_vaccinated`.
-- Out-of-schedule labelling.
-- Unmatched-dose reporting.
-- MMR-style allocation across several series sharing one product class.
-- Dose-sequence cross-check flags.
-- Duplicate echo detection by shared procedure code.
-
-The Rust reference output does not yet include `by_antigen`; JS computes it for the demo only and drops it before conformance comparison.
-
-## Common Commands
+## Workflow
 
 Run from the repository root unless noted.
 
 ```sh
-cargo test --manifest-path rust/Cargo.toml
-cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
-cd js && npm test
-node docs/demo/build-data.mjs
+s/test      # rust tests + js conformance + demo asset drift check
+s/docs      # serve the Zensical docs site locally
 ```
 
 Regenerate Rust conformance goldens deliberately after intended engine-output changes:
@@ -45,9 +45,37 @@ Regenerate Rust conformance goldens deliberately after intended engine-output ch
 cd rust && cargo run --bin conformance -- --generate
 ```
 
+## Before Every Commit
+
+```sh
+cargo fmt --all --check --manifest-path rust/Cargo.toml
+cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
+cargo test --manifest-path rust/Cargo.toml
+cd js && node test/conformance.mjs
+node docs/demo/build-data.mjs && git diff --exit-code docs/demo/data.js docs/demo/engine.js
+reuse lint
+```
+
+CI enforces all of the above plus `cargo audit`, REUSE compliance, and zizmor workflow security.
+
+## Git Workflow
+
+- Commit each validated coherent parcel; do not leave completed work uncommitted.
+- Push only when the user explicitly requests it. This is a fast-moving single-contributor repo, so direct commits to `main` are the default.
+- Use a descriptive branch and PR if the repo moves to multiple contributors or protected-branch status.
+- PR descriptions: a two-or-three-line visible summary, then detail folded in `<details><summary>`.
+- Conventional commits (`feat(area):`, `fix:`, `docs:`, `chore(deps):`, `ci:`).
+
 ## Editing Notes
 
-- Keep generated demo files in sync if `js/greenbook.js`, fixtures, schedule, or product map changes.
-- Do not treat antigen overlap as schedule conformance; conformance is by `product_class`.
-- Historical versioning is the next high-value feature. Before implementing it, resolve the open semantics in `spec/queries.md`, especially whether historical evaluation uses one DOB-selected schedule or valid-time rules per due date / administration date.
 - Use the local `sct` SNOMED tooling when curating historical vaccine products. Prefer `sct lexical <brand-or-class>` to find candidate UK dm+d concepts, then `sct lookup <sctid>` to verify the concept identity before adding it to `rules/product-map-uk-snomed-dm.toml` or fixtures. Do not copy old/demo SCTIDs forward without verification; several stale-looking codes can resolve to unrelated current products or no concept at all. `sct` can also help with ReadV2/CTV3/SNOMED crosswalks if older source data arrives in primary-care coding systems.
+
+## Assurance
+
+- Review the diff and run the validation block after agent changes.
+- For clinical evaluation logic, validate behaviour against the conformance suite and the published Green Book source cited in each schedule file.
+- For SNOMED CT or other coded-terminology bindings, verify concept identifiers with `sct` rather than recalling them from memory.
+
+## Approval Required
+
+Ask before publishing releases, deleting branches, force-pushing, changing secrets, or taking externally visible actions.

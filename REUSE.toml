@@ -9,8 +9,6 @@ version = 1
 path = [
     ".github/**",
     ".gitignore",
-    "AGENTS.md",
-    "CHANGELOG.md",
     "conformance/**",
     "docker-compose.yml",
     "docs/demo/**",
@@ -37,8 +35,12 @@ SPDX-License-Identifier = "AGPL-3.0-or-later"
 # by closest precedence.
 [[annotations]]
 path = [
+    "AGENTS.md",
+    "CHANGELOG.md",
     "README.md",
+    "SAFETY.md",
     "docs/**/*.md",
+    "s/README.md",
     "spec/**/*.md",
 ]
 precedence = "closest"
