@@ -10,3 +10,6 @@
 # Reveal.js review artefacts (regenerate with a screenshot tool)
 /docs/presentation/screenshots/
 /docs/presentation/*.pdf
+
+# Local-only working files (abstracts, drafts, private notes)
+/.private/
