@@ -4,34 +4,16 @@ Questions to answer before the next implementation pass.
 
 ## Historical Versioning
 
-1. **Do product maps need versions?**
-
-   A single UK SNOMED product map can contain current and historical products, and antigen composition is stable per product. But code systems, displays, and available product codes can change. Should product maps stay one append-only file per coding system for now, or should they become versioned alongside schedule files?
-
-   Unresolved. The local `sct` CLI (full SNOMED / CTV3 / ReadV2 interaction) is expected to surface edge cases and unresolved historical coding weirdness that will inform this decision. The standard's [product-map section](./standard.md#product-mapping-file-rulesproduct-map-uk-snomed-dmtoml) currently treats the map as a historical superset; that assumption is revisited once the coding-system audit is further along.
-
-2. **How should one schedule version describe doses that depend on a birth cohort?**
-
-   From 1 July 2025 and 1 January 2026, rows of the published schedule depend on the child's date of birth as well as on age. The appointment at 18 months (a fourth 6-in-1 dose and the second MMR dose) is for children born on or after 1 July 2024 only. Children born on or before 30 June 2024 keep the second MMR dose at three years and four months. The Hib/MenC vaccine at one year is withdrawn for children born on or after 1 July 2024.
-
-   The engine selects each dose slot by the schedule version in force when the dose fell due. The format's only birth-cohort predicate is `male_born_on_or_after`, used for HPV. Neither document says how a dose that is offered to one birth cohort and not to another, inside one published schedule, is represented or selected. This needs a ruling before the 2025 and 2026 changes can be captured as schedule files.
-
-   Candidate interpretations:
-
-   - A general birth-cohort predicate on series or dose eligibility, such as `born_on_or_after` and `born_before`.
-   - A catch-up rule with priority over the primary schedule, as described for future extensions in [standard.md](./standard.md).
-   - One series per cohort.
-
-   Sources: the letter of 30 April 2025 and its Annexe A, linked from [the schedule changelog](../docs/green-book/how-the-schedule-has-changed.md).
-
-3. **Should a series accept more than one product class?**
+1. **Should a series accept more than one product class?**
 
    From 1 January 2026 the routine schedule offers MMRV in place of MMR. greenbook matches a dose to a series by product class, and the MMR series accept the class `MMR` only. [conformance-vs-coverage.md](./conformance-vs-coverage.md) deferred multi-class acceptance as an additive extension, and it is now needed.
 
-   Candidate interpretations:
+   Every option needs the same preparation. The product map needs entries for the two MMRV vaccines, ProQuad and Priorix Tetra, with their SNOMED concepts verified using `sct`. The antigen registry needs varicella. The Green Book must also be checked for whether a child who cannot have a varicella vaccine is offered MMR instead, because that decides whether MMR should still conform in a 2026 schedule.
 
-   - A list of accepted product classes on a series.
-   - A separate MMRV series in each schedule version from 1 January 2026.
-   - Recording MMRV products under the existing `MMR` class.
+   The options:
 
-   Any answer also needs the MMRV products and a varicella antigen in the product map, with SNOMED concepts verified using `sct`.
+   1. **A series lists every product class it accepts.** Each series has a list of accepted classes in place of its single class, for example `accepts = ["MMR", "MMRV"]`. The schedule file for each period decides the list: files before 1 January 2026 accept `MMR` only, and files from that date can accept both. An MMRV dose and an MMR dose both conform to the MMR series. Coverage is unaffected, because it uses each product's own antigens, so an MMRV dose counts towards varicella as well. This needs a format change to every series in every schedule file, a change to the matching rule in both engines, and regenerated goldens.
+
+   2. **A separate MMRV series from 1 January 2026.** The matching rule does not change. The schedule file for 1 January 2026 has new series whose class is `MMRV`, in place of the MMR series. An MMRV dose conforms. An MMR dose given from that date conforms to nothing in that schedule and is reported as unmatched. A child with one MMR dose and one MMRV dose is not handled unless the MMR series are kept as well, which brings back the need to accept more than one class. This needs no engine change.
+
+   3. **Record MMRV products under the existing `MMR` class.** Neither the schedule format nor the engine changes. The entries for the two MMRV vaccines in the product map carry the class `MMR` and list varicella among their antigens. An MMRV dose conforms in every schedule version, including years in which the UK schedule did not offer it. Conformance cannot tell an MMRV dose from an MMR dose. This is the smallest change.
