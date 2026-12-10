@@ -1,0 +1,147 @@
+# How the childhood immunisation schedule has changed
+
+The routine childhood immunisation schedule changes every few years. This page lists each change since 2006 in plain words, with the document that announced it. The dates are when a change took effect. Where a change applied only to children born on or after a certain date, that date is shown as well.
+
+greenbook needs this history as data, because a child's vaccinations are judged by the schedule that applied when each dose fell due. This page is written from the published documents. It is not yet generated from greenbook's schedule files.
+
+## Summary
+
+| From | What changed | Who it applied to |
+| --- | --- | --- |
+| 1 January 2026 | A new appointment at 18 months, with a fourth dose of the 6-in-1 vaccine and the second MMR dose. MMRV is used instead of MMR. | The new appointment is for children born on or after 1 July 2024. Children born on or before 30 June 2024 keep the second MMR dose at three years and four months |
+| 1 July 2025 | The first pneumococcal dose moves to 16 weeks, and the second MenB dose moves to 12 weeks. The Hib/MenC vaccine at one year is withdrawn. | The first two changes apply to babies who have their 12-week visit from that date. Hib/MenC is withdrawn for children born on or after 1 July 2024 |
+| 1 January 2020 | The pneumococcal vaccine becomes two doses instead of three. | Children born on or after 1 January 2020 |
+| September 2019 | Boys are offered the HPV vaccine as well as girls. | Boys born on or after 1 September 2006 |
+| Autumn 2017 | The 5-in-1 vaccine for babies is replaced by a 6-in-1 vaccine that also protects against hepatitis B. | Babies born on or after 1 August 2017 |
+| During 2016 | The last vaccine against MenC given to babies is withdrawn. | All babies |
+| 1 September 2015 | MenB vaccine is added for babies. The teenage booster against MenC is replaced by MenACWY. | MenB is for babies born on or after 1 July 2015 |
+| 1 September 2014 | The HPV course becomes two injections instead of three. | Girls aged 12 to 13 |
+| 1 July 2013 | Rotavirus vaccine is added. | All babies |
+| 1 June 2013 | The MenC dose at four months is withdrawn, and a MenC booster for teenagers is added. | All children |
+| Autumn 2013 | An annual flu vaccine for children is introduced in stages. | From two and three year olds, extending to all children aged two to 16 |
+| September 2008 | Girls aged 12 to 13 are offered HPV vaccine in three injections. | Girls aged 12 to 13 |
+
+## The changes in detail
+
+### 1 January 2026: a new appointment at 18 months
+
+Children born on or after 1 July 2024 are invited to a new appointment at 18 months. They receive two vaccines there: a fourth dose of the 6-in-1 vaccine and the second dose of MMR.
+
+- The second MMR dose used to be given at three years and four months. For these children it is now given at 18 months.
+- Children born on or before 30 June 2024 keep the second MMR dose at three years and four months.
+- MMRV is used in place of MMR at the routine appointments. It protects against the same three diseases as MMR and also against chickenpox.
+- Children born on or before 31 December 2024 are also offered MMRV at three years and four months.
+
+The fourth 6-in-1 dose replaces the Hib dose that these children no longer receive at one year. The second MMR dose has moved earlier to improve uptake and to give earlier protection.
+
+Sources: the [letter of 30 April 2025](https://www.gov.uk/government/publications/changes-to-the-routine-childhood-schedule-letter) and its [Annexe A](https://www.gov.uk/government/publications/changes-to-the-routine-childhood-schedule-letter/annexe-a-the-new-routine-childhood-vaccination-schedule), [Green Book chapter 11](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) dated 30 March 2026, and the [complete routine immunisation schedule](https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule) dated 1 September 2026 for the offer of MMRV at three years and four months.
+
+### 1 July 2025: fewer injections at 12 weeks, and Hib/MenC withdrawn
+
+- At the 12-week visit, babies receive their second MenB dose instead of their first pneumococcal dose.
+- The first pneumococcal dose moves to the 16-week visit.
+- The combined Hib/MenC vaccine, brand name Menitorix, is no longer offered at the one-year visit.
+
+The manufacturer stopped making Menitorix. The JCVI then recommended several changes at once. It brought the second MenB dose forward to give earlier protection, and moved the first pneumococcal dose to 16 weeks so that babies do not have an extra injection at 12 weeks.
+
+Sources: the [letter of 30 April 2025](https://www.gov.uk/government/publications/changes-to-the-routine-childhood-schedule-letter) and its [Annexe A](https://www.gov.uk/government/publications/changes-to-the-routine-childhood-schedule-letter/annexe-a-the-new-routine-childhood-vaccination-schedule).
+
+### 1 January 2020: pneumococcal vaccine becomes two doses
+
+Children born on or after 1 January 2020 receive pneumococcal vaccine twice, at 12 weeks and at one year. Before this change there were three doses, at eight weeks, 16 weeks and one year.
+
+Sources: the [update note of 2 January 2020](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) on Green Book chapter 11, and the chapter as it stood in December 2019.
+
+### September 2019: HPV vaccine offered to boys
+
+The HPV vaccine had been offered to girls only. From September 2019 it is offered to boys as well, at twelve to thirteen years. The children eligible are girls born on or after 1 September 1991 and boys born on or after 1 September 2006.
+
+Sources: [Green Book chapter 11](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) as it stood in August 2019, and the GOV.UK [HPV vaccination programme](https://www.gov.uk/government/publications/hpv-vaccination-programme) collection.
+
+### Autumn 2017: the 5-in-1 becomes a 6-in-1
+
+Babies born on or after 1 August 2017 receive a 6-in-1 vaccine at eight, 12 and 16 weeks. It protects against the same five diseases as the 5-in-1 vaccine, and also against hepatitis B.
+
+Sources: [Hexavalent DTaP/IPV/Hib/HepB combination vaccine: information for healthcare practitioners](https://www.gov.uk/government/publications/hexavalent-combination-vaccine-programme-guidance/hexavalent-dtapipvhibhepb-combination-vaccine-information-for-healthcare-practitioners), and the footnote in Green Book chapter 11 as it stood in April 2019.
+
+### During 2016: the last baby dose of MenC is withdrawn
+
+After the 2013 change, babies received one dose of MenC vaccine, at three months. That dose was phased out during 2016, so babies no longer receive a MenC vaccine in their first year.
+
+Sources: Green Book chapter 11 as it stood in September 2016, and the update notes of [2 June 2016](https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule) and 20 September 2016 on the complete routine immunisation schedule and on chapter 11.
+
+### 1 September 2015: MenB is added, and teenagers receive MenACWY
+
+- MenB vaccine joins the schedule for babies born on or after 1 July 2015. It is given at eight weeks, 16 weeks and one year.
+- The booster that teenagers received against MenC is replaced by MenACWY. MenACWY protects against four meningococcal groups, A, C, W and Y, where the earlier vaccine protected against C only.
+
+Sources: the [MenB letter](https://assets.publishing.service.gov.uk/media/5a755a0840f0b6397f35dc1e/150622_MenB_bipartite_letter.pdf), the [Meningococcal ACWY programme guidance](https://www.gov.uk/government/publications/menacwy-programme-information-for-healthcare-professionals/meningococcal-acwy-programme-information-for-healthcare-professionals), and the update note of 3 August 2015 on the [complete routine immunisation schedule](https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule).
+
+### 1 September 2014: HPV becomes two injections
+
+The HPV course for girls aged 12 to 13 becomes two injections instead of three.
+
+Source: the footnote in Green Book chapter 11 as it stood in April 2014.
+
+### 1 July 2013: rotavirus vaccine is added
+
+Babies receive rotavirus vaccine at two and three months. It is given by mouth, in two doses four weeks apart.
+
+Source: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf).
+
+### 1 June 2013: MenC changes
+
+- The MenC dose at four months is withdrawn.
+- A MenC booster is added in the teenage years, in place of the dose that was withdrawn.
+
+Sources: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf), and the update note of 7 May 2013 on [Green Book chapter 11](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11).
+
+### Autumn 2013: children's flu vaccine begins
+
+An annual flu vaccine for children is introduced in stages. It starts with children aged two and three years, and extends over several years to all children aged two to 16.
+
+Sources: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf), and Green Book chapter 11 as it stood in April 2014.
+
+### September 2008: HPV vaccine for girls
+
+Girls aged 12 to 13 are offered HPV vaccine, in three injections.
+
+Sources: the GOV.UK [HPV vaccination programme](https://www.gov.uk/government/publications/hpv-vaccination-programme) collection, and Green Book chapter 11 as it stood in December 2010.
+
+## The schedule in 2006
+
+The earliest schedule for which greenbook holds the source document is the one printed in the 2006 edition of the Green Book.
+
+| Age | Vaccines given |
+| --- | --- |
+| Two months | 5-in-1 vaccine (diphtheria, tetanus, whooping cough, polio and Hib), and pneumococcal vaccine |
+| Three months | 5-in-1 vaccine, and MenC vaccine |
+| Four months | 5-in-1 vaccine, MenC vaccine, and pneumococcal vaccine |
+| Twelve months | Combined Hib/MenC vaccine |
+| Around 13 months | MMR, and pneumococcal vaccine |
+| Three years four months to five years | Pre-school booster (diphtheria, tetanus, whooping cough and polio), and a second MMR |
+| Thirteen to eighteen years | Teenage booster (tetanus, diphtheria and polio) |
+
+Source: [Immunisation against infectious disease 2006](https://webarchive.nationalarchives.gov.uk/ukgwa/20080817104105mp_/http://www.dh.gov.uk/en/Publicationsandstatistics/Publications/PublicationsPolicyAndGuidance/DH_079917?IdcService=GET_FILE&dID=115974&Rendition=Web), chapter 11, Table 11.1.
+
+## Before 2006
+
+Changes before 2006 are not recorded here. greenbook does not yet hold documents for earlier schedules. The earlier printed editions of the Green Book still have to be found.
+
+## What greenbook has captured as data
+
+greenbook holds four schedule files in `rules/`. Together they do not yet cover this history.
+
+| Change | Captured in a schedule file |
+| --- | --- |
+| The schedule as printed in 2006 | Yes, `schedule-uk-2006-11-01.toml` |
+| HPV vaccine for girls, from 2008 | Yes, `schedule-uk-2010-12-01.toml` |
+| Rotavirus vaccine and the MenC changes, from 2013 | Yes, `schedule-uk-2014-09-01.toml` |
+| HPV in two injections, from 2014 | Yes, `schedule-uk-2014-09-01.toml` |
+| MenB from 2015, the 6-in-1 from 2017, HPV for boys from 2019, and pneumococcal vaccine in two doses from 2020 | Yes, `schedule-uk-2026-01-01.toml` |
+| MenACWY for teenagers, the pre-school booster, and the children's flu vaccine | No |
+| The changes of 1 July 2025 and 1 January 2026 | No |
+
+The file named `schedule-uk-2026-01-01.toml` describes the schedule that applied before 1 July 2025. It does not include the changes that took effect on 1 July 2025 or on 1 January 2026.
+
+There are also two periods with no schedule file at all: from 7 May 2013 to 31 August 2013, and from 20 September 2016 to 31 December 2025.

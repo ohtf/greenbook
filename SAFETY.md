@@ -35,6 +35,8 @@ Experimental. Not certified, not deployed, not authorised for clinical use. The 
 | H4 | Historical schedule reconstruction is wrong | Pre-2006 sources are scarce and interpretation is uncertain | A historical patient is judged against rules that did not actually apply | Historical schedule slices cite their source; the verbose report may show schedule-selection rationale; deep-history curation is incomplete | Open |
 | H5 | Tool used beyond its stated scope | A consumer treats POC output as clinical advice or integrates it into a live clinical workflow without a safety case | Patient harm from acting on unvalidated output | This SAFETY.md states the scope and limits clearly; any integration requires its own DCB0129/DCB0160 process and Clinical Safety Officer sign-off | Open |
 
+**H3 has occurred.** On 2026-12-10 the schedule files were compared with the published schedule. `rules/schedule-uk-2026-01-01.toml` does not include the changes that took effect on 1 July 2025 and 1 January 2026. There is also no schedule file for 20 September 2016 to 31 December 2025. Until this is corrected, an evaluation is not evidence of a child's vaccination status if any of that child's doses fell due in that period or since 1 July 2025. The comparison is recorded in [the schedule changelog](docs/green-book/how-the-schedule-has-changed.md), and the corrections are listed in the [roadmap](spec/roadmap.md).
+
 ## Medical-device applicability
 
 - Intended purpose: read-only evaluation of a FHIR vaccination history against a computable schedule for research, demonstration, and software-engineering purposes. Not intended for diagnosis, prevention, monitoring, treatment, or alleviation of disease in a clinical workflow.

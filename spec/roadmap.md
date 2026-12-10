@@ -71,6 +71,10 @@ The valid-time decision is recorded in [standard.md](./standard.md) §"Historica
 - [ ] Add a historical conformance fixture where a Pediacel 5-in-1 dose conforms under its historical schedule but is not silently treated as a 6-in-1 dose.
 - [ ] Find the 1992 and 1996 printed Green Book editions, plus any predecessor childhood vaccination schedule documents, through targeted archival/library search.
 - [ ] Build out the historical UK schedule set in small, reviewed slices (~8-12 versions back to roughly 1990 unless the source audit says otherwise).
+- [ ] **Correct the file named `schedule-uk-2026-01-01.toml`.** Its content is the schedule that applied before 1 July 2025. It does not include the changes that took effect on 1 July 2025 or on 1 January 2026, which the published schedule describes. Found on 2026-12-10 while writing the [schedule changelog](../docs/green-book/how-the-schedule-has-changed.md).
+- [ ] **Capture the changes of 1 July 2025 and 1 January 2026 as schedule files.** These bring a new appointment at 18 months, a fourth 6-in-1 dose, MMRV in place of MMR, and doses that depend on birth cohort. Blocked by open questions 2 and 3 in [queries.md](./queries.md).
+- [ ] **Fill the gap from 20 September 2016 to 31 December 2025.** No schedule file covers this period. The changes in it are known and dated: the last baby dose of MenC withdrawn during 2016, the 6-in-1 from autumn 2017, HPV for boys from September 2019, and pneumococcal vaccine in two doses from 1 January 2020.
+- [ ] **Add the MenACWY teenage booster.** It replaced the teenage MenC booster from 1 September 2015 and is in no schedule file.
 
 ### M4 - Output completeness
 
