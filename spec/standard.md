@@ -164,7 +164,7 @@ min_interval_from_previous = "4 weeks"
 [[series.dose]]
 number = 3
 target_age = "12 months"
-earliest_age = "11 months"
+earliest_age = "12 months"
 min_interval_from_previous = "6 months"
 
 
@@ -187,7 +187,7 @@ earliest_age = "8 weeks"
 [[series.dose]]
 number = 2
 target_age = "12 months"
-earliest_age = "11 months"
+earliest_age = "12 months"
 min_interval_from_previous = "8 weeks"
 
 
@@ -205,7 +205,7 @@ population = "all"
 [[series.dose]]
 number = 1
 target_age = "12 months"
-earliest_age = "11 months"
+earliest_age = "12 months"
 
 
 [[series]]
@@ -222,7 +222,7 @@ population = "all"
 [[series.dose]]
 number = 1
 target_age = "12 months"
-earliest_age = "11 months"
+earliest_age = "12 months"
 
 
 [[series]]

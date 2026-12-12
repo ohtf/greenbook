@@ -1,5 +1,5 @@
 {
-  "status": "up_to_date_for_age",
+  "status": "behind_for_age",
   "fully_vaccinated": false,
   "evaluated_at": "2026-04-29",
   "schedule_version": "2026-01-01",
@@ -85,13 +85,13 @@
     {
       "series_id": "menb-primary",
       "display_name": "MenB",
-      "status": "complete",
+      "status": "partial",
       "eligible": true,
       "eligibility_uncertain": false,
       "doses_expected": 3,
       "doses_due": 3,
-      "doses_valid": 3,
-      "up_to_date_for_age": true,
+      "doses_valid": 2,
+      "up_to_date_for_age": false,
       "doses_recorded": [
         {
           "date": "2024-12-24",
@@ -119,8 +119,10 @@
           "vaccine_code": "11978101000001102",
           "display": "Bexsero vaccine (product)",
           "assigned_dose_number": 3,
-          "within_schedule": true,
-          "schedule_notes": [],
+          "within_schedule": false,
+          "schedule_notes": [
+            "given before earliest_age 12 months (2025-10-29) - outside standard schedule"
+          ],
           "flags": []
         }
       ],
@@ -129,13 +131,13 @@
     {
       "series_id": "pcv-primary",
       "display_name": "PCV (pneumococcal)",
-      "status": "complete",
+      "status": "partial",
       "eligible": true,
       "eligibility_uncertain": false,
       "doses_expected": 2,
       "doses_due": 2,
-      "doses_valid": 2,
-      "up_to_date_for_age": true,
+      "doses_valid": 1,
+      "up_to_date_for_age": false,
       "doses_recorded": [
         {
           "date": "2025-01-21",
@@ -153,8 +155,10 @@
           "vaccine_code": "10582301000001108",
           "display": "Prevenar 13 vaccine (product)",
           "assigned_dose_number": 2,
-          "within_schedule": true,
-          "schedule_notes": [],
+          "within_schedule": false,
+          "schedule_notes": [
+            "given before earliest_age 12 months (2025-10-29) - outside standard schedule"
+          ],
           "flags": []
         }
       ],
@@ -163,13 +167,13 @@
     {
       "series_id": "hib-menc-booster",
       "display_name": "Hib/MenC booster",
-      "status": "complete",
+      "status": "none",
       "eligible": true,
       "eligibility_uncertain": false,
       "doses_expected": 1,
       "doses_due": 1,
-      "doses_valid": 1,
-      "up_to_date_for_age": true,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
       "doses_recorded": [
         {
           "date": "2025-10-24",
@@ -177,8 +181,10 @@
           "vaccine_code": "9469401000001101",
           "display": "Menitorix vaccine (product)",
           "assigned_dose_number": 1,
-          "within_schedule": true,
-          "schedule_notes": [],
+          "within_schedule": false,
+          "schedule_notes": [
+            "given before earliest_age 12 months (2025-10-29) - outside standard schedule"
+          ],
           "flags": []
         }
       ],
@@ -187,13 +193,13 @@
     {
       "series_id": "mmr-primary",
       "display_name": "MMR (first dose)",
-      "status": "complete",
+      "status": "none",
       "eligible": true,
       "eligibility_uncertain": false,
       "doses_expected": 1,
       "doses_due": 1,
-      "doses_valid": 1,
-      "up_to_date_for_age": true,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
       "doses_recorded": [
         {
           "date": "2025-10-24",
@@ -201,8 +207,10 @@
           "vaccine_code": "9312401000001102",
           "display": "Priorix vaccine (product)",
           "assigned_dose_number": 1,
-          "within_schedule": true,
-          "schedule_notes": [],
+          "within_schedule": false,
+          "schedule_notes": [
+            "given before earliest_age 12 months (2025-10-29) - outside standard schedule"
+          ],
           "flags": []
         }
       ],
