@@ -1,26 +1,47 @@
 # Changelog
 
-All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to greenbook are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The file is generated from commit messages by `git-cliff`; edit commit messages, not this file.
 
-This changelog tracks the **crate and tooling**. Changes to schedule *content* are recorded per-version in each schedule file's `change_summary` and in the git history of `rules/`.
+Changes to schedule content are also described in each schedule file's `change_summary` and in the [schedule changelog](https://ohtf.github.io/greenbook/green-book/how-the-schedule-has-changed/).
 
 ## [Unreleased]
 
-### Changed
-
-- **Repository restructured into peer implementations.** The Rust crate moved from the repo root to [`rust/`](./rust/); the JavaScript engine moved from `docs/demo/engine.js` to [`js/`](./js/) as a first-class implementation (UMD module + FHIR parser + tests). The canonical sources (`rules/`, `spec/`) stay top-level. A new [`conformance/`](./conformance/) suite (shared fixtures + a case manifest + committed golden outputs) is the single mechanism keeping implementations in step: Rust generates the goldens; every implementation's tests assert it reproduces them, so each is validated standalone. The demo (`docs/demo/`) now vendors a generated copy of the JS engine. CI runs both a Rust job and a JS job. More implementations (Ruby, Python) can join by running the same suite. (FHIR test-data fixtures moved from `tests/fixtures/` to `conformance/fixtures/`.)
-- Conformance matching is now by **product class** rather than antigen overlap, separating "schedule conformance" from "antigen coverage" ([conformance vs coverage](./spec/conformance-vs-coverage.md)). Product map entries and schedule series now carry a required `product_class` field. This fixes 6-in-1 doses being falsely flagged INVALID under the Hib/MenC and Td/IPV booster series.
-- Schedule and product-map files live together in a single top-level [`rules/`](./rules/) directory, distinguished by filename prefix (`schedule-uk-2026-01-01.toml`, `product-map-uk-snomed-dm.toml`) so each kind globs cleanly and the jurisdiction stays in the name. The jurisdiction code is set to `UK` (ISO 3166 exceptionally-reserved, chosen over `GB` so the UK-wide scope incl. Northern Ireland is unambiguous).
-- Spec now defines the resolved status model — `UpToDateForAge` as the headline status alongside a strict `fully_vaccinated` flag — and the "outside standard schedule" terminology for doses given too early or too late. These are folded into the spec; the engine implementation is tracked on the [roadmap](./spec/roadmap.md) (M2).
-
-- A product class that maps to several series (e.g. `MMR` → first- and second-dose series) is now evaluated as one **programme**: doses are allocated across the series' slots in date order rather than matched against each series independently. This removes spurious "extra dose" / "too early" flags for a child with both MMR doses. **Dose sequence** is taken from date order, with the recorded `protocolApplied` dose number and the SNOMED procedure code (UKCore-VaccinationProcedure extension) as cross-checks that raise a soft flag on disagreement.
-
 ### Added
 
-- Initial proof-of-concept: FHIR R4 bundle parser, TOML schedule and product-map loaders, age-offset arithmetic, and a per-series + overall vaccination-status evaluation engine.
-- Duplicate ("echo") detection: records sharing a SNOMED procedure code are treated as the same act; the earliest is kept and the rest reported in `duplicate_doses`. The FHIR parser reads the `UKCore-VaccinationProcedure` extension (procedure code + display).
-- Demo: a "Build your own" custom-patient mode, and presets exercising the MMR allocation, duplicate echoes, and a mis-keyed dose number. A list of FHIR test-data sources in the README.
-- CLI `evaluate` subcommand with human-readable report and JSON output.
-- Current UK schedule (`rules/schedule-uk-2026-01-01.toml`) and UK SNOMED drug-extension product map (`rules/product-map-uk-snomed-dm.toml`).
-- Specification documents under `spec/`, POC walkthrough in `docs/testing.md`, and a [roadmap](./spec/roadmap.md).
-- CI running `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
+- **products**: Version product maps by date and select them like schedules **[breaking]** ([e50f970](https://github.com/ohtf/greenbook/commit/e50f9705ed85413f4a08406d04d9d7b2d2efda0b))
+- **schedule**: Birth-cohort conditions on series and doses ([40d6585](https://github.com/ohtf/greenbook/commit/40d658529375503c1ff838c00651cf84650ae777))
+- **schedule**: Series accept a list of product classes and name their programme ([1e88ab5](https://github.com/ohtf/greenbook/commit/1e88ab5293e77cb708bfc8ab81950c5d1b318431))
+- **cli**: Add shell completions ([ad72caa](https://github.com/ohtf/greenbook/commit/ad72caa4a9d024f058ce187d7f3c944e59b34f98))
+
+### Dependencies
+
+- **deps**: Bump actions/setup-node from 6.4.0 to 7.1.0 ([#8](https://github.com/ohtf/greenbook/issues/8)) ([6728063](https://github.com/ohtf/greenbook/commit/6728063d55f876dad3e83f4ad523e3ec0f7f9079))
+- **deps**: Bump actions/setup-python from 6.2.0 to 7.1.0 ([#7](https://github.com/ohtf/greenbook/issues/7)) ([1eb7d38](https://github.com/ohtf/greenbook/commit/1eb7d38928da6c4157be3fe872e396960e13929b))
+- **deps**: Bump actions/cache from 5.0.5 to 6.1.0 ([#6](https://github.com/ohtf/greenbook/issues/6)) ([0a6f65d](https://github.com/ohtf/greenbook/commit/0a6f65dedc7083871810e4fc64a231469f50f81f))
+- **deps**: Bump the github-actions-minor-and-patch group with 4 updates ([#5](https://github.com/ohtf/greenbook/issues/5)) ([a79500e](https://github.com/ohtf/greenbook/commit/a79500eeb7c8a76585c3ce4db1f411a2861c45bc))
+- **deps**: Bump zensical ([#4](https://github.com/ohtf/greenbook/issues/4)) ([e15552f](https://github.com/ohtf/greenbook/commit/e15552f92893989dd3417e31a429571fd7a3b1f3))
+
+### Documentation
+
+- Bring the documentation site and README up to date and plain ([743bec7](https://github.com/ohtf/greenbook/commit/743bec75eba65072f075166976e3ffc34aafa300))
+- **spec**: Record two schedule-format decisions and set out the product-class options ([3de8d79](https://github.com/ohtf/greenbook/commit/3de8d79b8b3dcbb3f19c4ddd934bfdb3eb963897))
+- Add the schedule changelog and record the gaps it revealed ([f952941](https://github.com/ohtf/greenbook/commit/f9529411bd8d2b225fd70d54c561ef0bacbcd7c8))
+- **roadmap**: Mark HS-1 to HS-15 house-style audit items complete ([9218542](https://github.com/ohtf/greenbook/commit/921854229cce7c363f83e1201888b90b87161646))
+- **agents**: Align AGENTS.md with house-style template; ship s/README.md ([12707f6](https://github.com/ohtf/greenbook/commit/12707f6982f1b8b878fe66b221b23e9c4eb385b6))
+- De-AI prose and replace emdashes with hyphens ([959f147](https://github.com/ohtf/greenbook/commit/959f1476c84f8ce84b72a6e2627ed76b20a8a5e4))
+- **ci**: Bump Zensical pin to 0.1.4 and add path filters to docs workflow ([74aad1f](https://github.com/ohtf/greenbook/commit/74aad1ff2990a63ab6ffd7c292591d98746648b9))
+- **safety**: Add root SAFETY.md with medical-device applicability assessment ([4862d88](https://github.com/ohtf/greenbook/commit/4862d88834b9a936f4287c449a0e2d9ab4fcf6dc))
+- **roadmap**: Add house-style audit (HS-1 to HS-19) ([e8daec1](https://github.com/ohtf/greenbook/commit/e8daec156ee13df7c4bf2da11c2cda900f4f2bed))
+- **spec**: Resolve open historical-versioning questions ([d4ef05f](https://github.com/ohtf/greenbook/commit/d4ef05fdea97814039bf98a2ec747af8bdea6a28))
+## [0.0.1] - Before generated releases
+
+The proof of concept as it stood before releases were cut from commit messages. Version 0.0.1 was never tagged.
+
+- A FHIR R4 bundle parser, TOML schedule and product map loaders, age arithmetic, and an engine that reports each series and an overall status.
+- The `evaluate` command, with report, status and JSON output; `evaluate-auto`, which picks the schedule version in force when each dose fell due; `versions`; and shell completions.
+- Conformance matched by product class rather than by shared antigens, kept separate from antigen coverage.
+- The status model: up to date for age as the headline, a strict fully-vaccinated flag beside it, and doses outside the standard schedule labelled rather than called invalid.
+- Series that share a product class evaluated as one programme, with doses allocated by date; dose numbers and procedure codes as cross-checks; duplicate records detected by shared procedure code.
+- Peer Rust and JavaScript implementations kept in step by a shared conformance suite.
+- Schedule versions from 2006, 2010, 2014 and 2026, and a UK SNOMED product map.
+- A documentation site, an interactive demo and a presentation.

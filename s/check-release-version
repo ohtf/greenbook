@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Check that every version-bearing file agrees with a release tag, and that
+# CHANGELOG.md has a section for it. Used by s/version++ and by the
+# auto-tag and release workflows.
+#
+#   s/check-release-version vX.Y.Z
+
+set -euo pipefail
+cd "$(cd "$(dirname "$0")/.." && pwd)"
+
+tag="${1:-}"
+if [ "$#" -ne 1 ] || [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo "Usage: s/check-release-version vX.Y.Z" >&2
+  exit 2
+fi
+expected="${tag#v}"
+failed=false
+
+check() {
+  local source="$1" actual="$2"
+  if [ "$actual" != "$expected" ]; then
+    echo "$source has version '${actual:-<none>}', expected '$expected'." >&2
+    failed=true
+  fi
+}
+
+check rust/Cargo.toml "$(awk -F'"' '/^version[[:space:]]*=/ {print $2; exit}' rust/Cargo.toml)"
+check rust/Cargo.lock "$(awk '
+  /^\[\[package\]\]$/ { matched = 0 }
+  $0 == "name = \"greenbook\"" { matched = 1; next }
+  matched && /^version = "/ { gsub(/^version = "|"$/, ""); print; exit }
+' rust/Cargo.lock)"
+check js/package.json "$(node -p 'require("./js/package.json").version')"
+
+if ! grep -q "^## \[$expected\] - " CHANGELOG.md; then
+  echo "CHANGELOG.md has no '## [$expected] - <date>' section." >&2
+  failed=true
+fi
+
+if [ "$failed" = true ]; then
+  exit 1
+fi
+echo "All release files agree on $tag."

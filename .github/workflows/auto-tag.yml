@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Tags a release when its version bump lands on main, then runs the release.
+#
+# s/version++ opens a pull request that bumps the version in rust/Cargo.toml.
+# When that PR merges, this workflow sees the version change, checks that every
+# release file agrees with it, creates the annotated vX.Y.Z tag on the merge
+# commit, and dispatches release.yml at that tag. A tag created with
+# GITHUB_TOKEN does not trigger other workflows, so the release is dispatched
+# explicitly. This is the auto-tag cascade in house-style distribution.md,
+# adapted from ohtf/clincalc.
+
+name: Auto-tag on version bump
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: Detect version bump and create tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.bump.outputs.tag }}
+      ready: ${{ steps.create.outputs.ready }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect a version change in rust/Cargo.toml
+        id: bump
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          version_at() {
+            git show "$1:rust/Cargo.toml" 2>/dev/null \
+              | awk -F'"' '/^version[[:space:]]*=/ {print $2; exit}'
+          }
+          before="$BEFORE_SHA"
+          if [[ -z "$before" || "$before" =~ ^0+$ ]]; then
+            before="HEAD~1"
+          fi
+          old="$(version_at "$before" || true)"
+          new="$(version_at HEAD)"
+          if [ -z "$new" ]; then
+            echo "::warning::Could not read the version from rust/Cargo.toml."
+            exit 0
+          fi
+          if [ "$new" = "$old" ]; then
+            echo "No version change ($new) - nothing to tag."
+            exit 0
+          fi
+          echo "rust/Cargo.toml: $old -> $new"
+          echo "tag=v$new" >> "$GITHUB_OUTPUT"
+
+      - name: Check the release files agree
+        if: steps.bump.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.bump.outputs.tag }}
+        run: s/check-release-version "$RELEASE_TAG"
+
+      - name: Create the tag, or confirm it already points here
+        id: create
+        if: steps.bump.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.bump.outputs.tag }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          target_of() {
+            local ref_json="$1" type sha
+            type=$(jq -r '.object.type' <<<"$ref_json")
+            sha=$(jq -r '.object.sha' <<<"$ref_json")
+            if [ "$type" = "tag" ]; then
+              ref_json=$(gh api "/repos/$GITHUB_REPOSITORY/git/tags/$sha")
+              sha=$(jq -r '.object.sha' <<<"$ref_json")
+            fi
+            echo "$sha"
+          }
+
+          if ref_json=$(gh api "/repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" 2>/dev/null); then
+            if [ "$(target_of "$ref_json")" != "$RELEASE_SHA" ]; then
+              echo "Tag $RELEASE_TAG already exists on a different commit." >&2
+              exit 1
+            fi
+            echo "Tag $RELEASE_TAG already points to $RELEASE_SHA."
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          tag_object=$(gh api --method POST "/repos/$GITHUB_REPOSITORY/git/tags" \
+            -f tag="$RELEASE_TAG" \
+            -f message="Release $RELEASE_TAG" \
+            -f object="$RELEASE_SHA" \
+            -f type=commit \
+            --jq .sha)
+          gh api --silent --method POST "/repos/$GITHUB_REPOSITORY/git/refs" \
+            -f ref="refs/tags/$RELEASE_TAG" \
+            -f sha="$tag_object"
+          echo "Created tag $RELEASE_TAG on $RELEASE_SHA."
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+  release:
+    name: Run the release workflow
+    needs: tag
+    if: needs.tag.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ needs.tag.outputs.tag }}
+    steps:
+      - name: Dispatch release.yml and wait for it
+        run: |
+          payload=$(jq -n --arg tag "$RELEASE_TAG" \
+            '{ref: $tag, inputs: {tag: $tag}, return_run_details: true}')
+          response=$(gh api --method POST \
+            -H "X-GitHub-Api-Version: 2026-03-10" \
+            "/repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/dispatches" \
+            --input - <<<"$payload")
+          run_url=$(jq -er '.run_url' <<<"$response")
+          html_url=$(jq -er '.html_url' <<<"$response")
+          echo "Release run: $html_url"
+
+          for _attempt in $(seq 1 170); do
+            if ! run=$(gh api -H "X-GitHub-Api-Version: 2026-03-10" "$run_url"); then
+              sleep 10
+              continue
+            fi
+            if [ "$(jq -r '.status' <<<"$run")" != "completed" ]; then
+              sleep 10
+              continue
+            fi
+            conclusion=$(jq -r '.conclusion' <<<"$run")
+            if [ "$conclusion" = "success" ]; then
+              echo "Release finished: $html_url"
+              exit 0
+            fi
+            echo "Release concluded with $conclusion: $html_url" >&2
+            exit 1
+          done
+          echo "Timed out waiting for the release: $html_url" >&2
+          exit 1

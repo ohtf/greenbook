@@ -1,0 +1,80 @@
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# git-cliff configuration for greenbook: https://git-cliff.org/docs/configuration
+#
+# CHANGELOG.md is generated from conventional commit messages. `s/version++`
+# regenerates it in the `chore(release): vX.Y.Z` commit, so the tag and the
+# GitHub Release notes match. Adapted from ohtf/clincalc's cliff.toml.
+#
+# The footer holds the history from before releases were generated, when
+# commits were not conventional. It is fixed text; do not regenerate it.
+
+[changelog]
+header = """
+# Changelog
+
+All notable changes to greenbook are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The file is generated from commit messages by `git-cliff`; edit commit messages, not this file.
+
+Changes to schedule content are also described in each schedule file's `change_summary` and in the [schedule changelog](https://ohtf.github.io/greenbook/green-book/how-the-schedule-has-changed/).
+
+"""
+body = """
+{% if version %}\
+## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [Unreleased]
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | upper_first }}
+
+{% for commit in commits -%}
+- {% if commit.scope %}**{{ commit.scope }}**: {% endif %}{{ commit.message | upper_first }}\
+{% if commit.breaking %} **[breaking]**{% endif %} ([{{ commit.id | truncate(length=7, end="") }}](https://github.com/ohtf/greenbook/commit/{{ commit.id }}))
+{% endfor %}\
+{% endfor %}
+"""
+footer = """
+## [0.0.1] - Before generated releases
+
+The proof of concept as it stood before releases were cut from commit messages. Version 0.0.1 was never tagged.
+
+- A FHIR R4 bundle parser, TOML schedule and product map loaders, age arithmetic, and an engine that reports each series and an overall status.
+- The `evaluate` command, with report, status and JSON output; `evaluate-auto`, which picks the schedule version in force when each dose fell due; `versions`; and shell completions.
+- Conformance matched by product class rather than by shared antigens, kept separate from antigen coverage.
+- The status model: up to date for age as the headline, a strict fully-vaccinated flag beside it, and doses outside the standard schedule labelled rather than called invalid.
+- Series that share a product class evaluated as one programme, with doses allocated by date; dose numbers and procedure codes as cross-checks; duplicate records detected by shared procedure code.
+- Peer Rust and JavaScript implementations kept in step by a shared conformance suite.
+- Schedule versions from 2006, 2010, 2014 and 2026, and a UK SNOMED product map.
+- A documentation site, an interactive demo and a presentation.
+"""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+commit_preprocessors = [
+    # Link bare GitHub issue and PR references.
+    { pattern = '\(#([0-9]+)\)', replace = "([#${1}](https://github.com/ohtf/greenbook/issues/${1}))" },
+]
+commit_parsers = [
+    { message = "^feat", group = "Added" },
+    { message = "^fix", group = "Fixed" },
+    { message = "^perf", group = "Performance" },
+    { message = "^docs?", group = "Documentation" },
+    { message = "^refactor", group = "Changed" },
+    { message = "^build", group = "Build" },
+    { message = "^chore\\(deps\\)", group = "Dependencies" },
+    { message = "^chore\\(release\\)", skip = true },
+    { message = "^chore", skip = true },
+    { message = "^ci", skip = true },
+    { message = "^test", skip = true },
+    { message = "^style", skip = true },
+    { body = ".*security", group = "Security" },
+]
+protect_breaking_commits = false
+filter_commits = false
+tag_pattern = "v[0-9]+\\.[0-9]+\\.[0-9]+"
+topo_order = false
+sort_commits = "newest"

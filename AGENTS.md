@@ -48,11 +48,8 @@ cd rust && cargo run --bin conformance -- --generate
 ## Before Every Commit
 
 ```sh
-cargo fmt --all --check --manifest-path rust/Cargo.toml
-cargo clippy --manifest-path rust/Cargo.toml --all-targets -- -D warnings
-cargo test --manifest-path rust/Cargo.toml
-cd js && node test/conformance.mjs
-node docs/demo/build-data.mjs && git diff --exit-code docs/demo/data.js docs/demo/engine.js
+s/lint     # cargo fmt --check and clippy -D warnings
+s/test     # rust tests, js conformance, demo assets up to date
 reuse lint
 ```
 
@@ -65,6 +62,16 @@ CI enforces all of the above plus `cargo audit`, REUSE compliance, and zizmor wo
 - Use a descriptive branch and PR if the repo moves to multiple contributors or protected-branch status.
 - PR descriptions: a two-or-three-line visible summary, then detail folded in `<details><summary>`.
 - Conventional commits (`feat(area):`, `fix:`, `docs:`, `chore(deps):`, `ci:`).
+
+## Releases
+
+Releases follow the house-style auto-tag cascade, through a pull request.
+
+1. On a clean, up-to-date `main`, run `s/version++ patch|minor|major`. While the version is 0.x, a breaking change is a minor bump.
+2. It runs `s/lint` and `s/test`, bumps `rust/Cargo.toml`, `rust/Cargo.lock` and `js/package.json`, regenerates `CHANGELOG.md` with git-cliff, commits `chore(release): vX.Y.Z` on a `release/vX.Y.Z` branch and opens a PR.
+3. Merge the PR as a merge commit, not a squash. `.github/workflows/auto-tag.yml` then tags the merge commit and runs `release.yml`, which publishes the GitHub Release from the changelog.
+
+Never tag by hand and never edit `CHANGELOG.md` directly: it is generated from commit messages, so write good conventional commit subjects. Cutting a release is externally visible, so ask before running `s/version++` unless the user has asked for the release.
 
 ## Editing Notes
 

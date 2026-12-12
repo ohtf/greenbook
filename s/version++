@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The one release action. Adapted from ohtf/clincalc's s/version++.
+#
+#   s/version++ [patch|minor|major] [--direct] [--auto-merge]
+#
+# Checks the tree, bumps the version in rust/Cargo.toml, rust/Cargo.lock and
+# js/package.json, regenerates CHANGELOG.md with git-cliff, and commits
+# `chore(release): vX.Y.Z`. By default it then pushes a `release/vX.Y.Z`
+# branch and opens a pull request against main. Merging that PR lands the
+# bump on main, where .github/workflows/auto-tag.yml creates the vX.Y.Z tag
+# and runs .github/workflows/release.yml.
+#
+#   --direct      push the release commit straight to main instead of a PR.
+#   --auto-merge  ask GitHub to merge the PR (as a merge commit) once CI passes.
+#
+# Releases go through a PR by default even though main is not yet protected,
+# so that CI runs on the release commit before it lands. Do not tag locally.
+#
+# Bump patch for fixes, minor for new capability or a breaking change while
+# the version is 0.x, major from 1.0 onwards for breaking changes.
+#
+# Requires cargo-edit (for `cargo set-version`), git-cliff, node, jq, and gh
+# for the pull request:
+#   cargo install cargo-edit --locked
+#   cargo install git-cliff --locked
+
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+usage() {
+  echo "Usage: s/version++ [patch|minor|major] [--direct] [--auto-merge]" >&2
+}
+
+bump="patch"; mode="pr"; auto_merge=false
+for arg in "$@"; do
+  case "$arg" in
+    patch|minor|major) bump="$arg" ;;
+    --direct) mode="direct" ;;
+    --pr) mode="pr" ;;
+    --auto-merge) auto_merge=true ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage; echo "Unknown argument: $arg" >&2; exit 2 ;;
+  esac
+done
+
+need() {
+  if ! command -v "$1" >/dev/null 2>&1; then
+    echo "s/version++ needs $1: $2" >&2
+    exit 1
+  fi
+}
+need cargo-set-version "cargo install cargo-edit --locked"
+need git-cliff "cargo install git-cliff --locked"
+need node "https://nodejs.org"
+need jq "install jq from your package manager"
+if [ "$mode" = "pr" ]; then
+  need gh "https://cli.github.com, then gh auth login"
+fi
+
+branch="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$branch" != "main" ]; then
+  echo "On '$branch'. Releases are cut from main." >&2
+  exit 1
+fi
+if ! git diff --quiet || ! git diff --cached --quiet; then
+  echo "The working tree has uncommitted changes. Commit them first." >&2
+  exit 1
+fi
+
+git pull --ff-only
+
+echo "Checks, as CI runs them: formatting, clippy, tests and conformance."
+s/lint
+s/test
+
+current="$(awk -F'"' '/^version[[:space:]]*=/ {print $2; exit}' rust/Cargo.toml)"
+cargo set-version --manifest-path rust/Cargo.toml --bump "$bump"
+next="$(awk -F'"' '/^version[[:space:]]*=/ {print $2; exit}' rust/Cargo.toml)"
+if [ -z "$next" ] || [ "$next" = "$current" ]; then
+  echo "The version did not change." >&2
+  exit 1
+fi
+tag="v$next"
+echo "Bumped $bump: $current -> $next"
+
+if git rev-parse -q --verify "refs/tags/$tag" >/dev/null \
+   || git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+  echo "Tag $tag already exists." >&2
+  git checkout -- rust/Cargo.toml
+  exit 1
+fi
+
+# Update only greenbook's own entry in the lockfile, not its dependencies.
+cargo update --manifest-path rust/Cargo.toml --workspace --quiet
+node -e '
+  const fs = require("fs");
+  const path = "js/package.json";
+  const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
+  pkg.version = process.argv[1];
+  fs.writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
+' "$next"
+
+if [ "$mode" = "pr" ]; then
+  relbranch="release/$tag"
+  if git rev-parse -q --verify "refs/heads/$relbranch" >/dev/null \
+     || git ls-remote --exit-code --heads origin "$relbranch" >/dev/null 2>&1; then
+    echo "Branch $relbranch already exists locally or on origin. Delete it first." >&2
+    exit 1
+  fi
+  git checkout -b "$relbranch"
+fi
+
+git-cliff --output CHANGELOG.md --tag "$tag"
+s/check-release-version "$tag"
+
+git add rust/Cargo.toml rust/Cargo.lock js/package.json CHANGELOG.md
+git commit -m "chore(release): $tag"
+
+if [ "$mode" = "direct" ]; then
+  git push origin main
+  echo
+  echo "Pushed $tag to main. auto-tag.yml will create the tag and run the release."
+  exit 0
+fi
+
+git push -u origin "$relbranch"
+body="Releases greenbook $tag. Merging this PR lets auto-tag.yml create the $tag tag and publish the GitHub Release from CHANGELOG.md.
+
+Merge it as a merge commit, not a squash, so the \`chore(release): $tag\` commit keeps its message and stays out of the changelog."
+pr_url="$(gh pr create --base main --head "$relbranch" --title "chore(release): $tag" --body "$body")"
+echo
+echo "Opened $pr_url"
+if [ "$auto_merge" = true ]; then
+  gh pr merge "$pr_url" --merge --auto --delete-branch
+  echo "Queued to merge once CI passes."
+fi
+git checkout main
+echo "Back on main. After the PR merges:"
+echo "  git pull --ff-only && git branch -d $relbranch"

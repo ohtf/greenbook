@@ -1,10 +1,13 @@
 # s/ scripts
 
-One process per script. Each script `exec`s the underlying tool and forwards `"$@"`.
+One repeated process per script. Simple scripts `exec` the underlying tool and forward `"$@"`.
 
 | Script | What it runs |
 | --- | --- |
 | `s/test` | Runs the Rust test suite, the JS conformance suite, and checks the demo assets are fresh. |
+| `s/lint` | Checks Rust formatting and runs clippy with warnings as errors, as CI does. |
+| `s/version++` | Cuts a release: checks, bumps the version, regenerates `CHANGELOG.md` and opens a `release/vX.Y.Z` pull request. See [AGENTS.md](../AGENTS.md#releases). |
+| `s/check-release-version` | Checks that every version-bearing file and `CHANGELOG.md` agree with a release tag. Used by `s/version++` and the release workflows. |
 | `s/docs` | Serves the Zensical docs site locally with live reload and opens a browser. |
 | `s/demo` | Serves the web demo (`docs/demo/`) on a local port and opens a browser. |
 | `s/present` | Serves the reveal.js presentation (`docs/presentation/`) on a local port and opens a browser. |
@@ -16,3 +19,4 @@ One process per script. Each script `exec`s the underlying tool and forwards `"$
 - Rust toolchain: [rustup](https://rustup.rs/). `cargo` and `rustc` follow the committed `rust-toolchain.toml`.
 - Docs deps: `pip install -r requirements.txt`.
 - Docker (only for `s/up`): install from <https://www.docker.com/>.
+- Releases (only for `s/version++`): `cargo install cargo-edit git-cliff --locked`, plus `jq`, `node` and an authenticated [`gh`](https://cli.github.com).
