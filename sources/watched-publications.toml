@@ -27,11 +27,11 @@ id = "complete-routine-immunisation-schedule"
 title = "Complete routine immunisation schedule (UKHSA)"
 url = "https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule"
 check = "govuk"
-reviewed_through = "2026-09-24T12:27:44Z"
+reviewed_through = "2026-11-30T08:01:07Z"
 
 [[publication]]
 id = "nhs-vaccinations-and-when-to-have-them"
 title = "NHS vaccinations and when to have them (nhs.uk)"
 url = "https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/"
 check = "nhsuk"
-reviewed_through = ""
+reviewed_through = "2026-12-01T10:00:36Z"
