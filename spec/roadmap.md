@@ -58,9 +58,8 @@ Clinical content. Each change needs a cited source and a human review before it 
 
 ## House-style audit
 
-Audit of 2026-12-07 against [pacharanero/house-style](https://github.com/pacharanero/house-style). HS-1 to HS-15 are done. The open items:
+Audit of 2026-12-07 against [pacharanero/house-style](https://github.com/pacharanero/house-style). HS-1 to HS-16 are done. The open items:
 
-- [ ] **HS-16 - Reset SIGPIPE on Unix in the CLI (nightly).** `greenbook versions rules | head -1` should not panic. See [rust-cli.md](https://github.com/pacharanero/house-style/blob/main/rust-cli.md#shape).
 - [ ] **HS-17 - Informative badges in the README (nightly).** CI status, licence and docs-site badges that link to their sources. See [repo-presentation.md](https://github.com/pacharanero/house-style/blob/main/repo-presentation.md).
 - [ ] **HS-18 - A hero image in the README.** A screenshot of the demo dashboard near the top. Check it at the README's rendered width.
 - [ ] **HS-19 - Check the docs navigation (nightly).** A dependency-free `s/check-docs-nav`, run in CI, that fails when a page under `docs/` is missing from `nav:` in `mkdocs.yml` or the nav names a page that does not exist. See [docs.md](https://github.com/pacharanero/house-style/blob/main/docs.md#documentation-operations).
@@ -71,16 +70,15 @@ Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an ap
 
 The [nightly runbook](./nightly.md) picks from this list, in this order. Each item is small, needs no clinical judgement, and has a stated test for done. Add an item here only when it meets those conditions.
 
-1. HS-16
-2. HS-19
-3. R19
-4. R18
-5. R17
-6. R11
-7. R16
-8. HS-17
-9. R9
-10. R20
+1. HS-19
+2. R19
+3. R18
+4. R17
+5. R11
+6. R16
+7. HS-17
+8. R9
+9. R20
 
 ## Deferred
 
@@ -96,4 +94,5 @@ Out of scope for now. The format and engine must not rule them out.
 - The current-schedule engine: programmes, dose sequencing by date with cross-checks, duplicate detection, unmatched doses.
 - Historical versions: selection by due date, `evaluate-auto`, `versions`, the source corpus, and schedule versions for 2006, 2010 and 2014.
 - House-style audit items HS-1 to HS-15: licensing and REUSE, CI hardening, SAFETY.md, Dependabot, docs, scripts and agent instructions.
+- HS-16: the CLI resets SIGPIPE, so piping its output into `head` no longer panics.
 - 2026-12: series accept a list of product classes and name their programme; birth-cohort conditions on series and doses; dated product maps; the release process; the schedule changelog; the documentation pass.

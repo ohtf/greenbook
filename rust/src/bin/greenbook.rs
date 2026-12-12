@@ -111,6 +111,12 @@ enum OutputFormat {
 }
 
 fn main() -> ExitCode {
+    // Restore the default SIGPIPE action, which the Rust runtime ignores, so
+    // that `greenbook ... | head` ends quietly instead of panicking on a closed
+    // pipe.
+    #[cfg(unix)]
+    reset_sigpipe();
+
     let cli = Cli::parse();
     match run(cli) {
         Ok(()) => ExitCode::SUCCESS,
@@ -515,5 +521,21 @@ fn series_label(s: SeriesCompletionStatus) -> &'static str {
         SeriesCompletionStatus::Partial => "PARTIAL    ",
         SeriesCompletionStatus::None => "NONE       ",
         SeriesCompletionStatus::NotApplicable => "N/A        ",
+    }
+}
+
+#[cfg(unix)]
+fn reset_sigpipe() {
+    // Declared here to avoid a dependency on the `libc` crate for one call.
+    // SIGPIPE is 13 and SIG_DFL is 0 on every Unix that Rust supports.
+    unsafe extern "C" {
+        fn signal(signum: i32, handler: usize) -> usize;
+    }
+    const SIGPIPE: i32 = 13;
+    const SIG_DFL: usize = 0;
+    // SAFETY: called once at the start of `main`, before any other thread
+    // exists or any output is written.
+    unsafe {
+        signal(SIGPIPE, SIG_DFL);
     }
 }
