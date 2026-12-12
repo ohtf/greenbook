@@ -69,6 +69,13 @@ pub struct Eligibility {
     pub population: String,
     #[serde(default)]
     pub male_born_on_or_after: Option<NaiveDate>,
+    /// Birth cohort: the series applies only to children born on or after this
+    /// date. Applies whatever the child's sex.
+    #[serde(default)]
+    pub born_on_or_after: Option<NaiveDate>,
+    /// Birth cohort: the series applies only to children born before this date.
+    #[serde(default)]
+    pub born_before: Option<NaiveDate>,
     #[serde(default)]
     pub notes: Option<String>,
 }
@@ -81,6 +88,58 @@ pub struct Dose {
     pub earliest_age: Option<AgeOffset>,
     pub latest_age: Option<AgeOffset>,
     pub min_interval_from_previous: Option<AgeOffset>,
+    /// Conditions on this one dose. A dose whose conditions do not hold is not
+    /// expected of the child: it is not due and does not count towards the
+    /// series' total.
+    #[serde(default)]
+    pub eligibility: Option<DoseEligibility>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DoseEligibility {
+    #[serde(default)]
+    pub born_on_or_after: Option<NaiveDate>,
+    #[serde(default)]
+    pub born_before: Option<NaiveDate>,
+}
+
+impl Dose {
+    /// Whether this dose is expected of a child born on `dob`.
+    pub fn applies_to(&self, dob: NaiveDate) -> bool {
+        self.eligibility
+            .as_ref()
+            .is_none_or(|e| in_birth_cohort(dob, e.born_on_or_after, e.born_before))
+    }
+}
+
+/// Whether `dob` falls in the half-open birth cohort `[on_or_after, before)`.
+/// A missing bound is unbounded on that side.
+pub fn in_birth_cohort(
+    dob: NaiveDate,
+    on_or_after: Option<NaiveDate>,
+    before: Option<NaiveDate>,
+) -> bool {
+    on_or_after.is_none_or(|d| dob >= d) && before.is_none_or(|d| dob < d)
+}
+
+fn check_cohort_bounds(
+    series: &str,
+    what: &str,
+    on_or_after: Option<NaiveDate>,
+    before: Option<NaiveDate>,
+) -> Result<(), ScheduleError> {
+    if let (Some(from), Some(to)) = (on_or_after, before) {
+        if from >= to {
+            return Err(ScheduleError::InvalidSeries {
+                series: series.to_string(),
+                reason: format!(
+                    "{what} birth cohort is empty: born_on_or_after {from} is not before born_before {to}"
+                ),
+            });
+        }
+    }
+    Ok(())
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -357,6 +416,8 @@ fn compatible_series(a: &Series, b: &Series) -> bool {
         && a.antigens == b.antigens
         && a.eligibility.population == b.eligibility.population
         && a.eligibility.male_born_on_or_after == b.eligibility.male_born_on_or_after
+        && a.eligibility.born_on_or_after == b.eligibility.born_on_or_after
+        && a.eligibility.born_before == b.eligibility.born_before
 }
 
 fn validate_referential_integrity(schedule: &Schedule) -> Result<(), ScheduleError> {
@@ -374,6 +435,22 @@ fn validate_referential_integrity(schedule: &Schedule) -> Result<(), ScheduleErr
                 series: series.id.clone(),
                 reason: "accepts lists no product class".into(),
             });
+        }
+        check_cohort_bounds(
+            &series.id,
+            "series",
+            series.eligibility.born_on_or_after,
+            series.eligibility.born_before,
+        )?;
+        for dose in &series.dose {
+            if let Some(e) = &dose.eligibility {
+                check_cohort_bounds(
+                    &series.id,
+                    &format!("dose {}", dose.number),
+                    e.born_on_or_after,
+                    e.born_before,
+                )?;
+            }
         }
         let mut seen = std::collections::HashSet::new();
         for class in &series.accepts {

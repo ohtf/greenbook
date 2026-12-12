@@ -119,3 +119,31 @@ fn rejects_a_missing_programme() {
         other => panic!("unexpected error: {other}"),
     }
 }
+
+#[test]
+fn rejects_an_empty_birth_cohort() {
+    let body = schedule_with("programme = \"example\"\naccepts = [\"A\"]").replace(
+        "population = \"all\"",
+        "population = \"all\"\nborn_on_or_after = \"2024-07-01\"\nborn_before = \"2024-07-01\"",
+    );
+    let path = write_temp("empty-cohort", &body);
+    match load_schedule(&path).unwrap_err() {
+        ScheduleError::InvalidSeries { reason, .. } => {
+            assert!(reason.contains("birth cohort is empty"), "{reason}")
+        }
+        other => panic!("unexpected error: {other}"),
+    }
+}
+
+#[test]
+fn rejects_an_unknown_key_on_a_dose_condition() {
+    let body = schedule_with("programme = \"example\"\naccepts = [\"A\"]").replace(
+        "target_age = \"8 weeks\"",
+        "target_age = \"8 weeks\"\n\n[series.dose.eligibility]\nborn_after = \"2024-07-01\"",
+    );
+    let path = write_temp("dose-condition-key", &body);
+    match load_schedule(&path).unwrap_err() {
+        ScheduleError::Toml(e) => assert!(e.to_string().contains("born_after"), "{e}"),
+        other => panic!("unexpected error: {other}"),
+    }
+}

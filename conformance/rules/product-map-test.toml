@@ -20,3 +20,15 @@ code = "synthetic-varicella"
 display = "Synthetic varicella vaccine"
 product_class = "Varicella"
 antigens = ["varicella"]
+
+[[product]]
+code = "synthetic-hib-menc"
+display = "Synthetic Hib/MenC vaccine"
+product_class = "Hib/MenC"
+antigens = ["hib", "meningococcal-c"]
+
+[[product]]
+code = "synthetic-6-in-1"
+display = "Synthetic 6-in-1 vaccine"
+product_class = "6-in-1"
+antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib", "hepatitis-b"]

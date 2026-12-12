@@ -117,7 +117,30 @@
 
   // --- Eligibility (spec/standard.md "Eligibility check") -------------------
 
+  // Whether a date of birth falls in the half-open birth cohort
+  // [onOrAfter, before). A missing bound is unbounded on that side.
+  function inBirthCohort(dob, onOrAfter, before) {
+    const t = parseDate(dob).getTime();
+    return (!onOrAfter || t >= parseDate(onOrAfter).getTime()) && (!before || t < parseDate(before).getTime());
+  }
+  function cohortDescription(onOrAfter, before) {
+    if (onOrAfter && before) return `born on or after ${onOrAfter} and before ${before}`;
+    if (onOrAfter) return `born on or after ${onOrAfter}`;
+    if (before) return `born before ${before}`;
+    return 'any date of birth';
+  }
+  // Whether a dose is expected of a child born on `dob`.
+  function doseApplies(dose, dob) {
+    const e = dose.eligibility;
+    return !e || inBirthCohort(dob, e.born_on_or_after, e.born_before);
+  }
+
   function checkEligibility(eligibility, record) {
+    // A birth cohort is decided by the date of birth alone, so it is checked
+    // first and is never uncertain.
+    if (!inBirthCohort(record.dob, eligibility.born_on_or_after, eligibility.born_before)) {
+      return { eligible: false, uncertain: false, note: `born on ${record.dob} - outside the birth cohort for this series (${cohortDescription(eligibility.born_on_or_after, eligibility.born_before)})` };
+    }
     const gender = record.gender;
     const isMale = gender === 'male';
     const isFemale = gender === 'female';
@@ -183,9 +206,9 @@
     return { kept, duplicates };
   }
 
-  // How many of a series' doses are due by the evaluation date.
-  function dosesDueFor(series, dob, evaluatedAt) {
-    return series.dose.filter((d) => ageOffsetToDate(d.earliest_age || d.target_age, dob).getTime() <= evaluatedAt.getTime()).length;
+  // How many of a series' applicable doses are due by the evaluation date.
+  function dosesDueFor(doses, dob, evaluatedAt) {
+    return doses.filter((d) => ageOffsetToDate(d.earliest_age || d.target_age, dob).getTime() <= evaluatedAt.getTime()).length;
   }
 
   // --- Per-programme evaluation ---------------------------------------------
@@ -193,11 +216,20 @@
   // doses are allocated across the series' slots in date order.
   function evaluateProgramme(group, programmeDoses, record, evaluatedAt) {
     const dob = parseDate(record.dob);
-    const eligs = group.map((s) => checkEligibility(s.eligibility, record));
+    // The doses of each series that apply to this child's birth cohort. A series
+    // with no applicable dose is not applicable to the child.
+    const applicable = group.map((s) => s.dose.filter((d) => doseApplies(d, record.dob)));
+    const eligs = group.map((s, gi) => {
+      const outcome = checkEligibility(s.eligibility, record);
+      if (outcome.eligible && applicable[gi].length === 0) {
+        return { eligible: false, uncertain: false, note: `no dose in this series applies to a child born on ${record.dob}` };
+      }
+      return outcome;
+    });
 
     // Slots from the eligible series, ordered by the date each dose targets.
     const slots = [];
-    group.forEach((s, gi) => { if (eligs[gi].eligible) for (const dose of s.dose) slots.push({ gi, dose }); });
+    group.forEach((s, gi) => { if (eligs[gi].eligible) for (const dose of applicable[gi]) slots.push({ gi, dose }); });
     slots.sort((a, b) => ageOffsetToDate(a.dose.target_age, dob).getTime() - ageOffsetToDate(b.dose.target_age, dob).getTime());
 
     let lastEligibleGi = -1;
@@ -261,8 +293,8 @@
     return group.map((s, gi) => {
       const elig = eligs[gi];
       const notes = elig.note ? [elig.note] : [];
-      const dosesExpected = s.dose.length;
-      const dosesDue = dosesDueFor(s, dob, evaluatedAt);
+      const dosesExpected = applicable[gi].length;
+      const dosesDue = dosesDueFor(applicable[gi], dob, evaluatedAt);
       if (!elig.eligible) {
         return {
           series_id: s.id, display_name: s.display_name, status: 'not_applicable',

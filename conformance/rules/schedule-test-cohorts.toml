@@ -1,0 +1,146 @@
+# Synthetic schedule for the conformance suite. It is not a real schedule.
+#
+# It exercises birth-cohort conditions, modelled on the change of 1 July 2024:
+# children born on or after that date have their second MMR dose and a fourth
+# 6-in-1 dose at 18 months and no Hib/MenC at one year. Children born before it
+# have Hib/MenC at one year and their second MMR dose at 3 years 4 months.
+
+[jurisdiction]
+country = "XX"
+schedule_authority = "Synthetic test data"
+product_coding_system = "synthetic"
+language = "en-GB"
+
+[schedule]
+valid_from = "2020-01-01"
+source_document = "Synthetic conformance schedule"
+source_url = "https://example.test/schedule-test-cohorts"
+
+[[series]]
+id = "mmr-first"
+display_name = "MMR (first dose)"
+description = "First dose of MMR."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+earliest_age = "12 months"
+
+[[series]]
+id = "mmr-second"
+display_name = "MMR (second dose)"
+description = "Second dose of MMR. Its age depends on the child's date of birth."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 2
+target_age = "18 months"
+earliest_age = "18 months"
+min_interval_from_previous = "4 weeks"
+
+[series.dose.eligibility]
+born_on_or_after = "2024-07-01"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+min_interval_from_previous = "4 weeks"
+
+[series.dose.eligibility]
+born_before = "2024-07-01"
+
+[[series]]
+id = "hib-menc"
+display_name = "Hib/MenC"
+description = "Hib/MenC at one year, for children born before 1 July 2024."
+programme = "hib-menc"
+accepts = ["Hib/MenC"]
+antigens = ["hib", "meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+born_before = "2024-07-01"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+earliest_age = "12 months"
+
+[[series]]
+id = "6-in-1-fourth"
+display_name = "6-in-1 (fourth dose)"
+description = "A fourth 6-in-1 dose at 18 months, for children born on or after 1 July 2024."
+programme = "6-in-1"
+accepts = ["6-in-1"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib", "hepatitis-b"]
+
+[series.eligibility]
+population = "all"
+born_on_or_after = "2024-07-01"
+
+[[series.dose]]
+number = 4
+target_age = "18 months"
+earliest_age = "18 months"
+
+[[antigen]]
+id = "measles"
+display_name = "Measles"
+snomed_concept = "14189004"
+
+[[antigen]]
+id = "mumps"
+display_name = "Mumps"
+snomed_concept = "36989005"
+
+[[antigen]]
+id = "rubella"
+display_name = "Rubella"
+snomed_concept = "36653000"
+
+[[antigen]]
+id = "hib"
+display_name = "Haemophilus influenzae type b (Hib)"
+snomed_concept = "433692003"
+
+[[antigen]]
+id = "meningococcal-c"
+display_name = "Meningococcal group C"
+snomed_concept = "860806007"
+
+[[antigen]]
+id = "diphtheria"
+display_name = "Diphtheria"
+snomed_concept = "397428000"
+
+[[antigen]]
+id = "tetanus"
+display_name = "Tetanus"
+snomed_concept = "76902006"
+
+[[antigen]]
+id = "pertussis"
+display_name = "Pertussis (whooping cough)"
+snomed_concept = "27836007"
+
+[[antigen]]
+id = "polio"
+display_name = "Poliomyelitis"
+snomed_concept = "398102009"
+
+[[antigen]]
+id = "hepatitis-b"
+display_name = "Hepatitis B"
+snomed_concept = "66071002"

@@ -1,0 +1,72 @@
+{
+  "comment": "Synthetic. Born 2024-08-01, after the 1 July 2024 cut-off, against conformance/rules/schedule-test-cohorts.toml. Had MMR at one year, then MMR and a fourth 6-in-1 dose at 18 months. Expect up to date for age at 2026-03-01, with Hib/MenC not applicable.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "younger",
+        "birthDate": "2024-08-01",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-mmr",
+              "display": "Synthetic MMR vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/younger"
+        },
+        "occurrenceDateTime": "2025-08-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-mmr",
+              "display": "Synthetic MMR vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/younger"
+        },
+        "occurrenceDateTime": "2026-02-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-6-in-1",
+              "display": "Synthetic 6-in-1 vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/younger"
+        },
+        "occurrenceDateTime": "2026-02-01"
+      }
+    }
+  ]
+}

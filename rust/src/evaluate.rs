@@ -32,7 +32,7 @@
 use crate::error::EvaluationError;
 use crate::fhir::{Immunisation, VaccinationRecord};
 use crate::products::ProductMap;
-use crate::schedule::{Dose, Eligibility, Schedule, Series};
+use crate::schedule::{in_birth_cohort, Dose, Eligibility, Schedule, Series};
 use chrono::{Datelike, Months, NaiveDate};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
@@ -294,10 +294,31 @@ fn evaluate_programme(
     record: &VaccinationRecord,
     evaluated_at: NaiveDate,
 ) -> Vec<SeriesStatus> {
-    // Eligibility per series in the group.
+    // Eligibility per series in the group, and the doses of each series that
+    // apply to this child's birth cohort. A series with no applicable dose is
+    // not applicable to the child.
+    let applicable: Vec<Vec<&Dose>> = group
+        .iter()
+        .map(|s| s.dose.iter().filter(|d| d.applies_to(record.dob)).collect())
+        .collect();
     let eligs: Vec<EligibilityOutcome> = group
         .iter()
-        .map(|s| check_eligibility(&s.eligibility, record))
+        .enumerate()
+        .map(|(gi, s)| {
+            let outcome = check_eligibility(&s.eligibility, record);
+            if outcome.eligible && applicable[gi].is_empty() {
+                EligibilityOutcome {
+                    eligible: false,
+                    uncertain: false,
+                    note: Some(format!(
+                        "no dose in this series applies to a child born on {}",
+                        record.dob
+                    )),
+                }
+            } else {
+                outcome
+            }
+        })
         .collect();
 
     // Build the ordered list of dose slots from the *eligible* series, sorted by
@@ -308,9 +329,9 @@ fn evaluate_programme(
         dose: &'a Dose,
     }
     let mut slots: Vec<Slot> = Vec::new();
-    for (gi, s) in group.iter().enumerate() {
+    for (gi, doses) in applicable.iter().enumerate() {
         if eligs[gi].eligible {
-            for dose in &s.dose {
+            for dose in doses {
                 slots.push(Slot { gi, dose });
             }
         }
@@ -425,8 +446,8 @@ fn evaluate_programme(
         .map(|(gi, s)| {
             let elig = &eligs[gi];
             let notes: Vec<String> = elig.note.clone().into_iter().collect();
-            let doses_expected = s.dose.len() as u32;
-            let doses_due = doses_due_for(s, record.dob, evaluated_at);
+            let doses_expected = applicable[gi].len() as u32;
+            let doses_due = doses_due_for(&applicable[gi], record.dob, evaluated_at);
 
             if !elig.eligible {
                 return SeriesStatus {
@@ -471,12 +492,11 @@ fn evaluate_programme(
         .collect()
 }
 
-/// How many of a series' defined doses are *due* by the evaluation date. A dose
-/// is due once its `earliest_age` (or `target_age`, if no earliest is set) is
-/// reached.
-fn doses_due_for(series: &Series, dob: NaiveDate, evaluated_at: NaiveDate) -> u32 {
-    series
-        .dose
+/// How many of a series' applicable doses are *due* by the evaluation date. A
+/// dose is due once its `earliest_age` (or `target_age`, if no earliest is set)
+/// is reached.
+fn doses_due_for(doses: &[&Dose], dob: NaiveDate, evaluated_at: NaiveDate) -> u32 {
+    doses
         .iter()
         .filter(|dose| {
             let due_at = dose.earliest_age.unwrap_or(dose.target_age).to_date(dob);
@@ -518,6 +538,8 @@ struct EligibilityOutcome {
 /// Decide whether a patient is eligible for a series.
 ///
 /// Rules (spec/standard.md §"Eligibility check"):
+/// - `born_on_or_after` / `born_before` restrict the series to a birth cohort,
+///   whatever the child's sex.
 /// - `population` "all" is universally eligible, subject to any
 ///   `male_born_on_or_after` cohort restriction on males.
 /// - `population` "female"/"male" requires the patient's sex to match.
@@ -525,6 +547,24 @@ struct EligibilityOutcome {
 ///   we treat the patient as eligible and set `uncertain` so the determination's
 ///   dependence on a missing data point is visible.
 fn check_eligibility(eligibility: &Eligibility, record: &VaccinationRecord) -> EligibilityOutcome {
+    // A birth cohort is decided by the date of birth alone, which is always
+    // known, so it is checked first and is never uncertain.
+    if !in_birth_cohort(
+        record.dob,
+        eligibility.born_on_or_after,
+        eligibility.born_before,
+    ) {
+        return EligibilityOutcome {
+            eligible: false,
+            uncertain: false,
+            note: Some(format!(
+                "born on {} - outside the birth cohort for this series ({})",
+                record.dob,
+                cohort_description(eligibility.born_on_or_after, eligibility.born_before)
+            )),
+        };
+    }
+
     let gender = record.gender.as_deref();
     let is_male = gender == Some("male");
     let is_female = gender == Some("female");
@@ -602,6 +642,16 @@ fn check_eligibility(eligibility: &Eligibility, record: &VaccinationRecord) -> E
                 }
             }
         }
+    }
+}
+
+/// Describe a birth cohort for a note, e.g. "born on or after 2024-07-01".
+fn cohort_description(on_or_after: Option<NaiveDate>, before: Option<NaiveDate>) -> String {
+    match (on_or_after, before) {
+        (Some(from), Some(to)) => format!("born on or after {from} and before {to}"),
+        (Some(from), None) => format!("born on or after {from}"),
+        (None, Some(to)) => format!("born before {to}"),
+        (None, None) => "any date of birth".into(),
     }
 }
 

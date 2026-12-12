@@ -505,10 +505,33 @@ Multiple `Immunization` resources in a single bundle constitute the complete pat
 
 ### Eligibility check
 
-Before evaluating a series for a patient, check:
+Before evaluating a series for a patient, check every condition in its `eligibility` table. All of them must hold:
 
-1. `eligibility.population` - if `"all"`, proceed. If `"female"` or `"male"`, check patient sex from the `Patient` resource.
-2. `eligibility.male_born_on_or_after` - if present and patient is male, check DOB >= this date. If DOB is before this date, mark series as `NotApplicable`.
+1. `born_on_or_after` and `born_before` - the birth cohort. If present, the patient's date of birth must be on or after the first date and before the second. This applies whatever the patient's sex. A patient outside the cohort makes the series `NotApplicable`.
+2. `population` - if `"all"`, proceed. If `"female"` or `"male"`, check patient sex from the `Patient` resource.
+3. `male_born_on_or_after` - if present and patient is male, check DOB >= this date. If DOB is before this date, mark series as `NotApplicable`.
+
+A single dose can carry its own birth cohort in a `[series.dose.eligibility]` table with the same `born_on_or_after` and `born_before` keys. A dose whose cohort excludes the patient is not expected of them: it is never due, and it does not count towards the series' total. If no dose of a series applies to the patient, the series is `NotApplicable`.
+
+This is how one schedule version expresses a change that depends on date of birth. From 1 January 2026 the second MMR dose is due at 18 months for children born on or after 1 July 2024, and at 3 years 4 months for children born before that date:
+
+```toml
+[[series.dose]]
+number = 2
+target_age = "18 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2024-07-01"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+
+[series.dose.eligibility]
+born_before = "2024-07-01"
+```
+
+Both bounds are half-open: `born_on_or_after` includes its date and `born_before` excludes it, so two cohorts that meet at one date do not overlap and leave no gap. A cohort whose `born_on_or_after` is not before its `born_before` is empty, and the loader rejects it.
 
 When the FHIR `Patient.gender` field is `other` or `unknown`, the evaluator treats the patient as eligible for any sex-restricted series and attaches an uncertainty flag to the result so downstream consumers can see that the determination depends on a missing data point.
 

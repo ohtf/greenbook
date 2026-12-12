@@ -10,7 +10,8 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 | **Schedule version** | A single dated snapshot of a schedule, stored as one file named for its `valid_from` date. | edition, revision |
 | **Series** | One vaccination programme within a schedule (e.g. 6-in-1 primary, MMR second dose), comprising an ordered set of doses. | programme, course |
 | **Dose** | A single *expected* administration within a series, carrying target / earliest / latest age and a minimum interval. | appointment, jab |
-| **Eligibility** | The predicate deciding whether a patient is in scope for a series (population, sex, birth cohort). | applicability |
+| **Eligibility** | The conditions deciding whether a patient is in scope for a series or a single dose: birth cohort, sex, and the male birth cohort for HPV. All must hold. | applicability |
+| **Birth cohort** | The children born in a date range, `born_on_or_after` to `born_before`. Used when a schedule change applies by date of birth. | age group |
 | **Jurisdiction** | The country and authority whose schedule this is (e.g. UK / UKHSA). The UK code is the ISO 3166 exceptionally-reserved `UK`, used over the primary alpha-2 `GB` so the UK-wide scope (incl. Northern Ireland) is unambiguous. | region, locale |
 
 ## Products and antigens

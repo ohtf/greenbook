@@ -1,0 +1,97 @@
+{
+  "status": "up_to_date_for_age",
+  "fully_vaccinated": true,
+  "evaluated_at": "2026-03-01",
+  "schedule_version": "2020-01-01",
+  "by_series": [
+    {
+      "series_id": "mmr-first",
+      "display_name": "MMR (first dose)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2025-08-01",
+          "age_at_dose": "1y",
+          "vaccine_code": "synthetic-mmr",
+          "display": "Synthetic MMR vaccine",
+          "assigned_dose_number": 1,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "series_id": "mmr-second",
+      "display_name": "MMR (second dose)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2026-02-01",
+          "age_at_dose": "1y 6mo",
+          "vaccine_code": "synthetic-mmr",
+          "display": "Synthetic MMR vaccine",
+          "assigned_dose_number": 2,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "series_id": "hib-menc",
+      "display_name": "Hib/MenC",
+      "status": "not_applicable",
+      "eligible": false,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": true,
+      "doses_recorded": [],
+      "notes": [
+        "born on 2024-08-01 - outside the birth cohort for this series (born before 2024-07-01)"
+      ]
+    },
+    {
+      "series_id": "6-in-1-fourth",
+      "display_name": "6-in-1 (fourth dose)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2026-02-01",
+          "age_at_dose": "1y 6mo",
+          "vaccine_code": "synthetic-6-in-1",
+          "display": "Synthetic 6-in-1 vaccine",
+          "assigned_dose_number": 4,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "unmatched_doses": [],
+  "duplicate_doses": []
+}

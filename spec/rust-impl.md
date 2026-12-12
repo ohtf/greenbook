@@ -134,6 +134,8 @@ pub struct Series {
 pub struct Eligibility {
     pub population: String,        // "all" | "female" | "male"
     pub male_born_on_or_after: Option<NaiveDate>,
+    pub born_on_or_after: Option<NaiveDate>, // birth cohort, any sex
+    pub born_before: Option<NaiveDate>,
     pub notes: Option<String>,
 }
 
@@ -144,6 +146,7 @@ pub struct Dose {
     pub earliest_age: Option<AgeOffset>,
     pub latest_age: Option<AgeOffset>,
     pub min_interval_from_previous: Option<Interval>,
+    pub eligibility: Option<DoseEligibility>, // birth cohort for this one dose
 }
 
 #[derive(Debug, Clone, Deserialize)]

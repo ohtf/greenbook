@@ -6,5 +6,7 @@
   {"id": "mmr-both-doses", "fixture": "mmr-both-doses.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm.toml", "evaluated_at": "2026-04-29"},
   {"id": "duplicate-echo", "fixture": "duplicate-echo.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm.toml", "evaluated_at": "2026-04-29"},
   {"id": "dose-number-mismatch", "fixture": "dose-number-mismatch.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm.toml", "evaluated_at": "2026-04-29"},
-  {"id": "mmrv-counts-in-two-programmes", "fixture": "mmrv-counts-in-two-programmes.json", "schedule": "conformance/rules/schedule-test-programmes.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2025-08-01"}
+  {"id": "mmrv-counts-in-two-programmes", "fixture": "mmrv-counts-in-two-programmes.json", "schedule": "conformance/rules/schedule-test-programmes.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2025-08-01"},
+  {"id": "cohort-born-before-july-2024", "fixture": "cohort-born-before-july-2024.json", "schedule": "conformance/rules/schedule-test-cohorts.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2026-03-01"},
+  {"id": "cohort-born-after-july-2024", "fixture": "cohort-born-after-july-2024.json", "schedule": "conformance/rules/schedule-test-cohorts.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2026-03-01"}
 ]

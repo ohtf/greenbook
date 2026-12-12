@@ -1,0 +1,53 @@
+{
+  "comment": "Synthetic. Born 2024-03-01, before the 1 July 2024 cut-off, against conformance/rules/schedule-test-cohorts.toml. Had MMR and Hib/MenC at one year. Expect up to date for age at 2026-03-01: the second MMR dose is not due until 3 years 4 months, and the fourth 6-in-1 dose does not apply.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "older",
+        "birthDate": "2024-03-01",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-mmr",
+              "display": "Synthetic MMR vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/older"
+        },
+        "occurrenceDateTime": "2025-03-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-hib-menc",
+              "display": "Synthetic Hib/MenC vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/older"
+        },
+        "occurrenceDateTime": "2025-03-01"
+      }
+    }
+  ]
+}
