@@ -35,6 +35,7 @@ body = """
 {% endfor %}
 """
 footer = """
+
 ## [0.0.1] - Before generated releases
 
 The proof of concept as it stood before releases were cut from commit messages. Version 0.0.1 was never tagged.

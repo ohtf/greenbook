@@ -44,6 +44,7 @@ Changes to schedule content are also described in each schedule file's `change_s
 - **engine**: Count age at dose in whole months from the date of birth ([1fab40a](https://github.com/ohtf/greenbook/commit/1fab40aeaf729f3d4398fafc73d70278854f8329))
 - **engine**: Report a dose dated before birth as a record error ([cd630b9](https://github.com/ohtf/greenbook/commit/cd630b94722964d52821c5a3588d205a30efb343))
 - **cli**: Reset SIGPIPE so piped output ends quietly ([fced088](https://github.com/ohtf/greenbook/commit/fced088b85cebd71092f763be3661c4921d13943))
+
 ## [0.0.1] - Before generated releases
 
 The proof of concept as it stood before releases were cut from commit messages. Version 0.0.1 was never tagged.

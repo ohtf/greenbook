@@ -48,10 +48,6 @@ Clinical content. Each change needs a cited source and a human review before it 
 - [ ] **R20 - Use the MMR catch-up scenarios (nightly).** Turn the scenarios in [`test-data/mmr-test-scenarios.md`](../test-data/mmr-test-scenarios.md) into tests, or record why a scenario cannot be tested yet. Done when each scenario is a test or has a note.
 - [ ] **R21 - A late presenter.** A child who first presents at three with no vaccinations. Catch-up rules are deferred, so the case records what the engine says today.
 
-### Releases
-
-- [ ] **R22 - Cut the first release, v0.1.0.** With `s/version++ minor`. Externally visible, so it needs Marcus's go-ahead.
-
 ## House-style audit
 
 Audit of 2026-12-07 against [pacharanero/house-style](https://github.com/pacharanero/house-style). HS-1 to HS-16 and HS-19 are done. The open items:
@@ -90,5 +86,6 @@ Out of scope for now. The format and engine must not rule them out.
 - R18: conformance cases `sex-unknown-hpv` and `male-born-before-hpv-cohort`, on synthetic rules, cover every eligibility rule that depends on sex, including the `eligibility_uncertain` flag.
 - R11: a dose dated before birth is outside the standard schedule with a note to check the record, and its age shows as "before birth". Conformance case `dose-dated-before-birth`.
 - Schedule data review: Marcus reviews every change to `rules/` before it merges, and `s/check-schedule-sources` reports unreviewed updates to the published schedule each night. Decided 2026-12-12.
+- R22: v0.1.0, the first release, published as a GitHub Release on 2026-12-12.
 - R23: releases are GitHub Releases only, with no binaries, crates.io or npm, while greenbook is a proof of concept. Decided 2026-12-12.
 - 2026-12: series accept a list of product classes and name their programme; birth-cohort conditions on series and doses; dated product maps; the release process; the schedule changelog; the documentation pass.
