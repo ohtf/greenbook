@@ -74,6 +74,12 @@ enum Command {
         #[arg(long, default_value = "UK")]
         country: String,
     },
+    /// Print the name and version of this tool.
+    Version {
+        /// Output format.
+        #[arg(long, value_enum, default_value_t = VersionFormat::Text)]
+        format: VersionFormat,
+    },
     /// Generate or install shell completions.
     Completions {
         #[command(subcommand)]
@@ -110,12 +116,32 @@ enum OutputFormat {
     Status,
 }
 
+#[derive(Copy, Clone, Debug, clap::ValueEnum)]
+enum VersionFormat {
+    /// One line, the same as `--version`.
+    Text,
+    /// A JSON object with `name` and `version`.
+    Json,
+}
+
+const NAME: &str = env!("CARGO_PKG_NAME");
+const VERSION: &str = env!("CARGO_PKG_VERSION");
+
 fn main() -> ExitCode {
     // Restore the default SIGPIPE action, which the Rust runtime ignores, so
     // that `greenbook ... | head` ends quietly instead of panicking on a closed
     // pipe.
     #[cfg(unix)]
     reset_sigpipe();
+
+    // clap answers `-V` and `--version`. A lone lowercase `-v` or the
+    // single-dash `-version` is also an attempt to get the version, so answer
+    // it the same way instead of with an "unexpected argument" error.
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() == 2 && matches!(args[1].as_str(), "-v" | "-version") {
+        println!("{NAME} {VERSION}");
+        return ExitCode::SUCCESS;
+    }
 
     let cli = Cli::parse();
     match run(cli) {
@@ -243,6 +269,19 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                         version.path.display()
                     );
                 }
+            }
+            Ok(())
+        }
+        Command::Version { format } => {
+            match format {
+                VersionFormat::Text => println!("{NAME} {VERSION}"),
+                VersionFormat::Json => println!(
+                    "{}",
+                    serde_json::to_string_pretty(&serde_json::json!({
+                        "name": NAME,
+                        "version": VERSION,
+                    }))?
+                ),
             }
             Ok(())
         }
