@@ -1,48 +1,53 @@
 # Why a computable version is necessary
 
-If the PDF works for clinicians, why build a computable schedule at all? Because the hard questions are not about *reading* the schedule - they are about *evaluating a patient against it*, and that is something only a machine can do at scale, correctly, and repeatably.
+A clinician can read the PDF. The hard part is checking one particular child's record against it, and doing that correctly for every child, every time. That needs software, and the software needs the schedule as data.
 
-## The schedule is not one document - it is a series of versions
+## The schedule keeps changing
 
-The NHS childhood schedule has changed substantially and repeatedly:
+The routine childhood schedule has changed many times:
 
 | Year | Change |
-|------|--------|
-| 1992 | Hib introduced |
-| 1999 | MenC introduced |
-| 2006 | PCV introduced |
-| 2013 | Rotavirus introduced |
-| 2015 | MenB introduced |
-| 2017 | 5-in-1 → 6-in-1 |
-| 2019 | HPV extended to boys |
-| 2020 | PCV 3+0 → 2+1 |
+| --- | --- |
+| 1992 | Hib vaccine introduced |
+| 1999 | MenC vaccine introduced |
+| 2006 | Pneumococcal vaccine introduced |
+| 2008 | HPV vaccine offered to girls |
+| 2013 | Rotavirus vaccine introduced; a teenage MenC booster replaces the MenC dose at four months |
+| 2015 | MenB vaccine for babies; MenACWY replaces the teenage MenC booster |
+| 2017 | The 6-in-1 vaccine, which adds hepatitis B, replaces the 5-in-1 |
+| 2019 | HPV vaccine offered to boys |
+| 2020 | Pneumococcal vaccine reduced from three doses to two |
+| 2025 | Hib/MenC at one year withdrawn; the second MenB dose moves to 12 weeks and the first pneumococcal dose to 16 weeks |
+| 2026 | A new appointment at 18 months; MMRV replaces MMR |
 
-A child born in **1998** has a genuinely different "complete" schedule than one born in **2010** or **2020**. Any system that applies *today's* schedule to *all* patients will over- or under-flag.
+[How the schedule has changed](how-the-schedule-has-changed.md) describes each change since 2006 in more detail, with the document that announced it.
 
-## A failure mode that exists in the wild
+A child born in 1998 was offered a different set of vaccines from a child born in 2010 or 2020. Several of the changes also apply by date of birth rather than by date: the 6-in-1 was for babies born on or after 1 August 2017, and the 18-month appointment is for children born on or after 1 July 2024. A system that applies today's schedule to every child will report the wrong doses as missing.
 
-This is not hypothetical. SystmOne Online's patient-facing childhood vaccination view has been observed presenting a naive grid of the **current** national routine schedule projected onto a patient's historical record, with due dates filled across antigens and age bands that were not all part of the schedule for that birth cohort. It is an understandable implementation shortcut - a static current-schedule table is much easier to build than a valid-time evaluator - but it is exactly the failure mode greenbook is designed to avoid.
+## It happens in practice
 
-The hard part is not drawing a table. The hard part is answering, for a real person and a real evaluation date: which schedule version applied, which products existed then, which doses were due by then, and whether the recorded history conforms to that historical schedule.
+SystmOne Online's patient view of childhood vaccinations has been seen laying the current routine schedule over a patient's whole history, with due dates for vaccines that were not part of the schedule for that child's birth cohort. A fixed table of today's schedule is much easier to build than a check against the schedule in force at each date, so the shortcut is understandable. It is the mistake greenbook is built to avoid.
 
-## This is a valid-time problem
+For a real child on a real date, the questions are: which schedule version applied when each dose fell due, which products were in use then, which doses were due by the date of the check, and whether the record meets the schedule that applied.
 
-The schedule is not a single document but a series of **versioned snapshots**, each with a `valid_from` date. Evaluating a patient born in 2003 requires the schedule **as it stood in 2003**, not today's schedule.
+## Every version has a date
 
-greenbook models this directly: **one file per schedule version**, dated by its `valid_from`, plus `evaluate-auto`, which builds a patient-specific effective schedule by selecting each expected dose from the version in force when that dose first became due. The first curated historical slices are now in `rules/`, with more Green Book revisions being added incrementally.
+The schedule is a series of versions, each with the date it took effect. Checking the record of a child born in 2003 needs the schedule as it stood in 2003 and in the years after, not the schedule as it stands today.
 
-## The vision: invert the pipeline
+greenbook keeps one file per schedule version, named by the date it took effect. The `evaluate-auto` command builds a schedule for one child by taking each expected dose from the version in force when that dose fell due. Product maps, which say what each vaccine product is, are versioned the same way. Four schedule versions are in `rules/` so far, and more are being added from past editions of the Green Book.
 
-Today the data flows one way - from a Word document, to a PDF, to hand-written code. What if the **computable schedule were the source of truth**, and everything else were generated from it?
+## Turning the pipeline round
+
+Today the schedule travels one way: a Word document becomes a PDF, and the PDF becomes code in each supplier's system. If the computable schedule came first, everything else could be generated from it:
 
 ```
-Experts author the computable Schedule
+Experts write the computable schedule
         │
-        ├──→  the published PDF / age-centric table   (rendered)
-        ├──→  GOV.UK and other websites               (rendered)
-        └──→  clinical decision support in every system (one trusted source)
+        ├──→  the published PDF and the table by age   (generated)
+        ├──→  GOV.UK and other websites                (generated)
+        └──→  the rules in every clinical system       (all reading the same data)
 ```
 
-Vaccination and public-health experts would author schedule changes **directly** in a computable format. Every downstream publication - PDFs, websites, clinical tools - would be **rendered from the same trusted data**, instead of each vendor reverse-engineering a PDF and quietly diverging.
+Immunisation experts would write schedule changes directly in the computable format. The PDF, the websites and the clinical systems would all read the same data, so two systems that disagreed about a child would point to a bug that could be found and fixed.
 
-That is the long-term goal. The rest of this site shows the [domain model](../concepts/domain-model.md) that makes it possible, and the [engine](../getting-started.md) that proves it can be evaluated.
+That is the long-term aim. The [domain model](../concepts/domain-model.md) describes how the schedule is structured, and [getting started](../getting-started.md) shows the engine working on real examples.

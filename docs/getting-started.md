@@ -1,21 +1,21 @@
 # Getting started
 
-greenbook has two peer implementations of the same [specification](https://github.com/pacharanero/greenbook/tree/main/spec): a **reference** implementation in **Rust** (with a CLI) and a peer implementation in **JavaScript** (a dependency-free module that also powers the [demo](demo/index.html)). Both are kept in step by one shared [conformance suite](https://github.com/pacharanero/greenbook/tree/main/conformance).
+greenbook has two implementations of the same [specification](https://github.com/ohtf/greenbook/tree/main/spec). The reference implementation is in Rust and has a command-line tool. The JavaScript implementation is a single file with no dependencies, and it runs the [demo](demo/index.html). A shared [conformance suite](https://github.com/ohtf/greenbook/tree/main/conformance) checks that both give the same answers.
 
-There are no published binaries yet - this is a proof-of-concept, so you run it from a clone:
+There are no published releases yet, so run it from a clone:
 
 ```sh
-git clone https://github.com/pacharanero/greenbook.git
+git clone https://github.com/ohtf/greenbook.git
 cd greenbook
 ```
 
-All commands below run **from the repo root**, so the canonical data paths (`rules/…`, `conformance/…`) resolve.
+Run every command below from the root of the repository, so that the data paths (`rules/…`, `conformance/…`) resolve.
 
 ## Evaluate a patient
 
 === ":material-language-rust: Rust"
 
-    With a [Rust toolchain](https://rustup.rs) (stable):
+    With a [Rust toolchain](https://rustup.rs) installed:
 
     ```sh
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -26,16 +26,18 @@ All commands below run **from the repo root**, so the canonical data paths (`rul
       --evaluated-at 2026-04-29
     ```
 
-    `evaluate <schedule> <product-map> <bundle>` takes an optional `--evaluated-at YYYY-MM-DD` (defaults to today) and `--format report|json|status`. The default `report` prints the full per-series breakdown. For historical schedule selection, use `evaluate-auto <rules-dir> <product-map> <bundle>`; it builds an effective schedule from the versions in `rules-dir`, selecting each dose slot by the schedule version in force when that dose first became due.
+    `evaluate <schedule> <product-map> <bundle>` checks a record against one schedule file. `--evaluated-at YYYY-MM-DD` sets the date of the check and defaults to today. `--format report|json|status` chooses the output; the default `report` shows every series.
 
-    You can inspect the curated historical schedule slices:
+    To check a record against the schedule versions that applied to that child, use `evaluate-auto <rules-dir> <bundle>`. It takes each expected dose from the schedule version in force when that dose fell due, and uses the product map version in force on the date of the check. `--product-map <file>` overrides the product map.
+
+    List the schedule and product map versions:
 
     ```sh
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
       versions rules --country UK
     ```
 
-    And evaluate a historical record automatically:
+    Check a child born in 2006 against the schedules that applied to them:
 
     ```sh
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -46,9 +48,11 @@ All commands below run **from the repo root**, so the canonical data paths (`rul
       --verbose
     ```
 
+    `evaluate-auto` stops with an error if any of the child's doses fell due in a period no schedule file covers. At present that includes 20 September 2016 to 31 December 2025; see [how the schedule has changed](green-book/how-the-schedule-has-changed.md).
+
 === ":material-language-javascript: JavaScript"
 
-    With [Node](https://nodejs.org) (and `python3`, used to read the TOML sources, exactly as the demo build does). `greenbook.js` is a single UMD file with **no runtime dependencies**:
+    With [Node](https://nodejs.org), plus `python3` to read the TOML sources, as the demo build does. `greenbook.js` is a single UMD file with no runtime dependencies:
 
     ```js
     import gb from './js/greenbook.js';     // or: const gb = require('./js/greenbook.js')
@@ -59,11 +63,11 @@ All commands below run **from the repo root**, so the canonical data paths (`rul
     console.log(status.status);             // "up_to_date_for_age"
     ```
 
-    `schedule` and `productMap` are the parsed TOML sources (objects, not text). The result shape matches the reference engine, plus a JS-only `by_antigen` coverage view. The easiest way to *see* the JS engine running is the [interactive demo](demo/index.html), which is this exact module in the browser.
+    `schedule` and `productMap` are the parsed TOML sources, as objects. The result has the same shape as the reference engine's, plus a `by_antigen` coverage view that only the JavaScript engine produces. The quickest way to see it working is the [interactive demo](demo/index.html), which runs this same file in the browser.
 
 ## The headline answer, green or red
 
-Most of the time you do not want the JSON - you want the one-line verdict. The `status` format **filters everything else out** and prints a single coloured line: green for up to date, red for not.
+Most of the time you want the one-line answer, not the JSON. `--format status` prints only the headline, as one coloured line: green for up to date, red for not.
 
 === ":material-language-rust: Rust"
 
@@ -81,7 +85,7 @@ Most of the time you do not want the JSON - you want the one-line verdict. The `
     <span style="color:#2e7d32;font-weight:700">Up to date for age</span>
     </div>
 
-    Point it at a child who has missed due doses and you get the red verdict instead:
+    For a child who has missed doses that are due, the line is red:
 
     ```sh
     # … conformance/fixtures/behind-for-age-toddler.json … --format status
@@ -93,7 +97,7 @@ Most of the time you do not want the JSON - you want the one-line verdict. The `
 
 === ":material-language-javascript: JavaScript / jq"
 
-    If you would rather filter the JSON yourself - to script against it, or pull out one field - emit `--format json` and pipe through [`jq`](https://jqlang.github.io/jq/):
+    To pull out one field yourself, ask for `--format json` and pipe it through [`jq`](https://jqlang.github.io/jq/):
 
     ```sh
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -109,9 +113,9 @@ Most of the time you do not want the JSON - you want the one-line verdict. The `
     up_to_date_for_age
     ```
 
-    The same `.status` field is what the JS engine returns as `status.status`.
+    The JavaScript engine returns the same field as `status.status`.
 
-!!! note "Colour is terminal-only"
-    `--format status` emits ANSI colour only when stdout is a terminal and `NO_COLOR` is unset, so piping into a file or another command gives clean, plain text (`Up to date for age`).
+!!! note "Colour only in a terminal"
+    `--format status` prints colour only when the output is a terminal and `NO_COLOR` is not set. Piped into a file or another command, it gives plain text (`Up to date for age`).
 
-Now that you can get the headline, the [walkthrough](walkthrough.md) drills past it - into which series conform, which diseases are covered, and how the engine handles the messy cases - using the bundled conformance fixtures.
+The [walkthrough](walkthrough.md) goes further: which series a record meets, which diseases it covers, and how the engine handles untidy records, using the bundled conformance fixtures.

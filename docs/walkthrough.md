@@ -1,22 +1,24 @@
 # Walkthrough
 
-The [headline answer](getting-started.md) is the start, not the end. This walkthrough drills past it using the bundled **conformance fixtures** - the same FHIR bundles every implementation is tested against. Each one is a small, deliberate scenario.
+The [headline answer](getting-started.md) is where to start, not where to stop. This walkthrough looks behind it using the conformance fixtures: small FHIR bundles, each built to show one behaviour, that every implementation is tested against.
 
-Every command runs from the repo root and uses the Rust CLI; the JavaScript engine and the [interactive demo](demo/index.html) produce the same results.
+Every command runs from the root of the repository and uses the Rust command-line tool. The JavaScript engine and the [interactive demo](demo/index.html) give the same results.
 
-| Fixture | Demonstrates |
-|---------|--------------|
-| `six-month-fully-vaccinated` | An on-schedule infant: up to date for age, not yet fully vaccinated |
-| `behind-for-age-toddler` | Primary doses given, 12-month visit missed → behind for age |
-| `out-of-schedule-doses` | Doses too early / too late → labelled, not counted |
-| `unmatched-doses` | A 5-in-1 and an unknown code → surfaced, not dropped |
-| `mmr-both-doses` | One product class, two series → allocated correctly |
-| `duplicate-echo` | Same jab recorded twice → duplicate detected |
-| `dose-number-mismatch` | Recorded dose number wrong → date order wins, flagged |
+| Fixture | What it shows |
+|---------|---------------|
+| `six-month-fully-vaccinated` | A baby who has had every dose so far: up to date for age, not yet fully vaccinated |
+| `behind-for-age-toddler` | Infant doses given, one-year appointment missed: behind for age |
+| `out-of-schedule-doses` | Doses given too early and too late: recorded, not counted |
+| `unmatched-doses` | A 5-in-1 dose and an unknown product code: listed, not dropped |
+| `mmr-both-doses` | Two MMR series sharing their doses by date |
+| `duplicate-echo` | The same vaccination recorded twice: duplicate detected |
+| `dose-number-mismatch` | A wrong recorded dose number: date order wins, and the mismatch is flagged |
+| `mmrv-counts-in-two-programmes` | One MMRV dose counting towards MMR and towards varicella (synthetic rules) |
+| `cohort-born-before-july-2024`, `cohort-born-after-july-2024` | Doses that depend on date of birth (synthetic rules) |
 
-## Conformance: which series are satisfied
+## Which series are met
 
-Drop `--format status` and the default `report` shows conformance **per series** - the heart of the engine. For the on-schedule 6-month-old:
+Without `--format status`, the default report shows conformance for each series. For the 6-month-old:
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -34,14 +36,17 @@ By series:
       - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Infanrix Hexa vaccine (product)]
       - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Infanrix Hexa vaccine (product)]
       - ok              2026-02-18  dose 3  (3mo 2w 6d)  [Infanrix Hexa vaccine (product)]
+  [COMPLETE   ] Rotavirus (2/2 due, 2 total) - up to date
+      - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Rotarix vaccine (product)]
+      - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Rotarix vaccine (product)]
   [PARTIAL    ] MenB (2/2 due, 3 total) - up to date
 ```
 
-Read the counts as **valid / due (total)**. MenB is `PARTIAL` (2 of 3 doses) yet still "up to date" - its third dose is not due until 12 months, so it is not held against a 6-month-old. The booster series (Hib/MenC, Td/IPV) show **no doses and no spurious flags**, because conformance matches by [product class](concepts/conformance-vs-coverage.md): a 6-in-1 dose is never dragged into a booster series through shared antigens.
+Read the counts as valid doses out of those due, then the series total. MenB is `PARTIAL`, with 2 of 3 doses, but still up to date: its third dose is not due until 12 months, so it is not held against a 6-month-old. The Hib/MenC and Td/IPV boosters show no doses and no false flags, because a dose counts only towards a series that accepts its [product class](concepts/conformance-vs-coverage.md). A 6-in-1 dose is never pulled into a booster series because of shared antigens.
 
 ## Behind for age
 
-Take a toddler with the same infant doses but who missed every 12-month appointment:
+A toddler with the same infant doses who missed the one-year appointment:
 
 ```sh
 # … conformance/fixtures/behind-for-age-toddler.json …
@@ -49,24 +54,30 @@ Take a toddler with the same infant doses but who missed every 12-month appointm
 
 ```text
 Up-to-date status: BEHIND_FOR_AGE
+  [PARTIAL    ] MenB (2/3 due, 3 total) - BEHIND
+  [PARTIAL    ] PCV (pneumococcal) (1/2 due, 2 total) - BEHIND
+  [NONE       ] Hib/MenC booster (0/1 due, 1 total) - BEHIND
+  [NONE       ] MMR (first dose) (0/1 due, 1 total) - BEHIND
 ```
 
-The infant series are still `COMPLETE`, but the series due at 12 months are now overdue, so the headline flips to `BEHIND_FOR_AGE`. The per-series breakdown is the catch-up worklist.
+The infant series are still complete, but four doses due at one year are missing, so the headline turns to `BEHIND_FOR_AGE`. The series marked `BEHIND` are the list of doses to catch up.
 
 ## Outside the standard schedule
 
-`out-of-schedule-doses` has a 6-in-1 second dose given a week too soon and a rotavirus dose given after its hard cutoff. Those doses are **recorded but do not count**, and each carries a reason:
+`out-of-schedule-doses` has a second 6-in-1 dose given a week too early and a rotavirus dose given after its cut-off. Both are recorded, neither counts, and each carries its reason:
 
 ```text
-      - OUT-OF-SCHEDULE 2025-12-31  dose 2  (...)  [Infanrix Hexa vaccine (product)]
-          ! given before earliest_age ...
+      - OUT-OF-SCHEDULE  2025-12-31  dose 2  (2mo 2d)  [Infanrix Hexa vaccine (product)]
+          ! given before earliest_age 10 weeks (2026-01-07) - outside standard schedule
+      - OUT-OF-SCHEDULE  2026-03-01  dose 1  (4mo 1d)  [Rotarix vaccine (product)]
+          ! given after latest_age 14 weeks 6 days (2026-02-10) - outside standard schedule
 ```
 
-The engine does not call them "invalid" or hide them - they were real clinical events, [labelled](concepts/status-model.md) as outside the standard schedule.
+The engine does not call these doses invalid or leave them out. They were real vaccinations, so they are [labelled](concepts/status-model.md) as outside the standard schedule for a person to review.
 
 ## Unmatched doses
 
-`unmatched-doses` contains a Pediacel **5-in-1** (gone from the 2026 schedule) and an unknown code. Neither is silently dropped:
+`unmatched-doses` has a Pediacel 5-in-1 dose, which the 2026 schedule no longer uses, and a product code the product map does not know. Both are listed:
 
 ```text
 Unmatched doses:
@@ -75,11 +86,11 @@ Unmatched doses:
   - 2026-01-21  [Unknown investigational vaccine]  (unknown product code (not in the product map))
 ```
 
-A 5-in-1 is unmatched **against today's schedule**; under [historical versioning](green-book/why-computable.md) it conforms to a schedule version that actually asked for a 5-in-1 primary course.
+The 5-in-1 dose is unmatched against today's schedule. Checked against the schedule version that asked for a 5-in-1 course, it counts; the next section shows this.
 
-## Historical schedule selection
+## The schedule that applied at the time
 
-The `rules/` directory now contains curated historical slices, not just the current schedule. List them with:
+`rules/` holds several schedule versions and product map versions. List them with:
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -87,15 +98,21 @@ cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
 ```
 
 ```text
-2006-11-01  effective_to=2010-12-01  rules/schedule-uk-2006-11-01.toml
-2010-12-01  effective_to=2013-05-07  rules/schedule-uk-2010-12-01.toml
-2014-09-01  effective_to=2016-09-20  rules/schedule-uk-2014-09-01.toml
-2026-01-01  effective_to=open        rules/schedule-uk-2026-01-01.toml
+Schedule versions:
+2006-11-01  effective_to=2010-12-01  rules/schedule-uk-2006-11-01.toml  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
+2010-12-01  effective_to=2013-05-07  rules/schedule-uk-2010-12-01.toml  Green Book Chapter 11, December 2010, Table 11.1
+2014-09-01  effective_to=2016-09-20  rules/schedule-uk-2014-09-01.toml  Green Book Chapter 11, April 2014, Table 11.1
+2026-01-01  effective_to=open  rules/schedule-uk-2026-01-01.toml  Green Book Chapter 11, updated 30 March 2026
+
+Product map versions (snomed-uk-dm):
+2006-11-01  effective_to=open  rules/product-map-uk-snomed-dm-2006-11-01.toml
 ```
 
-`evaluate-auto` builds an effective schedule for the patient by selecting each expected dose slot from the schedule version in force when that dose first became due. This is the feature that makes historical review tractable.
+(The full output also prints each version's summary of changes.) There are gaps between some versions, and [how the schedule has changed](green-book/how-the-schedule-has-changed.md) lists what is missing.
 
-The bundled historical demo is a child born in November 2006 with one Pediacel 5-in-1 dose at two months:
+`evaluate-auto` builds a schedule for one child by taking each expected dose from the schedule version in force when that dose fell due. This is what makes it practical to review an older record.
+
+The bundled example is a child born in November 2006 with one Pediacel 5-in-1 dose at two months:
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -108,6 +125,10 @@ cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
 Schedule version:  2006-11-01
 Product map:       rules/product-map-uk-snomed-dm-2006-11-01.toml (valid from 2006-11-01)
 Schedule rule:     dose slots are selected from the schedule version in force when each dose first became due; not-yet-due slots are projected from the version in force on evaluated_at
+Schedule versions:
+  - 2006-11-01 to 2010-12-01  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
+Up-to-date status: BEHIND_FOR_AGE
+Fully vaccinated:  no (strict: every eligible series complete)
 
 By series:
 ---------
@@ -116,9 +137,9 @@ By series:
   [NONE       ] PCV (pneumococcal) (0/1 due, 3 total) - BEHIND
 ```
 
-The child is **not** up to date overall, because a PCV dose was also due by the evaluation date. But the Pediacel dose itself is correctly matched to the 2006 `5-in-1` series.
+The child is behind overall, because a pneumococcal dose was also due by the date of the check. The Pediacel dose itself counts towards the 2006 5-in-1 series.
 
-Point the same record at the 2026 schedule manually and you get the naive failure mode:
+Check the same record against the 2026 schedule instead, and you get the mistake that greenbook exists to avoid:
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
@@ -132,14 +153,14 @@ Unmatched doses:
   - 2007-01-01  [Pediacel (product)]  (product class "5-in-1" has no series in this schedule version)
 ```
 
-That is the difference between projecting today's schedule backwards and evaluating the record against the schedule that existed at the time.
+That is the difference between laying today's schedule over an old record and checking the record against the schedule that existed at the time.
 
-## One class, two series; and duplicate echoes
+## Shared doses and duplicate records
 
-Two cases that trip up naive tools:
+Two cases that catch out simpler tools:
 
-- **`mmr-both-doses`** - `MMR` is one product class serving *two* series (first and second dose). The engine allocates the recorded doses across the series' slots **by date order**, so both land correctly with no "extra dose" or "too early" flag.
-- **`duplicate-echo`** - the same physical jab recorded twice by two systems. Detected by the shared SNOMED procedure code; the earliest is kept, the rest reported:
+- `mmr-both-doses`: the first- and second-dose MMR series are in one programme, so the recorded doses are shared between them by date. Both land in the right series, with no "extra dose" or "too early" flag.
+- `duplicate-echo`: the same vaccination recorded twice, by two systems. The shared SNOMED procedure code identifies the duplicate; the earliest record is kept and the other listed:
 
 ```text
 Duplicate doses:
@@ -147,13 +168,46 @@ Duplicate doses:
   - 2026-01-10  [Infanrix Hexa vaccine (product)]  (likely duplicate of 2025-12-24; same procedure code)
 ```
 
-`dose-number-mismatch` is the related case: a dose recorded as "dose 2" that the dates prove is dose 1. **Date order is authoritative**; the recorded number is a cross-check that raises a soft flag rather than being trusted.
+`dose-number-mismatch` is a related case: a dose recorded as "dose 2" that the dates show is dose 1. Date order decides, and the recorded number is a cross-check that raises a flag.
 
-## Coverage: which diseases are protected
+## Rules the real data does not use yet
 
-Conformance asks *"did they get the named doses?"*. **Coverage** asks the separate question *"which diseases is the child protected against?"*, computed across the [antigens](concepts/domain-model.md) of every product received. The reference engine reports conformance; the **JavaScript engine and the [interactive demo](demo/index.html) add a `by_antigen` coverage view**.
+Two rules the 2025 and 2026 schedule changes need are built and tested, but are not in the UK schedule files yet. Their fixtures use synthetic rules in `conformance/rules/`, with made-up product codes.
 
-The demo is the best place to see both at once: its dashboard lays out recorded doses → conformance by series → antigen coverage → headline status, side by side, for every fixture above - or for a patient you build yourself.
+One dose can count in two programmes. A child who has MMR at one year and MMRV at 18 months, checked against a schedule whose MMR series and varicella series both accept MMRV:
+
+```sh
+cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
+  evaluate conformance/rules/schedule-test-programmes.toml conformance/rules/product-map-test.toml \
+  conformance/fixtures/mmrv-counts-in-two-programmes.json --evaluated-at 2025-08-01
+```
+
+```text
+  [COMPLETE   ] MMR (first dose) (1/1 due, 1 total) - up to date
+      - ok              2025-01-10  dose 1  (1y)  [Synthetic MMR vaccine]
+  [COMPLETE   ] MMR (second dose) (1/1 due, 1 total) - up to date
+      - ok              2025-07-10  dose 2  (1y 6mo)  [Synthetic MMRV vaccine]
+  [PARTIAL    ] Varicella (1/2 due, 2 total) - BEHIND
+      - ok              2025-07-10  dose 1  (1y 6mo)  [Synthetic MMRV vaccine]
+```
+
+The MMRV dose is the second MMR dose and the first varicella dose. The child has had both MMR doses but is one varicella dose short.
+
+A series or a dose can apply by date of birth. The cohort fixtures follow the change of 1 July 2024. A child born after that date has their second MMR dose and a fourth 6-in-1 dose at 18 months, and Hib/MenC does not apply to them:
+
+```text
+  [COMPLETE   ] MMR (second dose) (1/1 due, 1 total) - up to date
+      - ok              2026-02-01  dose 2  (1y 6mo)  [Synthetic MMR vaccine]
+  [N/A        ] Hib/MenC (0/1 due, 1 total) - not applicable
+      note: born on 2024-08-01 - outside the birth cohort for this series (born before 2024-07-01)
+  [COMPLETE   ] 6-in-1 (fourth dose) (1/1 due, 1 total) - up to date
+```
+
+## Coverage: which diseases are covered
+
+Conformance asks whether the child had the doses the schedule names. Coverage asks which diseases the child is protected against, worked out from the [antigens](concepts/domain-model.md) of every product received. The reference engine reports conformance. The JavaScript engine and the [interactive demo](demo/index.html) add a coverage view.
+
+The demo shows both side by side for each fixture above, or for a patient you build yourself: recorded doses, conformance by series, coverage by antigen, and the headline status.
 
 [:octicons-arrow-right-24: Open the interactive demo](demo/index.html){ .md-button }
 [:octicons-arrow-right-24: See the presentation](presentation/presentation.html){ .md-button }

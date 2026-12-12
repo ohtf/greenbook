@@ -1,9 +1,9 @@
 site_name: greenbook
-site_url: https://pacharanero.github.io/greenbook
+site_url: https://ohtf.github.io/greenbook
 site_description: A computable, versioned UK childhood immunisation schedule (the Green Book) and an engine that evaluates a patient's FHIR vaccination history against it.
 
-repo_url: https://github.com/pacharanero/greenbook
-repo_name: greenbook
+repo_url: https://github.com/ohtf/greenbook
+repo_name: ohtf/greenbook
 
 docs_dir: docs
 

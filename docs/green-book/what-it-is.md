@@ -1,27 +1,27 @@
 # What the Green Book is
 
-The **Green Book** - [*Immunisation against infectious disease*](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) - is the UK's definitive guidance on vaccines and vaccination. Chapter 11 carries the **routine childhood immunisation schedule**: which vaccines a child should receive, and at what ages.
+The Green Book, [*Immunisation against infectious disease*](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11), is UKHSA's guidance on vaccines and vaccination in the UK. Chapter 11 holds the routine immunisation schedule: which vaccines a child should have, and at what ages.
 
-It is published by UKHSA as **human-readable PDFs** on GOV.UK. For a clinician, that is exactly right. For a computer, it is a problem.
+UKHSA publishes it on GOV.UK as PDF files. That suits a clinician reading it. It does not suit software, which has to answer the same question for thousands of children and get it right every time.
 
-## The "digital paper" problem
+## Digital paper
 
-As of 2026 there is **no computable version** of the schedule. The PDF is the source of truth. So every digital system that needs the schedule - GP systems, child health information services, the NHS App - re-implements it by hand from the PDF:
+There is no official machine-readable version of the schedule. The PDF is the source of truth, so every system that needs the schedule has its rules written by hand from the PDF. That includes GP systems, child health information systems and school immunisation services:
 
 ```
-Word document  →  PDF on GOV.UK  →  Hand-written code in each vendor's system
+Word document  →  PDF on GOV.UK  →  rules written in code, separately, in each supplier's system
 ```
 
-Each vendor reverse-engineers the rules into code. That derivative is lossy and error-prone, and - because there is no shared machine-readable original - the implementations **diverge, drift, and break** independently. We call this *digital paper*: a document that looks structured but carries no structure a machine can trust.
+Each of those translations can contain mistakes, and each is updated on its own timetable when the schedule changes. There is no shared original to check them against, so two systems can disagree about the same child and nobody need notice. We call this digital paper: a document that looks structured but gives a machine nothing it can rely on.
 
 ## "Is this child fully vaccinated?"
 
-The question the schedule exists to answer turns out to be deceptively hard. To answer it you have to know three separate things:
+This is the question the schedule exists to answer, and it is harder than it looks. To answer it you need to know:
 
-1. **Which schedule applied** when the child was born - and what was in scope by the time each dose was due.
-2. **What they actually received** - the recorded doses, often from several systems.
-3. **Whether what they received satisfies** the schedule that applied to them.
+1. Which version of the schedule applied to the child when each of their doses fell due.
+2. What the child actually received, which is often recorded in more than one system.
+3. Whether what they received meets the schedule that applied to them.
 
-And "fully vaccinated" does not even mean one thing - see [the status model](../concepts/status-model.md). A perfectly on-track 6-month-old has not had MMR yet (it is not due until 12 months); calling them "not fully vaccinated" is technically true but clinically misleading. The honest headline is **up to date for age**.
+"Fully vaccinated" can also mean two different things; see [the status model](../concepts/status-model.md). A 6-month-old who has had every dose so far has not had MMR, because MMR is not due until their first birthday. Calling them "not fully vaccinated" is true, and it is misleading. greenbook's headline answer is whether the child is up to date for their age.
 
 [:octicons-arrow-right-24: Why a computable version is necessary](why-computable.md)

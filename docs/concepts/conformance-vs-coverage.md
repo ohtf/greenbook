@@ -1,55 +1,61 @@
-# Conformance vs coverage
+# Conformance and coverage
 
-This is the single most important idea in greenbook. There are **two different clinical questions**, and they need **two different matching rules**. Collapsing them into one - using antigen overlap to answer both - was the original bug.
+greenbook answers two different clinical questions, and each needs its own matching rule. Using shared antigens to answer both was the original bug.
 
 <div class="grid" markdown>
 
 !!! note "Conformance"
-    *"Did the patient get the doses the Green Book named, at valid ages?"*
+    *"Did the child have the doses the Green Book names, at the right ages?"*
 
-    - Matched by **product class**
-    - Answered **per series**
+    - A dose counts towards a series that accepts its product class
+    - Answered for each series
 
 !!! info "Coverage"
-    *"What diseases is the patient protected against?"*
+    *"Which diseases is the child protected against?"*
 
-    - Computed across the **antigens** of every product received
-    - Answered **per antigen**
+    - Worked out from the antigens of every product the child received
+    - Answered for each antigen
 
 </div>
 
-## The 6-in-1 trap
+## The 6-in-1 problem
 
-A 6-in-1 dose contains Hib, tetanus, diphtheria and polio - antigens that *also* appear in later booster series (the Hib/MenC booster, the Td/IPV pre-school booster). So what happens when a child has had their 6-in-1 primary course?
+A 6-in-1 dose protects against Hib, tetanus, diphtheria and polio. Those antigens turn up again in later boosters: Hib in the Hib/MenC booster at one year, and tetanus, diphtheria and polio in the Td/IPV teenage booster. So what should happen to a child's 6-in-1 doses when the engine checks those boosters?
 
-=== "Match by antigen overlap (wrong)"
+=== "Match by antigen (wrong)"
 
-    The 6-in-1 dose shares antigens with the Hib/MenC and Td/IPV booster series, so it is **dragged into** them and flagged *"invalid - given too early"*.
+    The 6-in-1 dose shares antigens with the Hib/MenC and Td/IPV boosters, so it is pulled into those series and flagged as given too early.
 
-    This is clinically nonsense: it is a primary dose, not a failed booster. The engine has invented a problem that does not exist.
+    That makes no clinical sense. It was a primary dose, not a booster given at the wrong time, so the problem the engine reports does not exist.
 
 === "Match by product class (right)"
 
-    A 6-in-1 dose is class `6-in-1`, so it conforms **only** to the `6-in-1` series. It is never matched against the Hib/MenC or Td/IPV booster series, because those are different product classes.
+    A 6-in-1 dose is class `6-in-1`, and only the 6-in-1 series accepts that class. The Hib/MenC and Td/IPV boosters accept other classes, so the dose never counts towards them.
 
-    The child's Hib protection is still real - but that is the separate **coverage** question, not conformance.
+    The child is still protected against Hib. That is the coverage question, and it is answered separately.
 
 ## Two questions, two answers
 
-For a child who has completed the 6-in-1 primary course but not yet had the boosters:
+For a child who has finished the 6-in-1 primary course but is not yet old enough for the boosters:
 
-- **Hib coverage**: satisfied ✓ (the antigen has been delivered)
-- **Hib/MenC booster conformance**: not yet (no `Hib/MenC` class dose recorded)
+- Hib coverage: yes. The child has had a vaccine that contains Hib.
+- Hib/MenC booster conformance: not yet. No `Hib/MenC` dose is recorded.
 
-Both answers are correct, and they are *different answers to different questions*. A tool that gives only one number cannot tell you this.
+Both answers are right. They answer different questions, and a tool that gives only one of them cannot show this.
+
+## One dose, two requirements
+
+Some products meet two requirements at once. From 1 January 2026 the routine schedule gives MMRV, which protects against varicella (chickenpox) as well as measles, mumps and rubella. The Green Book counts an MMRV dose towards the MMR doses, and it is also a dose of varicella vaccine.
+
+So a series can accept more than one product class, and one dose counts once in each programme that accepts it. When the 2026 schedule is captured, its MMR series and its varicella series will each accept MMRV. A child who has MMR at one year and MMRV at 18 months then has both MMR doses and one of two varicella doses.
 
 ??? quote "From the project's ubiquitous-language dialogue"
-    **Dev:** "A child got one Infanrix Hexa dose. That product covers Hib, so does it count toward the Hib/MenC booster *series*?"
+    **Dev:** "A child got one Infanrix Hexa dose. That product covers Hib, so does it count toward the Hib/MenC booster series?"
 
-    **Clinical informaticist:** "No. For **conformance** we match by **product class**, not **antigen**. Infanrix Hexa is class `6-in-1`, so it only counts toward the `6in1-primary` series. The Hib/MenC booster is class `Hib/MenC` - only a Menitorix dose conforms there."
+    **Clinical informaticist:** "No. For conformance we match by product class, not antigen. Infanrix Hexa is class `6-in-1`, so it only counts toward the `6in1-primary` series. The Hib/MenC booster accepts class `Hib/MenC`, so only a Menitorix dose conforms there."
 
-    **Dev:** "But the child *is* protected against Hib after that dose?"
+    **Dev:** "But the child is protected against Hib after that dose?"
 
-    **Clinical informaticist:** "Right - that's **coverage**, a separate question answered over **antigens**. Hib coverage is satisfied; Hib/MenC booster conformance is not. Two questions, two answers."
+    **Clinical informaticist:** "Yes, and that's coverage, a separate question answered over antigens. Hib coverage is satisfied; Hib/MenC booster conformance is not. Two questions, two answers."
 
-The full rationale, including why the reference engine computes conformance while the demo adds a coverage view, is recorded in [`spec/conformance-vs-coverage.md`](https://github.com/pacharanero/greenbook/blob/main/spec/conformance-vs-coverage.md).
+The full decision record, including the 2026 amendment for series that accept several classes, is in [`spec/conformance-vs-coverage.md`](https://github.com/ohtf/greenbook/blob/main/spec/conformance-vs-coverage.md).

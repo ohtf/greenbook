@@ -1,50 +1,56 @@
 # The domain model
 
-The engine's correctness rests on a small, deliberate vocabulary. Getting these terms - and the distinctions between them - right is most of the work. (The full glossary lives in [`spec/ubiquitous-language.md`](https://github.com/pacharanero/greenbook/blob/main/spec/ubiquitous-language.md).)
+The engine depends on a small set of terms, and on keeping them apart. The full glossary is in [`spec/ubiquitous-language.md`](https://github.com/ohtf/greenbook/blob/main/spec/ubiquitous-language.md).
 
-## Schedule → Series → Dose
+## Schedule, series and dose
 
-The schedule is a nested structure, authored series-by-series:
+- **Schedule**: one dated version of the recommended immunisations for one jurisdiction.
+- **Series**: one vaccination within a schedule, such as the 6-in-1 primary course or the second MMR dose. It is an ordered set of doses.
+- **Dose**: one expected vaccination, with a target age, and optionally an earliest age, a latest age and a minimum interval since the previous dose.
+- **Programme**: the series that share their doses. The first- and second-dose MMR series are both in programme `mmr`, so a child's earlier MMR dose fills the first and the later one fills the second.
 
-- **Schedule** - a versioned set of recommended immunisations for one **jurisdiction**, effective from a date.
-- **Series** - one vaccination programme within it ("6-in-1 primary", "MMR second dose"): an ordered set of doses.
-- **Dose** - one *expected* administration, with a target / earliest / latest age and a minimum interval from the previous dose.
+The schedule is written series by series, because that is how you reason about one vaccine. The familiar table by age, "at 8 weeks give X, Y and Z", is meant to be generated from it for publication rather than written by hand.
 
-It is authored **series-centric** (the natural way to reason about a programme). The familiar **age-centric** table - "at 8 weeks, give X, Y, Z" - is *rendered* from it for publication, not authored directly.
+## Eligibility
+
+A series, or a single dose, can apply to some children and not to others:
+
+- by sex, for programmes that were at first offered to one sex only, such as HPV;
+- by birth cohort, for changes that apply by date of birth. From 1 January 2026, children born on or after 1 July 2024 have their second MMR dose at 18 months, and children born before that date have it at three years and four months.
+
+A series a child is not eligible for is shown as not applicable and does not affect their status.
 
 ## Products and antigens
 
-- **Antigen** - a **disease target** that vaccination protects against: diphtheria, Hib, measles.
-- **Product** - a specific **marketed vaccine**, identified by a SNOMED code: e.g. Infanrix Hexa.
+- **Antigen**: a disease that vaccination protects against, such as diphtheria, Hib or measles.
+- **Product**: a specific vaccine, identified by a SNOMED code, such as Infanrix Hexa.
 
-One product covers one or more antigens. The **product map** records that bridge:
+A product protects against one or more antigens. The product map records which:
 
-> **Infanrix Hexa** (6-in-1) → diphtheria · tetanus · pertussis · polio · Hib · hepatitis B
+> Infanrix Hexa (6-in-1): diphtheria, tetanus, pertussis, polio, Hib and hepatitis B
 
-## Product class - the conformance key
+## Product class
 
-The Green Book does not name brands. It names a **product class**: "6-in-1", "MMR", "Td/IPV".
+The Green Book names classes of vaccine, not brands: "6-in-1", "MMR", "Td/IPV".
 
-- A product class **groups interchangeable products** - Infanrix Hexa and Vaxelis are both `6-in-1`.
-- It is the **conformance key**: how a recorded dose is matched to a series.
-- A series **accepts** one or more classes. From 2026 the MMR series accept `MMR` and `MMRV`.
-- One class can serve **several series**. The first-dose and second-dose MMR series are in one **programme**, so they share the MMR doses in date order, and the ages tell them apart.
-- A dose counts once in each programme that accepts its class. An MMRV dose counts towards MMR and towards varicella.
+- A product class groups products that can be used interchangeably. Infanrix Hexa and Vaxelis are both `6-in-1`.
+- A series lists the product classes it accepts. A recorded dose counts towards a series if its product's class is one of them. From 2026 the MMR series accept both `MMR` and `MMRV`.
+- A dose counts once in each programme that accepts its class, so an MMRV dose counts towards MMR and towards varicella.
 
-!!! tip "The distinction that prevents the central bug"
-    **A series is the programme unit. A product class is the conformance key. Don't conflate them.** Matching doses to series by *antigen overlap* instead of *product class* is the original bug - it drags a 6-in-1 primary dose into a later booster series because they share Hib. See [conformance vs coverage](conformance-vs-coverage.md).
+!!! tip "Match by product class, not by antigen"
+    A series and a product class are different things, and matching on shared antigens instead of on product class was the original bug. It pulled a 6-in-1 primary dose into the Hib/MenC booster, because both contain Hib. See [conformance and coverage](conformance-vs-coverage.md).
 
 ## How they fit together
 
 ```
 Schedule (jurisdiction, valid_from)
-└── Series  "6-in-1 primary"      ── accepts product class: 6-in-1
-    ├── Dose 1   target 8w,  earliest 6w
-    ├── Dose 2   target 12w, min interval 4w
-    └── Dose 3   target 16w, min interval 4w
+└── Series "6-in-1 primary"    programme: 6-in-1    accepts: 6-in-1
+    ├── Dose 1   target 8 weeks,  earliest 8 weeks
+    ├── Dose 2   target 12 weeks, earliest 10 weeks, at least 4 weeks after dose 1
+    └── Dose 3   target 16 weeks, earliest 14 weeks, at least 4 weeks after dose 2
 
-Product map
-└── Infanrix Hexa (SNOMED ...)  ── class: 6-in-1  ── antigens: diphtheria, tetanus, pertussis, polio, Hib, hepatitis B
+Product map (coding system, valid_from)
+└── Infanrix Hexa (SNOMED ...)    class: 6-in-1    antigens: diphtheria, tetanus, pertussis, polio, Hib, hepatitis B
 ```
 
-A recorded dose of Infanrix Hexa is class `6-in-1`, so it conforms to the `6-in-1 primary` series. The Hib protection it confers is real - but that is the separate **coverage** question, not conformance.
+A recorded dose of Infanrix Hexa is class `6-in-1`, so it counts towards the 6-in-1 primary series. It also protects against Hib, but that is the separate question of coverage.

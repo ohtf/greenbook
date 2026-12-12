@@ -1,10 +1,10 @@
 # greenbook
 
-**Turning the Green Book from a PDF into a computable, versioned source of truth - and an engine that can actually read it.**
+greenbook is the UK routine childhood immunisation schedule written as data, with every past version kept, and an engine that checks a child's FHIR vaccination record against it.
 
-The UK childhood immunisation schedule - [Green Book](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) Chapter 11 - is published as human-readable PDFs. As of 2026 there is **no computable version**: every digital system that needs the schedule re-implements it by hand from the PDF, a lossy and error-prone derivative.
+The schedule is chapter 11 of the [Green Book](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11). UKHSA publishes it as a PDF, and there is no official machine-readable version. So every system that needs to know whether a child is up to date has its own copy of the rules, written by hand from the PDF. greenbook tries it the other way round: one copy of the schedule, as data, that every system could read.
 
-greenbook is a proof-of-concept for the other way round: a **computable, versioned schedule** as the upstream source of truth, and an **evaluation engine** that takes a patient's FHIR vaccination history and reports whether they are up to date for their age.
+It is a proof of concept. It is not used in care, and its output has not been clinically validated. [SAFETY.md](https://github.com/ohtf/greenbook/blob/main/SAFETY.md) sets out what that means and the known hazards.
 
 [:octicons-arrow-right-24: What the Green Book is](green-book/what-it-is.md) ·
 [:octicons-arrow-right-24: Why a computable version](green-book/why-computable.md) ·
@@ -12,7 +12,7 @@ greenbook is a proof-of-concept for the other way round: a **computable, version
 
 ## See it run
 
-Pick an example patient and watch the engine evaluate them - the headline verdict, conformance by series, and antigen coverage. This is a pared-back, read-only slice of the full [interactive demo](demo/index.html).
+Pick an example patient to see what the engine makes of them: whether they are up to date for their age, and how each series stands. This is a cut-down, read-only version of the [interactive demo](demo/index.html).
 
 <div class="gb-mini" id="gb-mini-demo" data-demo-base="demo/">
   <div class="gb-mini__bar" role="group" aria-label="Example patients"></div>
@@ -20,7 +20,7 @@ Pick an example patient and watch the engine evaluate them - the headline verdic
     <div class="gb-mini__head"></div>
     <div class="gb-mini__series" aria-label="Conformance by series"></div>
   </div>
-  <p class="gb-mini__foot"><a href="demo/index.html">Open the full interactive demo - build your own patient, switch to the timeline view &rarr;</a></p>
+  <p class="gb-mini__foot"><a href="demo/index.html">Open the full interactive demo, where you can build your own patient or switch to the timeline view &rarr;</a></p>
 </div>
 
 <div class="grid cards" markdown>
@@ -29,8 +29,8 @@ Pick an example patient and watch the engine evaluate them - the headline verdic
 
     ---
 
-    What the schedule is, the "digital paper" problem, and why answering
-    *"is this child fully vaccinated?"* is genuinely hard.
+    What the schedule is, how often it changes, and why "is this child
+    fully vaccinated?" is harder to answer than it looks.
 
     [:octicons-arrow-right-24: Read on](green-book/what-it-is.md)
 
@@ -38,9 +38,8 @@ Pick an example patient and watch the engine evaluate them - the headline verdic
 
     ---
 
-    The domain model - Schedule → Series → Dose, product class vs antigen -
-    and the two ideas that make the engine correct: **conformance vs coverage**
-    and the **status model**.
+    Schedule, series and dose; product class and antigen; and the two ideas
+    the engine depends on, conformance versus coverage and the status model.
 
     [:octicons-arrow-right-24: The domain model](concepts/domain-model.md)
 
@@ -48,9 +47,9 @@ Pick an example patient and watch the engine evaluate them - the headline verdic
 
     ---
 
-    Install and run the engine. A reference implementation in **Rust** and a
-    peer implementation in **JavaScript**, validated against one shared
-    conformance suite.
+    Run the engine. The reference implementation is in Rust, with a
+    JavaScript implementation alongside it, and both are checked against
+    the same conformance suite.
 
     [:octicons-arrow-right-24: Run it](getting-started.md)
 
@@ -58,16 +57,16 @@ Pick an example patient and watch the engine evaluate them - the headline verdic
 
     ---
 
-    An [interactive demo](demo/index.html) that evaluates example patients - or
-    build your own and watch the result update live - and the
-    [presentation](presentation/presentation.html) behind the project.
+    The [interactive demo](demo/index.html) evaluates example patients, or
+    one you build yourself. The [presentation](presentation/presentation.html)
+    explains the project from the beginning.
 
     [:octicons-arrow-right-24: Walkthrough](walkthrough.md)
 
 </div>
 
-## The long-term goal
+## Where this is going
 
-What if the **computable** schedule were the source of truth, and the PDF, the website, and clinical tools were all **generated from it**? Experts would author schedule changes directly in a computable form, and every downstream publication - PDFs, websites, clinical decision support - would be rendered from the same trusted data. That replaces today's "digital paper" workflow, where each vendor reverse-engineers the rules from a PDF and quietly diverges.
+If the computable schedule were the source of truth, the PDF, the GOV.UK pages and the rules inside clinical systems could all be generated from it, and they would agree with each other. Today each supplier works the rules out from the PDF separately, and nobody outside can check whether their versions agree.
 
-This prototype builds the current schedule and the first historical slices in the same format, so historical versioning is additive: older Green Book schedules are added as dated source files, and the evaluator selects the version that applied when each dose first became due.
+greenbook holds the current schedule and some earlier versions in the same format. Each version is a dated file, and the engine checks each dose against the version that was in force when that dose fell due. The data is not complete yet: [how the schedule has changed](green-book/how-the-schedule-has-changed.md) lists every change since 2006 and says which ones greenbook has captured.

@@ -1,37 +1,41 @@
 # The status model
 
-"Is this child fully vaccinated?" sounds like a yes/no question. It is not. greenbook gives **two honest answers**, and is candid about the messy edges of real records.
+"Is this child fully vaccinated?" sounds like a yes-or-no question, but it has two reasonable meanings, so greenbook gives two answers. It also reports the parts of a record that do not fit, so that a person can look at them.
 
-## Two answers, not one
+## Two answers
 
-=== "Up to date for age (headline)"
+=== "Up to date for age (the headline)"
 
-    Every dose **due by now** has been given.
+    Every dose due by the date of the check has been given.
 
-    A perfectly on-schedule 6-month-old is **up to date for age** - even though MMR and HPV still lie ahead, because those are not due yet. This is the answer a clinician actually wants at a glance.
+    A 6-month-old who has had every dose so far is up to date for age, even though MMR and HPV are still to come, because those are not due yet. This is usually what a clinician wants to know.
 
     Values: `UpToDateForAge` · `BehindForAge` · `Unvaccinated` · `Unknown`
 
-=== "Fully vaccinated (strict flag)"
+=== "Fully vaccinated (strict)"
 
-    Every dose at **every age** has been given - the whole schedule, start to finish.
+    Every dose in the schedule has been given, at every age.
 
-    That same on-schedule 6-month-old is **not** fully vaccinated, and that is the correct answer: they have not had the doses that come later. The strict flag is age-independent.
+    The same 6-month-old is not fully vaccinated, which is correct: they have not had the doses that come later. This answer does not depend on age.
 
-The headline is what the [`--format status`](../getting-started.md) command distills to a single green/red line. The two must not be confused: a green "up to date for age" does **not** mean "fully vaccinated".
+[`--format status`](../getting-started.md) reduces the headline to one line, green or red. A green "up to date for age" does not mean "fully vaccinated".
 
-## Honest about messy records
+## Records that do not fit
 
-Real records are not tidy. Two cases that naive tools silently hide, greenbook surfaces:
+Real records are untidy. greenbook reports two kinds of problem that a simpler tool might drop without a word.
 
-!!! warning "Outside standard schedule"
-    A dose given **too early or too late** (or too soon after the previous one) is recorded as received but **does not count** toward completion. It is **labelled, not hidden** - and not harshly called "invalid". It was a real clinical event; the engine just notes it fell outside the standard rules.
+!!! warning "Outside the standard schedule"
+    A dose given too early, too late, or too soon after the previous one is recorded as received but does not count towards its series. The report gives the reason. greenbook does not call such a dose "invalid": it was a real vaccination, and the label is there for a person to review.
 
 !!! warning "Unmatched dose"
-    A dose whose product class fits **no series** in the applicable schedule (e.g. a 5-in-1 against the 2026 schedule), or whose code is unknown, is **surfaced, not silently dropped**. The same 5-in-1 dose conforms under [historical versioning](../green-book/why-computable.md) when the applicable schedule version asks for a 5-in-1 primary course.
+    A dose whose product class no series in the applicable schedule accepts, or whose product code is unknown, is listed separately. A 5-in-1 dose checked against the 2026 schedule is unmatched, for example. The same dose does count when the record is checked against the schedule version that asked for a 5-in-1 course; see [why a computable version is necessary](../green-book/why-computable.md).
 
-## Dose sequencing
+## Which dose is which
 
-When several doses for one programme are recorded, which is dose 1, dose 2, dose 3? greenbook treats **date order as authoritative**. The recorded dose number (FHIR `protocolApplied`) and the SNOMED procedure code are **cross-checks**: if they disagree with date order, the engine raises a **soft flag** for human review rather than silently trusting the label.
+When a programme has several doses recorded, which is dose 1, dose 2 or dose 3? greenbook takes date order as authoritative. The dose number recorded in FHIR (`protocolApplied`) and the SNOMED procedure code are cross-checks: if either disagrees with the order of the dates, the report flags it for review and the date order still decides.
 
-This is what lets the series in one programme - the MMR first and second doses - share their doses correctly by date, with no spurious "extra dose" or "too early" flags. See the [walkthrough](../walkthrough.md) for this in action.
+This is how the two MMR series share their doses. The earlier dose fills the first series and the later one fills the second, with no false "extra dose" or "too early" flags. The [walkthrough](../walkthrough.md) shows this on a real fixture.
+
+## Duplicate records
+
+The same vaccination is often recorded twice, by two systems, sometimes with different dates. Where two records carry the same procedure code, greenbook keeps the earliest and lists the others as likely duplicates, so the dose is not counted twice.
