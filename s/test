@@ -24,11 +24,13 @@ echo "== js (conformance) =="
 
 echo
 echo "== demo assets fresh =="
+# Compared with the staged copies (the index), so a regenerated file passes
+# once it is staged. In CI the index is the commit under test.
 node docs/demo/build-data.mjs >/dev/null
 if git diff --quiet docs/demo/data.js docs/demo/engine.js; then
   echo "demo assets up to date"
 else
-  echo "demo assets are stale - commit the regenerated docs/demo/{data.js,engine.js}" >&2
+  echo "docs/demo/data.js or engine.js differs from the staged copy. It has just been regenerated: review it, then git add and commit it." >&2
   exit 1
 fi
 
