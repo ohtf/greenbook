@@ -40,7 +40,6 @@ Clinical content. Each change needs a cited source and a human review before it 
 - [ ] **R13 - `validate <schedule>`.** Logical checks beyond what loading already enforces: dose numbers in order (allowing two doses with the same number in different birth cohorts), a minimum interval on every dose after the first, earliest age not after target age.
 - [ ] **R14 - `render <schedule>`.** Turn the series-by-series schedule into the published table by age. This is the command that shows the PDF can be generated from the data.
 - [ ] **R15 - `diff <a> <b>`.** Compare two schedule versions, for reviewing changes.
-- [ ] **R16 - A `version` command (nightly).** Add `greenbook version` with `--format text|json`, and accept `-v` and `-version`, as house-style [rust-cli.md](https://github.com/pacharanero/house-style/blob/main/rust-cli.md#version-reporting) describes. Done when all forms print the version and the JSON form includes `name` and `version`.
 
 ### Tests
 
@@ -65,10 +64,9 @@ Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an ap
 
 The [nightly runbook](./nightly.md) picks from this list, in this order. Each item is small, needs no clinical judgement, and has a stated test for done. Add an item here only when it meets those conditions.
 
-1. R16
-2. HS-17
-3. R9
-4. R20
+1. HS-17
+2. R9
+3. R20
 
 ## Deferred
 
@@ -92,3 +90,4 @@ Out of scope for now. The format and engine must not rule them out.
 - Schedule data review: Marcus reviews every change to `rules/` before it merges, and `s/check-schedule-sources` reports unreviewed updates to the published schedule each night. Decided 2026-12-12.
 - R23: releases are GitHub Releases only, with no binaries, crates.io or npm, while greenbook is a proof of concept. Decided 2026-12-12.
 - 2026-12: series accept a list of product classes and name their programme; birth-cohort conditions on series and doses; dated product maps; the release process; the schedule changelog; the documentation pass.
+- R16: `greenbook version [--format text|json]`, with `--version`, `-V`, `-v` and `-version` printing the same line.
