@@ -1,5 +1,5 @@
 {
-  "comment": "Historical schedule demo: a child born in November 2006 with a Pediacel 5-in-1 dose at two months. This conforms under the 2006 Green Book schedule, but would be unmatched against the 2026 6-in-1 schedule.",
+  "comment": "A child born in November 2006 with one Pediacel 5-in-1 dose at two months, checked against rules/schedule-uk-2006-11-01.toml. Expect the dose to count towards the 2006 5-in-1 series. The child is behind for age at 2007-01-15, because the first pneumococcal dose, due at two months, is missing. Against the 2026 schedule the same dose is unmatched.",
   "resourceType": "Bundle",
   "type": "collection",
   "entry": [

@@ -47,7 +47,6 @@ Clinical content. Each change needs a cited source and a human review before it 
 
 - [ ] **R17 - HPV fixtures (nightly).** Add conformance cases for a partly vaccinated teenager and for an unvaccinated older child. Done when both cases pass in both engines.
 - [ ] **R18 - Unknown sex and HPV (nightly).** Add a conformance case for a patient whose gender is `unknown`, checked against a schedule with a male birth-cohort restriction on HPV, so the `eligibility_uncertain` flag is covered. Done when the case passes in both engines.
-- [ ] **R19 - A 5-in-1 dose against its own schedule (nightly).** Add a conformance case that checks `test-data/historical-pediacel-2006.json` against `rules/schedule-uk-2006-11-01.toml`, where the Pediacel dose counts. Done when the case passes in both engines.
 - [ ] **R20 - Use the MMR catch-up scenarios (nightly).** Turn the scenarios in [`test-data/mmr-test-scenarios.md`](../test-data/mmr-test-scenarios.md) into tests, or record why a scenario cannot be tested yet. Done when each scenario is a test or has a note.
 - [ ] **R21 - A late presenter.** A child who first presents at three with no vaccinations. Catch-up rules are deferred, so the case records what the engine says today.
 
@@ -69,14 +68,13 @@ Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an ap
 
 The [nightly runbook](./nightly.md) picks from this list, in this order. Each item is small, needs no clinical judgement, and has a stated test for done. Add an item here only when it meets those conditions.
 
-1. R19
-2. R18
-3. R17
-4. R11
-5. R16
-6. HS-17
-7. R9
-8. R20
+1. R18
+2. R17
+3. R11
+4. R16
+5. HS-17
+6. R9
+7. R20
 
 ## Deferred
 
@@ -94,4 +92,5 @@ Out of scope for now. The format and engine must not rule them out.
 - House-style audit items HS-1 to HS-15: licensing and REUSE, CI hardening, SAFETY.md, Dependabot, docs, scripts and agent instructions.
 - HS-16: the CLI resets SIGPIPE, so piping its output into `head` no longer panics.
 - HS-19: `s/check-docs-nav`, run in CI, checks every docs page is in the nav or excluded.
+- R19: conformance case `historical-pediacel-2006`, a 5-in-1 dose checked against the 2006 schedule.
 - 2026-12: series accept a list of product classes and name their programme; birth-cohort conditions on series and doses; dated product maps; the release process; the schedule changelog; the documentation pass.

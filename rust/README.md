@@ -30,7 +30,7 @@ cargo run --manifest-path rust/Cargo.toml --bin greenbook -- \
   versions rules --country UK
 
 cargo run --manifest-path rust/Cargo.toml --bin greenbook -- \
-  evaluate-auto rules test-data/historical-pediacel-2006.json \
+  evaluate-auto rules conformance/fixtures/historical-pediacel-2006.json \
   --evaluated-at 2007-01-15 --verbose
 ```
 

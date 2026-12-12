@@ -43,7 +43,7 @@ Run every command below from the root of the repository, so that the data paths 
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
       evaluate-auto \
       rules \
-      test-data/historical-pediacel-2006.json \
+      conformance/fixtures/historical-pediacel-2006.json \
       --evaluated-at 2007-01-15 \
       --verbose
     ```

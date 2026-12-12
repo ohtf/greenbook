@@ -8,5 +8,6 @@
   {"id": "dose-number-mismatch", "fixture": "dose-number-mismatch.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2026-04-29"},
   {"id": "mmrv-counts-in-two-programmes", "fixture": "mmrv-counts-in-two-programmes.json", "schedule": "conformance/rules/schedule-test-programmes.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2025-08-01"},
   {"id": "cohort-born-before-july-2024", "fixture": "cohort-born-before-july-2024.json", "schedule": "conformance/rules/schedule-test-cohorts.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2026-03-01"},
-  {"id": "cohort-born-after-july-2024", "fixture": "cohort-born-after-july-2024.json", "schedule": "conformance/rules/schedule-test-cohorts.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2026-03-01"}
+  {"id": "cohort-born-after-july-2024", "fixture": "cohort-born-after-july-2024.json", "schedule": "conformance/rules/schedule-test-cohorts.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2026-03-01"},
+  {"id": "historical-pediacel-2006", "fixture": "historical-pediacel-2006.json", "schedule": "rules/schedule-uk-2006-11-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2007-01-15"}
 ]

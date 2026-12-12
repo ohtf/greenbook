@@ -13,6 +13,7 @@ Every command runs from the root of the repository and uses the Rust command-lin
 | `mmr-both-doses` | Two MMR series sharing their doses by date |
 | `duplicate-echo` | The same vaccination recorded twice: duplicate detected |
 | `dose-number-mismatch` | A wrong recorded dose number: date order wins, and the mismatch is flagged |
+| `historical-pediacel-2006` | A 5-in-1 dose from 2007, checked against the 2006 schedule it was given under |
 | `mmrv-counts-in-two-programmes` | One MMRV dose counting towards MMR and towards varicella (synthetic rules) |
 | `cohort-born-before-july-2024`, `cohort-born-after-july-2024` | Doses that depend on date of birth (synthetic rules) |
 
@@ -117,7 +118,7 @@ The bundled example is a child born in November 2006 with one Pediacel 5-in-1 do
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
   evaluate-auto rules \
-  test-data/historical-pediacel-2006.json \
+  conformance/fixtures/historical-pediacel-2006.json \
   --evaluated-at 2007-01-15 --verbose
 ```
 
@@ -144,7 +145,7 @@ Check the same record against the 2026 schedule instead, and you get the mistake
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
   evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm-2006-11-01.toml \
-  test-data/historical-pediacel-2006.json --evaluated-at 2007-01-15
+  conformance/fixtures/historical-pediacel-2006.json --evaluated-at 2007-01-15
 ```
 
 ```text
