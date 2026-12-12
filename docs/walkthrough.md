@@ -13,6 +13,7 @@ Every command runs from the root of the repository and uses the Rust command-lin
 | `mmr-both-doses` | Two MMR series sharing their doses by date |
 | `duplicate-echo` | The same vaccination recorded twice: duplicate detected |
 | `dose-number-mismatch` | A wrong recorded dose number: date order wins, and the mismatch is flagged |
+| `dose-dated-before-birth` | A dose keyed with the wrong year, before the child was born: outside the schedule, with a note to check the record |
 | `historical-pediacel-2006` | A 5-in-1 dose from 2007, checked against the 2006 schedule it was given under |
 | `mmrv-counts-in-two-programmes` | One MMRV dose counting towards MMR and towards varicella (synthetic rules) |
 | `cohort-born-before-july-2024`, `cohort-born-after-july-2024` | Doses that depend on date of birth (synthetic rules) |

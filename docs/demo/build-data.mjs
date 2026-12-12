@@ -54,6 +54,7 @@ const LABELS = {
   'mmr-both-doses': 'Both MMR doses',
   'duplicate-echo': 'Duplicate "echo" dose',
   'dose-number-mismatch': 'Mis-keyed dose number',
+  'dose-dated-before-birth': 'Dose dated before birth',
 };
 
 // All presets are evaluated at this date so the demo is deterministic (it is the

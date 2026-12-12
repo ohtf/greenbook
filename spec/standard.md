@@ -561,6 +561,8 @@ A dose belongs to a series if the product's `product_class` is one of the classe
 
 A dose that fails any of these checks was still given - the FHIR record is evidence the event happened - but it falls **outside the standard schedule**. This can run in either direction: too early (before `earliest_age`, or short of the minimum interval) or too late (after a `latest_age` cutoff). Such a dose is recorded as received, labelled "outside standard schedule" with the specific reason, and does not count toward series completion. For doses with a hard `latest_age` cutoff - rotavirus being the clearest case, where late administration carries a real intussusception risk - not counting it is clinically required; for marginal cases the label is a flag for human review rather than a clinical ruling. "Outside standard schedule" is preferred over "invalid": the dose is a real clinical event, just not one that satisfies the course.
 
+A dose dated before the patient's date of birth is outside the standard schedule too, for a different reason: it cannot have been given on that date, so the record is wrong. Its note says the date is before birth and asks for the record to be checked, in place of an earliest-age reason, and its age at dose is shown as "before birth". It still fills a dose slot in date order, so the child's status stays conservative until someone corrects the record.
+
 A dose whose product class no series in the applicable schedule accepts (e.g. a 5-in-1 dose against a 6-in-1 schedule) conforms to nothing in that version and is surfaced as unmatched rather than counted.
 
 ### Programmes

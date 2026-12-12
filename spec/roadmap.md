@@ -33,7 +33,6 @@ Clinical content. Each change needs a cited source and a human review before it 
 - [ ] **R8 - Antigen coverage in the reference output.** Add `by_antigen` to the Rust engine and the expected outputs. The JavaScript engine computes it for the demo today and drops it before comparison.
 - [ ] **R9 - Reconcile the types with the spec (nightly).** `spec/rust-impl.md` describes an `Interval` type and fields that have drifted from `rust/src/schedule.rs`. Make the document match the code, or note where the code should change. Done when every struct in `rust-impl.md` matches the code or carries a note.
 - [ ] **R10 - Predicted future schedule.** List the doses a child has not yet reached the age for, with dates, assuming no schedule change.
-- [ ] **R11 - Flag a dose dated before birth (nightly).** A recorded dose with a date before the patient's date of birth is a record error. Report it as outside the standard schedule with a clear note, in both engines, with a conformance case. Done when the case passes in both engines.
 - [ ] **R12 - Other record-quality checks.** Implausibly spaced doses and other record errors that are distinct from schedule non-conformance.
 
 ### Command-line tool
@@ -70,11 +69,10 @@ The [nightly runbook](./nightly.md) picks from this list, in this order. Each it
 
 1. R18
 2. R17
-3. R11
-4. R16
-5. HS-17
-6. R9
-7. R20
+3. R16
+4. HS-17
+5. R9
+6. R20
 
 ## Deferred
 
@@ -93,4 +91,5 @@ Out of scope for now. The format and engine must not rule them out.
 - HS-16: the CLI resets SIGPIPE, so piping its output into `head` no longer panics.
 - HS-19: `s/check-docs-nav`, run in CI, checks every docs page is in the nav or excluded.
 - R19: conformance case `historical-pediacel-2006`, a 5-in-1 dose checked against the 2006 schedule.
+- R11: a dose dated before birth is outside the standard schedule with a note to check the record, and its age shows as "before birth". Conformance case `dose-dated-before-birth`.
 - 2026-12: series accept a list of product classes and name their programme; birth-cohort conditions on series and doses; dated product maps; the release process; the schedule changelog; the documentation pass.

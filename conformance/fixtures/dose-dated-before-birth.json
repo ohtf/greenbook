@@ -1,0 +1,207 @@
+{
+  "comment": "The six-month-old from six-month-fully-vaccinated, with the first 6-in-1 dose keyed a year early: 2024-12-24 instead of 2025-12-24, which is before the date of birth. Expect that dose to be outside the standard schedule with a note saying it is dated before birth, and its age shown as 'before birth'. The child is behind for age at 2026-04-29, because only two valid 6-in-1 doses remain until the record is corrected.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "dose-before-birth",
+        "birthDate": "2025-10-29",
+        "gender": "female"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "13082601000001103",
+              "display": "Infanrix Hexa vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2024-12-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "9558401000001109",
+              "display": "Rotarix vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2025-12-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "11978101000001102",
+              "display": "Bexsero vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2025-12-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "13082601000001103",
+              "display": "Infanrix Hexa vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2026-01-21",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "9558401000001109",
+              "display": "Rotarix vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2026-01-21",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "10582301000001108",
+              "display": "Prevenar 13 vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2026-01-21",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "13082601000001103",
+              "display": "Infanrix Hexa vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2026-02-18",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 3
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "11978101000001102",
+              "display": "Bexsero vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/dose-before-birth"
+        },
+        "occurrenceDateTime": "2026-02-18",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    }
+  ]
+}

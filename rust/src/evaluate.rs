@@ -352,12 +352,24 @@ fn evaluate_programme(
         let mut within_schedule = true;
         let mut assigned: Option<u32> = None;
 
+        // A dose dated before the child was born cannot have been given then,
+        // so the record is wrong. Say so, and skip the age checks, whose
+        // reasons would mislead.
+        let before_birth = imm.date < record.dob;
+        if before_birth {
+            within_schedule = false;
+            schedule_notes.push(format!(
+                "dated before the date of birth ({}) - check the record; outside standard schedule",
+                record.dob
+            ));
+        }
+
         let target_gi = if i < slots.len() {
             let slot = &slots[i];
             assigned = Some(slot.dose.number);
 
             // Too early.
-            if let Some(earliest) = slot.dose.earliest_age {
+            if let (Some(earliest), false) = (slot.dose.earliest_age, before_birth) {
                 let earliest_date = earliest.to_date(record.dob);
                 if imm.date < earliest_date {
                     within_schedule = false;
@@ -750,7 +762,11 @@ fn aggregate(series: &[SeriesStatus]) -> OverallStatus {
 /// Render the gap between two dates as a compact human age string like
 /// "3mo 2w 6d". Used for "age at dose" in the report. Calendar-aware: months are
 /// real calendar months, then remaining days are split into weeks and days.
+/// A date before birth has no age and renders as "before birth".
 fn age_between(dob: NaiveDate, when: NaiveDate) -> String {
+    if when < dob {
+        return "before birth".into();
+    }
     let mut years: u32 = (when.year() - dob.year()) as u32;
     let mut after_years = dob.with_year(dob.year() + years as i32).unwrap_or(dob);
     if after_years > when && years > 0 {

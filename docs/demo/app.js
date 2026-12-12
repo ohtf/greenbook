@@ -592,11 +592,17 @@
       if (!byDate.has(imm.date)) byDate.set(imm.date, []);
       byDate.get(imm.date).push(row);
     }
-    // Lay visits out, packing into leftward lanes so cards never overlap.
+    // Lay visits out, packing into leftward lanes so cards never overlap. A card
+    // is centred on its date, except near birth (including a dose dated before
+    // birth, which sits on the birth line), where centring would push it off the
+    // top: there its header sits on the line and the card hangs below.
+    const HEAD_OFFSET = 12;
     const visits = [...byDate.entries()].map(([date, rows]) => {
       const y = pos(G.parseDate(date));
       const h = 30 + rows.length * 40; // rough height estimate for collision packing
-      return { date, rows, y, top: y - h / 2, bottom: y + h / 2 };
+      const hang = y - h / 2 < 0;
+      const top = hang ? y - HEAD_OFFSET : y - h / 2;
+      return { date, rows, y, hang, top, bottom: top + h };
     }).sort((a, b) => a.top - b.top);
     const vlaneEnds = [];
     for (const v of visits) {
@@ -617,7 +623,7 @@
             <span class="badge ${bc}">${esc(bl)}</span><div class="tl-antigens">${antigens}</div>${reason}${flags}</div>`;
       }).join('');
       return `<div class="tl-conn" style="top:${v.y.toFixed(1)}px; right: 50%; width:${(LGUT + v.lane * LCARDW).toFixed(0)}px"></div>
-        <div class="tl-visit" style="top:${v.y.toFixed(1)}px; right: calc(50% + ${LGUT + v.lane * LCARDW}px); width:${LCARDW - 16}px">
+        <div class="tl-visit" style="top:${v.y.toFixed(1)}px; right: calc(50% + ${LGUT + v.lane * LCARDW}px); width:${LCARDW - 16}px${v.hang ? `; transform: translateY(-${HEAD_OFFSET}px)` : ''}">
           <div class="tl-visit-head"><span class="mono">${esc(v.date)}</span> &middot; ${esc(G.ageBetween(dob, G.parseDate(v.date)))}</div>${items}</div>`;
     }).join('');
 

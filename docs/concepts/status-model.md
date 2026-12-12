@@ -27,6 +27,8 @@ Real records are untidy. greenbook reports two kinds of problem that a simpler t
 !!! warning "Outside the standard schedule"
     A dose given too early, too late, or too soon after the previous one is recorded as received but does not count towards its series. The report gives the reason. greenbook does not call such a dose "invalid": it was a real vaccination, and the label is there for a person to review.
 
+    A dose dated before the child was born is outside the standard schedule too. It cannot have been given on that date, so the note asks for the record to be checked.
+
 !!! warning "Unmatched dose"
     A dose whose product class no series in the applicable schedule accepts, or whose product code is unknown, is listed separately. A 5-in-1 dose checked against the 2026 schedule is unmatched, for example. The same dose does count when the record is checked against the schedule version that asked for a 5-in-1 course; see [why a computable version is necessary](../green-book/why-computable.md).
 

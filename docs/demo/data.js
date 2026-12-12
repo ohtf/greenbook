@@ -611,6 +611,83 @@ window.GREENBOOK = {
       }
     },
     {
+      "id": "dose-dated-before-birth",
+      "label": "Dose dated before birth",
+      "description": "The six-month-old from six-month-fully-vaccinated, with the first 6-in-1 dose keyed a year early: 2024-12-24 instead of 2025-12-24, which is before the date of birth. Expect that dose to be outside the standard schedule with a note saying it is dated before birth, and its age shown as 'before birth'. The child is behind for age at 2026-04-29, because only two valid 6-in-1 doses remain until the record is corrected.",
+      "evaluatedAt": "2026-04-29",
+      "record": {
+        "patientId": "dose-before-birth",
+        "dob": "2025-10-29",
+        "gender": "female",
+        "immunisations": [
+          {
+            "date": "2024-12-24",
+            "vaccine_code": "13082601000001103",
+            "display": "Infanrix Hexa vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-12-24",
+            "vaccine_code": "9558401000001109",
+            "display": "Rotarix vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-12-24",
+            "vaccine_code": "11978101000001102",
+            "display": "Bexsero vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-01-21",
+            "vaccine_code": "13082601000001103",
+            "display": "Infanrix Hexa vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-01-21",
+            "vaccine_code": "9558401000001109",
+            "display": "Rotarix vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-01-21",
+            "vaccine_code": "10582301000001108",
+            "display": "Prevenar 13 vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-02-18",
+            "vaccine_code": "13082601000001103",
+            "display": "Infanrix Hexa vaccine (product)",
+            "dose_number": 3,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-02-18",
+            "vaccine_code": "11978101000001102",
+            "display": "Bexsero vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          }
+        ]
+      }
+    },
+    {
       "id": "dose-number-mismatch",
       "label": "Mis-keyed dose number",
       "description": "A single MMR dose given at 12 months, but recorded with protocolApplied dose number 2 - a human mis-key (it is plainly the first MMR dose by date). The engine allocates it to MMR dose 1 by date and raises a soft flag for review, without changing validity. Demonstrates the dose-sequence cross-check. Evaluate at 2026-04-29.",

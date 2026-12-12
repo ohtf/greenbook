@@ -87,7 +87,9 @@
   }
 
   // Compact human age, e.g. "3mo 2w 6d" - matches age_between() in evaluate.rs.
+  // A date before birth has no age and renders as "before birth".
   function ageBetween(dob, when) {
+    if (when.getTime() < dob.getTime()) return 'before birth';
     let months = 0;
     while (addMonths(dob, months + 1).getTime() <= when.getTime()) months++;
     const years = Math.floor(months / 12);
@@ -246,10 +248,19 @@
       const immDate = parseDate(imm.date);
       let targetGi;
 
+      // A dose dated before the child was born cannot have been given then, so
+      // the record is wrong. Say so, and skip the age checks, whose reasons
+      // would mislead.
+      const beforeBirth = immDate.getTime() < dob.getTime();
+      if (beforeBirth) {
+        withinSchedule = false;
+        scheduleNotes.push(`dated before the date of birth (${record.dob}) - check the record; outside standard schedule`);
+      }
+
       if (i < slots.length) {
         const slot = slots[i];
         assigned = slot.dose.number;
-        if (slot.dose.earliest_age) {
+        if (slot.dose.earliest_age && !beforeBirth) {
           const earliest = ageOffsetToDate(slot.dose.earliest_age, dob);
           if (immDate.getTime() < earliest.getTime()) { withinSchedule = false; scheduleNotes.push(`given before earliest_age ${slot.dose.earliest_age} (${fmtDate(earliest)}) - outside standard schedule`); }
         }
