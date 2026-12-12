@@ -123,7 +123,8 @@ pub struct Series {
     pub id: String,
     pub display_name: String,
     pub description: String,
-    pub product_class: String,     // conformance: doses of this class match (see conformance-vs-coverage)
+    pub programme: String,         // series in one programme share their doses (see standard.md "Programmes")
+    pub accepts: Vec<String>,      // conformance: doses of these product classes match
     pub antigens: Vec<String>,     // references Antigen.id; coverage view only
     pub eligibility: Eligibility,
     pub dose: Vec<Dose>,

@@ -28,8 +28,9 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 | Term | Definition | Aliases to avoid |
 | --- | --- | --- |
 | **Conformance** | Whether a patient received the doses the Green Book named, at valid ages and intervals; matched by **product class**. | compliance, adherence |
+| **Accepts** | The product classes whose doses conform to a series, e.g. `["MMR", "MMRV"]`. | allowed products |
 | **Coverage** | Which diseases a patient is protected against, computed across the **antigens** of every product received. | protection, immunity |
-| **Matching** | Assigning a recorded dose to a series by equality of **product class**. | antigen overlap (this *was* the matching rule; it is now coverage-only) |
+| **Matching** | Assigning a recorded dose to a series because the series **accepts** its **product class**. | antigen overlap (this *was* the matching rule; it is now coverage-only) |
 | **Recorded dose** | A vaccination event present in the patient's record. | administered dose, given dose |
 | **Valid dose** | A recorded dose that falls within the standard schedule for its assigned series (on or after `earliest_age`, interval met, not past `latest_age`). Counts toward completion. | counted dose |
 | **Outside standard schedule** | A recorded dose that was given but breaks an age or interval rule - too early *or* too late. Recorded as received; does not count toward completion. Preferred over "invalid", because the dose is a real clinical event. | invalid dose |
@@ -38,7 +39,7 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 | **Procedure code** | The SNOMED *procedure* code (UKCore-VaccinationProcedure extension) recorded at administration, which can name the dose ("...second dose..."). Distinct from the dm+d **product** code. Human-entered. | vaccination procedure |
 | **Duplicate dose / echo** | The same physical vaccination recorded twice from different systems, often with different dates. Detected by a shared **procedure code**; the earliest is kept, the rest reported as duplicates, not counted. | repeat dose |
 | **Flag** | A soft cross-check warning on a recorded dose (e.g. recorded dose number disagrees with date order). Does *not* affect validity; surfaced for human review. | error, warning |
-| **Programme** | All series sharing one **product class** (e.g. the two `MMR` series), evaluated together so the class's doses are allocated across the series' slots by date - one dose per slot. | course |
+| **Programme** | The series that name the same `programme` (e.g. the two MMR series in programme `mmr`), evaluated together so their doses are allocated across the series' slots by date, one dose per slot. A dose counts once in each programme that accepts its class. | course |
 | **Due / not-yet-due** | Whether an expected dose's age has been reached by the evaluation date. The split that makes "up-to-date for age" computable. | overdue |
 | **Series completion status** | A series' standing: `Complete`, `Partial`, `None`, or `NotApplicable`. | series result |
 | **Up-to-date for age** | The **headline** status: every dose *due by the evaluation date* has been received and is valid; not-yet-due doses are not held against the patient. | on track |
@@ -91,7 +92,7 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 
 > **Dev:** "Last one - `MMR` is one **product class** but there are two MMR **series**, first and second dose?"
 
-> **Clinical informaticist:** "Yes. One class can serve several series; the **doses** and their ages distinguish them. Series is the programme unit; product class is the conformance key - don't conflate them."
+> **Clinical informaticist:** "Yes. Both series are in the `mmr` **programme**, so they share the MMR doses in date order. From 2026 they also **accept** MMRV, and an MMRV dose counts in the `varicella` programme too. Series is the authoring unit; product class is the conformance key - don't conflate them."
 
 ## Flagged ambiguities
 
@@ -99,5 +100,5 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 - **"matching"** meant *antigen overlap* in the POC; it now means **product-class** matching for conformance. Antigen overlap is retained but only feeds **Coverage** - do not call it "matching".
 - **"fully vaccinated"** was overloaded: "all applicable series `Complete`" versus "up-to-date for age". **Resolved**: the two senses are reported separately. **Up-to-date for age** is the headline age-relative status (`OverallStatus`); **Fully vaccinated** is retained as a strict, age-independent flag. A "fully immunised for life stage" status was considered and rejected as an unstable moving target. The loose clinical phrase "fully vaccinated" is therefore never the headline term here.
 - **"dose"** spans *expected* dose (defined in a series) and *recorded* dose (administered, in the record). Qualify which is meant; use **Recorded dose** / **Valid dose** for the administered side.
-- **Series vs product class** are 1:1 in the current GB data, which invites conflation. They are distinct: a series is the authoring/programme unit; a product class is the conformance key. `MMR` (one class, two series) is the canonical disambiguator.
+- **Series vs product class** were 1:1 in the early GB data, which invites conflation. They are distinct: a series is the authoring unit and belongs to a **programme**; a product class is the conformance key. `MMR` (one class, two series) is the canonical disambiguator.
 - **"Immunisation" vs "Immunization"** - en-GB is the domain spelling and used in our own types; the American `Immunization` is a FHIR wire-format resource name only.

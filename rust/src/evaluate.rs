@@ -14,12 +14,15 @@
 //! Antigen *coverage* ("what diseases are they protected against?") is a separate,
 //! deferred computation and is not produced here yet.
 //!
-//! **Dose sequencing.** A product class can serve more than one series (e.g. `MMR`
-//! → first-dose and second-dose series). Such a class is treated as one programme:
-//! its doses are allocated across the class's series slots in **date order**, which
-//! is the one signal a human can't mis-key. The recorded `protocolApplied` dose
-//! number and any dose encoded in the SNOMED procedure code are **cross-checks**
-//! that raise a flag on disagreement, never overriding the date-based allocation.
+//! **Programmes and dose sequencing.** Series that name the same `programme` (e.g.
+//! the first- and second-dose MMR series) are evaluated together: every recorded
+//! dose whose product class one of those series accepts is allocated across the
+//! programme's dose slots in **date order**, which is the one signal a human
+//! can't mis-key. A dose counts once in each programme that accepts its class, so
+//! an MMRV dose can fill an MMR slot and a varicella slot. The recorded
+//! `protocolApplied` dose number and any dose encoded in the SNOMED procedure
+//! code are **cross-checks** that raise a flag on disagreement, never overriding
+//! the date-based allocation.
 //!
 //! **Duplicates ("echoes").** The same physical vaccination is often recorded twice
 //! from different systems with different dates. Where two records share the same
@@ -181,32 +184,40 @@ pub fn evaluate(
     //    recorded twice from two systems isn't counted as two doses.
     let (kept, duplicate_doses) = detect_duplicates(&record.immunisations);
 
-    // 2. Group the schedule's series by product class, preserving the order in
-    //    which each class first appears. A class with several series (e.g. MMR)
-    //    is evaluated as one programme so its doses are allocated across the
-    //    series rather than matched against each independently.
-    let mut class_order: Vec<&str> = Vec::new();
-    let mut class_series: HashMap<&str, Vec<&Series>> = HashMap::new();
+    // 2. Group the schedule's series by programme, preserving the order in which
+    //    each programme first appears. Series in one programme are evaluated
+    //    together so its doses are allocated across their slots by date.
+    let mut programme_order: Vec<&str> = Vec::new();
+    let mut programme_series: HashMap<&str, Vec<&Series>> = HashMap::new();
     for s in &schedule.series {
-        let class = s.product_class.as_str();
-        if !class_series.contains_key(class) {
-            class_order.push(class);
+        let programme = s.programme.as_str();
+        if !programme_series.contains_key(programme) {
+            programme_order.push(programme);
         }
-        class_series.entry(class).or_default().push(s);
+        programme_series.entry(programme).or_default().push(s);
     }
 
-    // 3. Evaluate each class group; collect the per-series results.
+    // 3. Evaluate each programme; collect the per-series results. A programme's
+    //    doses are those whose class any of its series accepts.
     let mut series_statuses: Vec<SeriesStatus> = Vec::with_capacity(schedule.series.len());
-    for class in &class_order {
-        let group = &class_series[*class];
-        let class_doses: Vec<&Immunisation> = kept
+    for programme in &programme_order {
+        let group = &programme_series[*programme];
+        let accepted: HashSet<&str> = group
+            .iter()
+            .flat_map(|s| s.accepts.iter().map(String::as_str))
+            .collect();
+        let programme_doses: Vec<&Immunisation> = kept
             .iter()
             .copied()
-            .filter(|imm| product_map.class_for(&imm.vaccine_code) == Some(*class))
+            .filter(|imm| {
+                product_map
+                    .class_for(&imm.vaccine_code)
+                    .is_some_and(|class| accepted.contains(class))
+            })
             .collect();
-        series_statuses.extend(evaluate_class_group(
+        series_statuses.extend(evaluate_programme(
             group,
-            &class_doses,
+            &programme_doses,
             record,
             evaluated_at,
         ));
@@ -275,11 +286,11 @@ fn detect_duplicates(immunisations: &[Immunisation]) -> (Vec<&Immunisation>, Vec
     (kept, duplicates)
 }
 
-/// Evaluate all series that share one product class as a single programme,
-/// allocating the class's recorded doses across the series' dose slots by date.
-fn evaluate_class_group(
+/// Evaluate all series that share one programme together, allocating the
+/// programme's recorded doses across the series' dose slots by date.
+fn evaluate_programme(
     group: &[&Series],
-    class_doses: &[&Immunisation],
+    programme_doses: &[&Immunisation],
     record: &VaccinationRecord,
     evaluated_at: NaiveDate,
 ) -> Vec<SeriesStatus> {
@@ -310,11 +321,11 @@ fn evaluate_class_group(
     // eligible series in the group.
     let last_eligible_gi = (0..group.len()).rev().find(|&gi| eligs[gi].eligible);
 
-    // Walk the class's doses in date order, assigning each to the next slot.
+    // Walk the programme's doses in date order, assigning each to the next slot.
     let mut recorded_by_gi: Vec<Vec<RecordedDose>> = vec![Vec::new(); group.len()];
     let mut last_valid_date: Option<NaiveDate> = None;
 
-    for (i, imm) in class_doses.iter().enumerate() {
+    for (i, imm) in programme_doses.iter().enumerate() {
         let mut schedule_notes: Vec<String> = Vec::new();
         let mut flags: Vec<String> = Vec::new();
         let mut within_schedule = true;
@@ -381,9 +392,9 @@ fn evaluate_class_group(
 
             slot.gi
         } else {
-            // More doses of this class than the programme defines.
+            // More doses than the programme defines.
             within_schedule = false;
-            schedule_notes.push("extra dose beyond the expected count for this class".into());
+            schedule_notes.push("extra dose beyond the expected count for this programme".into());
             // Attach to the last eligible series so it is still reported.
             match last_eligible_gi {
                 Some(gi) => gi,
@@ -623,11 +634,11 @@ fn find_unmatched_doses(
     schedule: &Schedule,
     product_map: &ProductMap,
 ) -> Vec<UnmatchedDose> {
-    // The set of product classes any series in this schedule actually asks for.
+    // The set of product classes any series in this schedule accepts.
     let schedule_classes: HashSet<&str> = schedule
         .series
         .iter()
-        .map(|s| s.product_class.as_str())
+        .flat_map(|s| s.accepts.iter().map(String::as_str))
         .collect();
 
     let mut unmatched = Vec::new();

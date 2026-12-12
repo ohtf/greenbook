@@ -1,0 +1,53 @@
+{
+  "comment": "Synthetic. MMR at one year, then MMRV at 18 months, against conformance/rules/schedule-test-programmes.toml. The MMRV dose counts in both programmes: it is the second dose in 'mmr' and the first dose in 'varicella'. Expect mmr complete and varicella one dose short, so behind for age at 2025-08-01.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "toddler",
+        "birthDate": "2024-01-10",
+        "gender": "female"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-mmr",
+              "display": "Synthetic MMR vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/toddler"
+        },
+        "occurrenceDateTime": "2025-01-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "https://example.test/synthetic",
+              "code": "synthetic-mmrv",
+              "display": "Synthetic MMRV vaccine"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/toddler"
+        },
+        "occurrenceDateTime": "2025-07-10"
+      }
+    }
+  ]
+}

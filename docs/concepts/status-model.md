@@ -32,6 +32,6 @@ Real records are not tidy. Two cases that naive tools silently hide, greenbook s
 
 ## Dose sequencing
 
-When several doses of one product class are recorded, which is dose 1, dose 2, dose 3? greenbook treats **date order as authoritative**. The recorded dose number (FHIR `protocolApplied`) and the SNOMED procedure code are **cross-checks**: if they disagree with date order, the engine raises a **soft flag** for human review rather than silently trusting the label.
+When several doses for one programme are recorded, which is dose 1, dose 2, dose 3? greenbook treats **date order as authoritative**. The recorded dose number (FHIR `protocolApplied`) and the SNOMED procedure code are **cross-checks**: if they disagree with date order, the engine raises a **soft flag** for human review rather than silently trusting the label.
 
-This is what lets a single product class that serves multiple series - `MMR` → first dose and second dose - be allocated correctly across those series' slots by date, with no spurious "extra dose" or "too early" flags. See the [walkthrough](../walkthrough.md) for this in action.
+This is what lets the series in one programme - the MMR first and second doses - share their doses correctly by date, with no spurious "extra dose" or "too early" flags. See the [walkthrough](../walkthrough.md) for this in action.

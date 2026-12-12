@@ -20,7 +20,10 @@ window.GREENBOOK = {
         "id": "6in1-primary",
         "display_name": "6-in-1",
         "description": "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio, Hib (Haemophilus influenzae type b) and hepatitis B.",
-        "product_class": "6-in-1",
+        "programme": "6-in-1",
+        "accepts": [
+          "6-in-1"
+        ],
         "antigens": [
           "diphtheria",
           "tetanus",
@@ -56,7 +59,10 @@ window.GREENBOOK = {
         "id": "rotavirus-primary",
         "display_name": "Rotavirus",
         "description": "Primary immunisation against rotavirus gastroenteritis.",
-        "product_class": "Rotavirus",
+        "programme": "rotavirus",
+        "accepts": [
+          "Rotavirus"
+        ],
         "antigens": [
           "rotavirus"
         ],
@@ -83,7 +89,10 @@ window.GREENBOOK = {
         "id": "menb-primary",
         "display_name": "MenB",
         "description": "Immunisation against meningococcal group B disease.",
-        "product_class": "MenB",
+        "programme": "menb",
+        "accepts": [
+          "MenB"
+        ],
         "antigens": [
           "meningococcal-b"
         ],
@@ -114,7 +123,10 @@ window.GREENBOOK = {
         "id": "pcv-primary",
         "display_name": "PCV (pneumococcal)",
         "description": "Immunisation against pneumococcal disease.",
-        "product_class": "PCV",
+        "programme": "pcv",
+        "accepts": [
+          "PCV"
+        ],
         "antigens": [
           "pneumococcal"
         ],
@@ -139,7 +151,10 @@ window.GREENBOOK = {
         "id": "hib-menc-booster",
         "display_name": "Hib/MenC booster",
         "description": "Booster providing additional protection against Hib and meningococcal group C.",
-        "product_class": "Hib/MenC",
+        "programme": "hib-menc",
+        "accepts": [
+          "Hib/MenC"
+        ],
         "antigens": [
           "hib",
           "meningococcal-c"
@@ -159,7 +174,10 @@ window.GREENBOOK = {
         "id": "mmr-primary",
         "display_name": "MMR (first dose)",
         "description": "First dose of measles, mumps and rubella vaccine.",
-        "product_class": "MMR",
+        "programme": "mmr",
+        "accepts": [
+          "MMR"
+        ],
         "antigens": [
           "measles",
           "mumps",
@@ -180,7 +198,10 @@ window.GREENBOOK = {
         "id": "mmr-second",
         "display_name": "MMR (second dose)",
         "description": "Second dose of measles, mumps and rubella vaccine.",
-        "product_class": "MMR",
+        "programme": "mmr",
+        "accepts": [
+          "MMR"
+        ],
         "antigens": [
           "measles",
           "mumps",
@@ -202,7 +223,10 @@ window.GREENBOOK = {
         "id": "hpv-primary",
         "display_name": "HPV",
         "description": "Immunisation against human papillomavirus types causing cervical cancer and other HPV-related cancers.",
-        "product_class": "HPV",
+        "programme": "hpv",
+        "accepts": [
+          "HPV"
+        ],
         "antigens": [
           "hpv"
         ],
@@ -228,7 +252,10 @@ window.GREENBOOK = {
         "id": "tdap-ipv-booster",
         "display_name": "Td/IPV booster (3-in-1 teenage booster)",
         "description": "Booster against tetanus, diphtheria and polio.",
-        "product_class": "Td/IPV",
+        "programme": "td-ipv",
+        "accepts": [
+          "Td/IPV"
+        ],
         "antigens": [
           "tetanus",
           "diphtheria",

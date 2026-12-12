@@ -34,7 +34,8 @@ change_summary = """
 id = "5in1-primary"
 display_name = "5-in-1"
 description = "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio and Hib."
-product_class = "5-in-1"
+programme = "5-in-1"
+accepts = ["5-in-1"]
 antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib"]
 
 [series.eligibility]
@@ -60,7 +61,8 @@ min_interval_from_previous = "4 weeks"
 id = "pcv-primary"
 display_name = "PCV (pneumococcal)"
 description = "Immunisation against pneumococcal disease."
-product_class = "PCV"
+programme = "pcv"
+accepts = ["PCV"]
 antigens = ["pneumococcal"]
 
 [series.eligibility]
@@ -85,7 +87,8 @@ min_interval_from_previous = "4 weeks"
 id = "menc-primary"
 display_name = "MenC"
 description = "Primary immunisation against meningococcal group C disease."
-product_class = "MenC"
+programme = "menc"
+accepts = ["MenC"]
 antigens = ["meningococcal-c"]
 
 [series.eligibility]
@@ -105,7 +108,8 @@ min_interval_from_previous = "4 weeks"
 id = "hib-menc-booster"
 display_name = "Hib/MenC booster"
 description = "Booster providing additional protection against Hib and meningococcal group C."
-product_class = "Hib/MenC"
+programme = "hib-menc"
+accepts = ["Hib/MenC"]
 antigens = ["hib", "meningococcal-c"]
 
 [series.eligibility]
@@ -120,7 +124,8 @@ target_age = "12 months"
 id = "mmr-primary"
 display_name = "MMR (first dose)"
 description = "First dose of measles, mumps and rubella vaccine."
-product_class = "MMR"
+programme = "mmr"
+accepts = ["MMR"]
 antigens = ["measles", "mumps", "rubella"]
 
 [series.eligibility]
@@ -135,7 +140,8 @@ target_age = "13 months"
 id = "dtap-ipv-preschool-booster"
 display_name = "DTaP/IPV pre-school booster"
 description = "Pre-school booster against diphtheria, tetanus, pertussis and polio."
-product_class = "DTaP/IPV"
+programme = "dtap-ipv"
+accepts = ["DTaP/IPV"]
 antigens = ["diphtheria", "tetanus", "pertussis", "polio"]
 
 [series.eligibility]
@@ -151,7 +157,8 @@ earliest_age = "3 years 4 months"
 id = "mmr-second"
 display_name = "MMR (second dose)"
 description = "Second dose of measles, mumps and rubella vaccine."
-product_class = "MMR"
+programme = "mmr"
+accepts = ["MMR"]
 antigens = ["measles", "mumps", "rubella"]
 
 [series.eligibility]
@@ -168,7 +175,8 @@ min_interval_from_previous = "1 month"
 id = "td-ipv-booster"
 display_name = "Td/IPV booster"
 description = "Teenage booster against tetanus, diphtheria and polio."
-product_class = "Td/IPV"
+programme = "td-ipv"
+accepts = ["Td/IPV"]
 antigens = ["tetanus", "diphtheria", "polio"]
 
 [series.eligibility]

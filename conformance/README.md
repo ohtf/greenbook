@@ -7,6 +7,7 @@ The shared test harness that keeps every implementation of greenbook in step. Ea
 - `cases.json` - the case manifest. Each case names a `fixture`, the `schedule` and `products` (paths relative to the repo root), and the `evaluated_at` date.
 - `fixtures/*.json` - the FHIR R4 bundles (the patients).
 - `expected/<id>.json` - the golden evaluation output for each case.
+- `rules/` - synthetic schedules and product maps for cases that test a rule the real data does not yet exercise, such as one dose counting in two programmes. Their product codes are made up. The demo leaves these cases out.
 
 ## How it works
 

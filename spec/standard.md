@@ -15,6 +15,7 @@ This document defines the data formats and evaluation semantics. It is implement
 - Each schedule version is a separate dated file
 - Global by design with a `jurisdiction` block to determine where it's applicable.
 - Files are tracked in git, giving a full audit trail of who changed what and when
+- Loading is strict. A key the format does not define, such as a misspelling or a retired field name, is an error, so a mistake cannot pass silently
 
 ### Directory structure
 
@@ -88,7 +89,8 @@ description = """
   Primary immunisation against diphtheria, tetanus, pertussis (whooping cough),
   polio, Hib (Haemophilus influenzae type b) and hepatitis B.
 """
-product_class = "6-in-1"   # conformance: doses of this class match this series
+programme = "6-in-1"         # series in one programme share their doses
+accepts = ["6-in-1"]         # conformance: doses of these product classes match this series
 antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib", "hepatitis-b"]  # coverage only
 
 [series.eligibility]
@@ -116,6 +118,8 @@ min_interval_from_previous = "4 weeks"
 id = "rotavirus-primary"
 display_name = "Rotavirus"
 description = "Primary immunisation against rotavirus gastroenteritis."
+programme = "rotavirus"
+accepts = ["Rotavirus"]
 antigens = ["rotavirus"]
 
 [series.eligibility]
@@ -139,6 +143,8 @@ latest_age = "23 weeks 6 days"   # hard cutoff - course must complete by 24 week
 id = "menb-primary"
 display_name = "MenB"
 description = "Immunisation against meningococcal group B disease."
+programme = "menb"
+accepts = ["MenB"]
 antigens = ["meningococcal-b"]
 
 [series.eligibility]
@@ -166,6 +172,8 @@ min_interval_from_previous = "6 months"
 id = "pcv-primary"
 display_name = "PCV (pneumococcal)"
 description = "Immunisation against pneumococcal disease."
+programme = "pcv"
+accepts = ["PCV"]
 antigens = ["pneumococcal"]
 
 [series.eligibility]
@@ -187,6 +195,8 @@ min_interval_from_previous = "8 weeks"
 id = "hib-menc-booster"
 display_name = "Hib/MenC booster"
 description = "Booster providing additional protection against Hib and meningococcal group C."
+programme = "hib-menc"
+accepts = ["Hib/MenC"]
 antigens = ["hib", "meningococcal-c"]
 
 [series.eligibility]
@@ -202,6 +212,8 @@ earliest_age = "11 months"
 id = "mmr-primary"
 display_name = "MMR (first dose)"
 description = "First dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
 antigens = ["measles", "mumps", "rubella"]
 
 [series.eligibility]
@@ -217,6 +229,8 @@ earliest_age = "11 months"
 id = "mmr-second"
 display_name = "MMR (second dose)"
 description = "Second dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
 antigens = ["measles", "mumps", "rubella"]
 
 [series.eligibility]
@@ -236,6 +250,8 @@ description = """
   Immunisation against human papillomavirus types causing cervical cancer
   and other HPV-related cancers.
 """
+programme = "hpv"
+accepts = ["HPV"]
 antigens = ["hpv"]
 
 [series.eligibility]
@@ -261,6 +277,8 @@ min_interval_from_previous = "6 months"
 id = "tdap-ipv-booster"
 display_name = "Td/IPV booster (3-in-1 teenage booster)"
 description = "Booster against tetanus, diphtheria and polio."
+programme = "td-ipv"
+accepts = ["Td/IPV"]
 antigens = ["tetanus", "diphtheria", "polio"]
 
 [series.eligibility]
@@ -505,7 +523,7 @@ Matching by product class is what prevents a 6-in-1 dose - which contains Hib, t
 
 ### Dose validity (conformance)
 
-A dose belongs to a series if the product's `product_class` equals the series' `product_class`. A matched dose is **within the standard schedule** if all of:
+A dose belongs to a series if the product's `product_class` is one of the classes the series `accepts`. A matched dose is **within the standard schedule** if all of:
 
 1. The date of administration is on or after `earliest_age` (calculated from DOB).
 2. If `latest_age` is set, the date is on or before that age.
@@ -513,11 +531,17 @@ A dose belongs to a series if the product's `product_class` equals the series' `
 
 A dose that fails any of these checks was still given - the FHIR record is evidence the event happened - but it falls **outside the standard schedule**. This can run in either direction: too early (before `earliest_age`, or short of the minimum interval) or too late (after a `latest_age` cutoff). Such a dose is recorded as received, labelled "outside standard schedule" with the specific reason, and does not count toward series completion. For doses with a hard `latest_age` cutoff - rotavirus being the clearest case, where late administration carries a real intussusception risk - not counting it is clinically required; for marginal cases the label is a flag for human review rather than a clinical ruling. "Outside standard schedule" is preferred over "invalid": the dose is a real clinical event, just not one that satisfies the course.
 
-A dose whose product class matches no series in the applicable schedule (e.g. a 5-in-1 dose against a 6-in-1 schedule) conforms to nothing in that version and is surfaced as unmatched rather than counted.
+A dose whose product class no series in the applicable schedule accepts (e.g. a 5-in-1 dose against a 6-in-1 schedule) conforms to nothing in that version and is surfaced as unmatched rather than counted.
 
-### One product class, several series
+### Programmes
 
-A product class can serve more than one series - the clearest case is `MMR`, which maps to both the first-dose (`mmr-primary`) and second-dose (`mmr-second`) series. Such series are evaluated **as one programme**: the class's recorded doses are allocated across the programme's dose slots (ordered by target age) one dose per slot, in **date order**. So the earliest MMR dose fills MMR dose 1, the next fills MMR dose 2, and `min_interval_from_previous` for dose 2 is measured from dose 1. Matching each series independently against every dose of the class - which would flag a correctly-vaccinated child's dose 2 as an "extra" under the first-dose series and their dose 1 as "too early" under the second - is wrong, and is not what the engine does.
+Every series names a `programme`, and the series that share a programme are evaluated together. The clearest case is MMR: the first-dose series (`mmr-primary`) and the second-dose series (`mmr-second`) are both in programme `mmr`. The programme's recorded doses are allocated across its dose slots (ordered by target age) one dose per slot, in **date order**. So the earliest MMR dose fills MMR dose 1, the next fills MMR dose 2, and `min_interval_from_previous` for dose 2 is measured from dose 1. Matching each series independently against every dose would flag a correctly vaccinated child's dose 2 as an "extra" under the first-dose series and their dose 1 as "too early" under the second, which is wrong.
+
+A programme's recorded doses are every dose whose product class is accepted by at least one of its series. A series can accept more than one class: from January 2026 the Green Book counts "MMR-containing vaccine (as MMR or MMRV)" towards the MMR doses, so an MMR series in a 2026 schedule can accept `["MMR", "MMRV"]`.
+
+A dose counts once in **each** programme that accepts its class. An MMRV dose protects against varicella as well as measles, mumps and rubella, so it can fill a slot in programme `mmr` and a slot in programme `varicella` at the same time. Within one programme a dose fills at most one slot.
+
+The programme is named explicitly, not inferred from the classes, for two reasons. A programme's accepted classes can change from one schedule version to the next, and an effective schedule can hold series from both versions. And two programmes can accept the same class on purpose, as `mmr` and `varicella` both accept MMRV.
 
 ### Dose sequencing
 

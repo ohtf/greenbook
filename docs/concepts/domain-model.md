@@ -27,7 +27,9 @@ The Green Book does not name brands. It names a **product class**: "6-in-1", "MM
 
 - A product class **groups interchangeable products** - Infanrix Hexa and Vaxelis are both `6-in-1`.
 - It is the **conformance key**: how a recorded dose is matched to a series.
-- One class can serve **several series** - `MMR` maps to both the first-dose and second-dose series; the ages tell them apart.
+- A series **accepts** one or more classes. From 2026 the MMR series accept `MMR` and `MMRV`.
+- One class can serve **several series**. The first-dose and second-dose MMR series are in one **programme**, so they share the MMR doses in date order, and the ages tell them apart.
+- A dose counts once in each programme that accepts its class. An MMRV dose counts towards MMR and towards varicella.
 
 !!! tip "The distinction that prevents the central bug"
     **A series is the programme unit. A product class is the conformance key. Don't conflate them.** Matching doses to series by *antigen overlap* instead of *product class* is the original bug - it drags a 6-in-1 primary dose into a later booster series because they share Hib. See [conformance vs coverage](conformance-vs-coverage.md).
@@ -36,7 +38,7 @@ The Green Book does not name brands. It names a **product class**: "6-in-1", "MM
 
 ```
 Schedule (jurisdiction, valid_from)
-└── Series  "6-in-1 primary"      ── conforms to product class: 6-in-1
+└── Series  "6-in-1 primary"      ── accepts product class: 6-in-1
     ├── Dose 1   target 8w,  earliest 6w
     ├── Dose 2   target 12w, min interval 4w
     └── Dose 3   target 16w, min interval 4w

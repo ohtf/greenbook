@@ -20,7 +20,37 @@
   const seriesById = new Map(schedule.series.map((s) => [s.id, s]));
   const antigenById = new Map(schedule.antigen.map((a) => [a.id, a]));
   const productIndex = G.makeProductIndex(products);
-  const scheduleClasses = new Set(schedule.series.map((s) => s.product_class));
+  const scheduleClasses = new Set(schedule.series.flatMap((s) => s.accepts));
+  // The programmes whose series accept a product class, in schedule order. A
+  // dose counts once in each of them (e.g. MMRV in "mmr" and in "varicella").
+  const programmesByClass = new Map();
+  for (const s of schedule.series) {
+    for (const c of s.accepts) {
+      const list = programmesByClass.get(c) || [];
+      if (!list.includes(s.programme)) list.push(s.programme);
+      programmesByClass.set(c, list);
+    }
+  }
+  // Queue each programme's recorded doses in allocation order, so a dose row can
+  // be matched to the engine's outcome for it.
+  function outcomeQueues(result) {
+    const queues = new Map();
+    for (const s of result.by_series) {
+      const programme = seriesById.get(s.series_id).programme;
+      queues.set(programme, (queues.get(programme) || []).concat(s.doses_recorded));
+    }
+    return queues;
+  }
+  // Take the next recorded dose of this class from every programme that accepts
+  // it, and report the outcome from the first.
+  function takeRecorded(queues, cls) {
+    let first;
+    for (const programme of programmesByClass.get(cls) || []) {
+      const rec = (queues.get(programme) || []).shift();
+      if (first === undefined) first = rec;
+    }
+    return first;
+  }
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -55,13 +85,18 @@
   }
   const AGE_PRESETS = [['new', 'Newborn'], ['w8', '8 weeks'], ['w16', '16 weeks'], ['m12', '1 year'], ['m18', '18 months'], ['m40', '3y 4m'], ['m144', '12 years'], ['m168', '14 years']];
 
-  // A stable colour per product class (assigned in schedule order), so a series
-  // and the doses that belong to it share a colour in the timeline view.
+  // A stable colour per programme (assigned in schedule order), given to every
+  // class its series accept, so a series and its doses share a colour in the
+  // timeline view.
   const CLASS_PALETTE = ['#1E6F52', '#2C7A7B', '#C2602F', '#7C3A8F', '#2563A8', '#B23A3A', '#8A6D1F', '#3F7E2F', '#9B4D9B'];
   const classColour = (() => {
     const m = new Map();
     let i = 0;
-    for (const s of schedule.series) if (!m.has(s.product_class)) m.set(s.product_class, CLASS_PALETTE[i++ % CLASS_PALETTE.length]);
+    const byProgramme = new Map();
+    for (const s of schedule.series) {
+      if (!byProgramme.has(s.programme)) byProgramme.set(s.programme, CLASS_PALETTE[i++ % CLASS_PALETTE.length]);
+      for (const c of s.accepts) if (!m.has(c)) m.set(c, byProgramme.get(s.programme));
+    }
     return (cls) => (cls && m.has(cls) ? m.get(cls) : '#94A29B'); // grey for unknown / off-schedule
   })();
 
@@ -221,12 +256,7 @@
   // Panel 1 - the decomposition layer: each recorded dose -> product -> class + antigens.
   function panelRecordedDoses(record, result) {
     // Map each immunisation (date order) to its engine outcome.
-    const queues = new Map(); // product_class -> recorded doses (in order) for that series
-    for (const s of result.by_series) {
-      const series = seriesById.get(s.series_id);
-      const q = queues.get(series.product_class) || [];
-      queues.set(series.product_class, q.concat(s.doses_recorded));
-    }
+    const queues = outcomeQueues(result);
     const imms = record.immunisations.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 
     // Duplicate echoes are removed from series matching; track them so each
@@ -249,7 +279,7 @@
       else if (!cls) { badge = ['red', 'unmatched']; reason = 'unknown product code'; rowClass = 'row-unmatched'; }
       else if (!scheduleClasses.has(cls)) { badge = ['red', 'unmatched']; reason = `class "${cls}" has no series here`; rowClass = 'row-unmatched'; }
       else {
-        const rec = (queues.get(cls) || []).shift();
+        const rec = takeRecorded(queues, cls);
         if (rec && !rec.within_schedule) { badge = ['warn', 'out of schedule']; reason = rec.schedule_notes[0] || ''; rowClass = 'row-out'; }
         else badge = ['ok', 'counted'];
         if (rec) flags = rec.flags || [];
@@ -274,7 +304,7 @@
       </table>`, 'wide');
   }
 
-  // Panel 2 - conformance: per series, matched by product class.
+  // Panel 2 - conformance: per series, matched by the product classes it accepts.
   function panelConformance(result) {
     const rows = result.by_series.map((s) => {
       const series = seriesById.get(s.series_id);
@@ -287,7 +317,7 @@
       return `
         <tr>
           <td>${esc(s.display_name)}${s.eligibility_uncertain ? '<div class="uncertain">eligibility uncertain</div>' : ''}</td>
-          <td><span class="chip cls">${esc(series.product_class)}</span></td>
+          <td>${series.accepts.map((c) => `<span class="chip cls">${esc(c)}</span>`).join(' ')}</td>
           <td>${doses}</td>
           <td><span class="badge ${bcls}">${esc(blabel)}</span></td>
           <td>${forAge}</td>
@@ -369,7 +399,7 @@
     const evalD = G.parseDate(customState.evaluatedAt);
     const imms = [];
     for (const series of schedule.series) {
-      const rep = repProductByClass.get(series.product_class);
+      const rep = repProductByClass.get(series.accepts[0]);
       if (!rep) continue;
       for (const dose of series.dose) {
         const date = customDoseDate(dose, dobD, evalD);
@@ -411,7 +441,7 @@
         const title = due ? `Dose ${dose.number} - target ${esc(dose.target_age)}` : `Dose ${dose.number} - not due until ${esc(dose.target_age)}`;
         return `<button class="dosechip ${on ? 'on' : ''}" data-dose="${key}" ${due ? '' : 'disabled'} title="${title}">${esc(abbreviateAge(dose.target_age))}</button>`;
       }).join('');
-      return `<div class="dose-series"><span class="ds-name">${esc(series.display_name)} <span class="chip cls">${esc(series.product_class)}</span></span><span class="ds-doses">${chips}</span></div>`;
+      return `<div class="dose-series"><span class="ds-name">${esc(series.display_name)} ${series.accepts.map((c) => `<span class="chip cls">${esc(c)}</span>`).join(' ')}</span><span class="ds-doses">${chips}</span></div>`;
     }).join('');
 
     const productOpts = products.product
@@ -501,7 +531,7 @@
       if (!eligibleIds.has(s.id)) continue;
       for (const dose of s.dose) {
         windows.push({
-          cls: s.product_class, name: s.display_name, n: dose.number,
+          cls: s.accepts[0], name: s.display_name, n: dose.number,
           start: G.ageOffsetToDate(dose.earliest_age || dose.target_age, dob),
           target: G.ageOffsetToDate(dose.target_age, dob),
           end: G.ageOffsetToDate(dose.latest_age || dose.target_age, dob),
@@ -539,11 +569,7 @@
     const evalHtml = `<div class="tl-eval" style="top:${evalY.toFixed(1)}px"><span class="tl-eval-label">evaluated &middot; ${esc(G.ageBetween(dob, evalD))}</span></div>`;
 
     // Correlate each recorded dose to its engine outcome (as Panel 1 does).
-    const queues = new Map();
-    for (const s of result.by_series) {
-      const sd = seriesById.get(s.series_id);
-      queues.set(sd.product_class, (queues.get(sd.product_class) || []).concat(s.doses_recorded));
-    }
+    const queues = outcomeQueues(result);
     const pendingDups = result.duplicate_doses.slice();
     const outcomeFor = (imm) => {
       const di = pendingDups.findIndex((d) => d.date === imm.date && d.vaccine_code === imm.vaccine_code && (d.procedure_code || null) === (imm.procedure_code || null));
@@ -551,7 +577,7 @@
       const cls = (productIndex.get(imm.vaccine_code) || {}).product_class || null;
       if (!cls) return { kind: 'unmatched', reason: 'unknown product', flags: [] };
       if (!scheduleClasses.has(cls)) return { kind: 'unmatched', reason: `no series for "${cls}"`, flags: [] };
-      const rec = (queues.get(cls) || []).shift();
+      const rec = takeRecorded(queues, cls);
       if (rec && !rec.within_schedule) return { kind: 'out', reason: rec.schedule_notes[0] || '', flags: rec.flags || [] };
       return { kind: 'counted', reason: '', flags: rec ? rec.flags || [] : [] };
     };

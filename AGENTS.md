@@ -25,7 +25,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 
 ## Core Invariants
 
-- Conformance is matched by `product_class`, never by antigen overlap. Antigen overlap is the coverage computation, which is separate. See [spec/conformance-vs-coverage.md](spec/conformance-vs-coverage.md).
+- Conformance is matched by product class (the classes a series `accepts`), never by antigen overlap. Antigen overlap is the coverage computation, which is separate. See [spec/conformance-vs-coverage.md](spec/conformance-vs-coverage.md).
 - The Rust reference output is the source of truth for the conformance goldens. JS must reproduce it; do not change one port without the other.
 - Generated demo files (`docs/demo/engine.js`, `docs/demo/data.js`) are not hand-edited. Edit `js/greenbook.js` or canonical sources, then run `node docs/demo/build-data.mjs`.
 - Schedule files cite a `source_document` and `source_url`. Do not invent historical schedule content without a source.

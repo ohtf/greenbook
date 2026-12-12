@@ -11,6 +11,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Schedule {
     pub jurisdiction: Jurisdiction,
     pub schedule: ScheduleMeta,
@@ -21,6 +22,7 @@ pub struct Schedule {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Jurisdiction {
     pub country: String,
     pub country_name: Option<String>,
@@ -30,6 +32,7 @@ pub struct Jurisdiction {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ScheduleMeta {
     pub valid_from: NaiveDate,
     #[serde(default)]
@@ -41,20 +44,27 @@ pub struct ScheduleMeta {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Series {
     pub id: String,
     pub display_name: String,
     pub description: String,
-    /// The product class whose doses conform to this series (e.g. "6-in-1").
-    /// Conformance matching is by class, not antigen overlap — see
-    /// spec/conformance-vs-coverage.md and the product map's `product_class` field.
-    pub product_class: String,
+    /// The programme this series belongs to. Series that share a programme are
+    /// evaluated together: the programme's recorded doses fill their dose slots
+    /// in date order, one dose per slot (e.g. the first- and second-dose MMR
+    /// series). See spec/standard.md, section "Programmes".
+    pub programme: String,
+    /// The product classes whose doses conform to this series (e.g. `["MMR",
+    /// "MMRV"]`). Conformance matching is by class, never by antigen overlap.
+    /// See spec/conformance-vs-coverage.md and the product map's `product_class`.
+    pub accepts: Vec<String>,
     pub antigens: Vec<String>,
     pub eligibility: Eligibility,
     pub dose: Vec<Dose>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Eligibility {
     pub population: String,
     #[serde(default)]
@@ -64,6 +74,7 @@ pub struct Eligibility {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Dose {
     pub number: u32,
     pub target_age: AgeOffset,
@@ -73,6 +84,7 @@ pub struct Dose {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Antigen {
     pub id: String,
     pub display_name: String,
@@ -340,7 +352,8 @@ fn insert_effective_series(
 
 fn compatible_series(a: &Series, b: &Series) -> bool {
     a.display_name == b.display_name
-        && a.product_class == b.product_class
+        && a.programme == b.programme
+        && a.accepts == b.accepts
         && a.antigens == b.antigens
         && a.eligibility.population == b.eligibility.population
         && a.eligibility.male_born_on_or_after == b.eligibility.male_born_on_or_after
@@ -350,6 +363,27 @@ fn validate_referential_integrity(schedule: &Schedule) -> Result<(), ScheduleErr
     let known: std::collections::HashSet<&str> =
         schedule.antigen.iter().map(|a| a.id.as_str()).collect();
     for series in &schedule.series {
+        if series.programme.trim().is_empty() {
+            return Err(ScheduleError::InvalidSeries {
+                series: series.id.clone(),
+                reason: "programme is empty".into(),
+            });
+        }
+        if series.accepts.is_empty() {
+            return Err(ScheduleError::InvalidSeries {
+                series: series.id.clone(),
+                reason: "accepts lists no product class".into(),
+            });
+        }
+        let mut seen = std::collections::HashSet::new();
+        for class in &series.accepts {
+            if !seen.insert(class.as_str()) {
+                return Err(ScheduleError::InvalidSeries {
+                    series: series.id.clone(),
+                    reason: format!("accepts lists product class `{class}` more than once"),
+                });
+            }
+        }
         for ant in &series.antigens {
             if !known.contains(ant.as_str()) {
                 return Err(ScheduleError::UnknownAntigen {

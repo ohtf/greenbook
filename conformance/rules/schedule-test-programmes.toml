@@ -1,0 +1,91 @@
+# Synthetic schedule for the conformance suite. It is not a real schedule.
+#
+# It exercises series that accept more than one product class, and one dose
+# counting in two programmes: an MMRV dose fills a slot in the "mmr" programme
+# and a slot in the "varicella" programme.
+
+[jurisdiction]
+country = "XX"
+schedule_authority = "Synthetic test data"
+product_coding_system = "synthetic"
+language = "en-GB"
+
+[schedule]
+valid_from = "2020-01-01"
+source_document = "Synthetic conformance schedule"
+source_url = "https://example.test/schedule-test-programmes"
+
+[[series]]
+id = "mmr-first"
+display_name = "MMR (first dose)"
+description = "First dose of an MMR-containing vaccine."
+programme = "mmr"
+accepts = ["MMR", "MMRV"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+earliest_age = "12 months"
+
+[[series]]
+id = "mmr-second"
+display_name = "MMR (second dose)"
+description = "Second dose of an MMR-containing vaccine."
+programme = "mmr"
+accepts = ["MMR", "MMRV"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 2
+target_age = "18 months"
+earliest_age = "18 months"
+min_interval_from_previous = "4 weeks"
+
+[[series]]
+id = "varicella"
+display_name = "Varicella"
+description = "Two doses of a varicella-containing vaccine."
+programme = "varicella"
+accepts = ["MMRV", "Varicella"]
+antigens = ["varicella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+earliest_age = "12 months"
+
+[[series.dose]]
+number = 2
+target_age = "18 months"
+earliest_age = "18 months"
+min_interval_from_previous = "4 weeks"
+
+[[antigen]]
+id = "measles"
+display_name = "Measles"
+snomed_concept = "14189004"
+
+[[antigen]]
+id = "mumps"
+display_name = "Mumps"
+snomed_concept = "36989005"
+
+[[antigen]]
+id = "rubella"
+display_name = "Rubella"
+snomed_concept = "36653000"
+
+[[antigen]]
+id = "varicella"
+display_name = "Varicella"
+snomed_concept = "38907003"

@@ -85,7 +85,7 @@ fn pediacel_conforms_to_the_2006_schedule_but_not_the_2026_schedule() {
     );
 }
 
-fn write_schedule(dir: &Path, date: &str, valid_to: Option<&str>, product_class: &str) {
+fn write_schedule(dir: &Path, date: &str, valid_to: Option<&str>, class: &str) {
     let valid_to_line = valid_to
         .map(|d| format!("valid_to = \"{d}\"\n"))
         .unwrap_or_default();
@@ -106,7 +106,8 @@ source_url = "https://example.test/{date}"
 id = "primary"
 display_name = "Primary"
 description = "Synthetic primary course."
-product_class = "{product_class}"
+programme = "{class}"
+accepts = ["{class}"]
 antigens = ["example"]
 
 [series.eligibility]
@@ -155,7 +156,7 @@ fn effective_schedule_selects_dose_slots_by_due_date_version() {
         .schedule
         .series
         .iter()
-        .find(|s| s.product_class == "5-in-1")
+        .find(|s| s.accepts == ["5-in-1"])
         .unwrap();
     assert_eq!(old_series.id, "primary");
     assert_eq!(
@@ -167,7 +168,7 @@ fn effective_schedule_selects_dose_slots_by_due_date_version() {
         .schedule
         .series
         .iter()
-        .find(|s| s.product_class == "6-in-1")
+        .find(|s| s.accepts == ["6-in-1"])
         .unwrap();
     assert_eq!(new_series.id, "primary@2021-01-01");
     assert_eq!(

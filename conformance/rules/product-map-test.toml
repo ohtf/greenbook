@@ -1,0 +1,22 @@
+# Synthetic product map for the conformance suite. The codes are made up and
+# are not SNOMED CT concepts.
+
+coding_system = "synthetic"
+
+[[product]]
+code = "synthetic-mmr"
+display = "Synthetic MMR vaccine"
+product_class = "MMR"
+antigens = ["measles", "mumps", "rubella"]
+
+[[product]]
+code = "synthetic-mmrv"
+display = "Synthetic MMRV vaccine"
+product_class = "MMRV"
+antigens = ["measles", "mumps", "rubella", "varicella"]
+
+[[product]]
+code = "synthetic-varicella"
+display = "Synthetic varicella vaccine"
+product_class = "Varicella"
+antigens = ["varicella"]

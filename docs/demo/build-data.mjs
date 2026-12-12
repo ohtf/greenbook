@@ -23,7 +23,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, readdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { createRequire } from 'node:module';
@@ -60,8 +60,14 @@ const LABELS = {
 // date the fixtures and the walkthrough are written around).
 const EVALUATED_AT = '2026-04-29';
 
+// Presets are the conformance cases evaluated against the demo's schedule. Cases
+// that use synthetic test rules (conformance/rules/) are left out.
 function buildFixtures() {
-  const files = readdirSync(FIXTURES_DIR).filter((f) => f.endsWith('.json')).sort();
+  const cases = JSON.parse(readFileSync(join(repo, 'conformance', 'cases.json'), 'utf8'));
+  const files = cases
+    .filter((c) => join(repo, c.schedule) === SCHEDULE)
+    .map((c) => c.fixture)
+    .sort();
   return files.map((file) => {
     const id = basename(file, '.json');
     const bundle = JSON.parse(readFileSync(join(FIXTURES_DIR, file), 'utf8'));

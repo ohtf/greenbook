@@ -12,14 +12,17 @@
  *
  * Two questions, per spec/conformance-vs-coverage.md:
  *   - Conformance: did the patient get the doses the Green Book named, at valid
- *     ages? Doses match a series by PRODUCT CLASS. Drives the headline status.
+ *     ages? A dose matches a series when the series ACCEPTS its PRODUCT CLASS.
+ *     Drives the headline status.
  *   - Coverage: which diseases are they protected against? Aggregated over the
  *     ANTIGENS of every product received. (Not part of the reference engine /
  *     conformance goldens; computed here for the demo's "layers" view.)
  *
- * A product class can serve several series (e.g. MMR -> first + second dose). It
- * is evaluated as one programme: doses are allocated across the class's series
- * slots by date, with the recorded dose number / procedure code as cross-checks.
+ * Series that name the same programme (e.g. the first- and second-dose MMR
+ * series) are evaluated together: doses whose class any of them accepts are
+ * allocated across their slots by date, with the recorded dose number /
+ * procedure code as cross-checks. A dose counts once in each programme that
+ * accepts its class, so an MMRV dose can fill an MMR slot and a varicella slot.
  * Duplicate "echoes" (same procedure code) are dropped before matching.
  *
  * Usable in both the browser (as the global `Greenbook`) and Node (as a module
@@ -185,10 +188,10 @@
     return series.dose.filter((d) => ageOffsetToDate(d.earliest_age || d.target_age, dob).getTime() <= evaluatedAt.getTime()).length;
   }
 
-  // --- Per-class evaluation -------------------------------------------------
-  // All series sharing one product class are evaluated as one programme: the
-  // class's doses are allocated across the series' slots in date order.
-  function evaluateClassGroup(group, classDoses, record, evaluatedAt) {
+  // --- Per-programme evaluation ---------------------------------------------
+  // All series sharing one programme are evaluated together: the programme's
+  // doses are allocated across the series' slots in date order.
+  function evaluateProgramme(group, programmeDoses, record, evaluatedAt) {
     const dob = parseDate(record.dob);
     const eligs = group.map((s) => checkEligibility(s.eligibility, record));
 
@@ -203,7 +206,7 @@
     const recordedByGi = group.map(() => []);
     let lastValidDate = null;
 
-    classDoses.forEach((imm, i) => {
+    programmeDoses.forEach((imm, i) => {
       const scheduleNotes = [];
       const flags = [];
       let withinSchedule = true;
@@ -237,7 +240,7 @@
         targetGi = slot.gi;
       } else {
         withinSchedule = false;
-        scheduleNotes.push('extra dose beyond the expected count for this class');
+        scheduleNotes.push('extra dose beyond the expected count for this programme');
         if (lastEligibleGi < 0) return; // no eligible series in the group; ignore
         targetGi = lastEligibleGi;
       }
@@ -282,7 +285,7 @@
 
   // Doses that match no series at all. Operates on the de-duplicated set.
   function findUnmatched(kept, schedule, idx) {
-    const scheduleClasses = new Set(schedule.series.map((s) => s.product_class));
+    const scheduleClasses = new Set(schedule.series.flatMap((s) => s.accepts));
     const out = [];
     for (const imm of kept) {
       const cls = classFor(idx, imm.vaccine_code);
@@ -374,20 +377,21 @@
     // 1. Drop duplicate echoes.
     const { kept, duplicates } = detectDuplicates(record.immunisations);
 
-    // 2. Group series by product class, preserving first-seen order.
-    const classOrder = [];
-    const classSeries = new Map();
+    // 2. Group series by programme, preserving first-seen order.
+    const programmeOrder = [];
+    const programmeSeries = new Map();
     for (const s of schedule.series) {
-      if (!classSeries.has(s.product_class)) { classOrder.push(s.product_class); classSeries.set(s.product_class, []); }
-      classSeries.get(s.product_class).push(s);
+      if (!programmeSeries.has(s.programme)) { programmeOrder.push(s.programme); programmeSeries.set(s.programme, []); }
+      programmeSeries.get(s.programme).push(s);
     }
 
-    // 3. Evaluate each class group.
+    // 3. Evaluate each programme on the doses whose class any of its series accepts.
     let bySeries = [];
-    for (const cls of classOrder) {
-      const group = classSeries.get(cls);
-      const classDoses = kept.filter((imm) => classFor(idx, imm.vaccine_code) === cls);
-      bySeries = bySeries.concat(evaluateClassGroup(group, classDoses, record, evaluatedAt));
+    for (const programme of programmeOrder) {
+      const group = programmeSeries.get(programme);
+      const accepted = new Set(group.flatMap((s) => s.accepts));
+      const programmeDoses = kept.filter((imm) => accepted.has(classFor(idx, imm.vaccine_code)));
+      bySeries = bySeries.concat(evaluateProgramme(group, programmeDoses, record, evaluatedAt));
     }
 
     // 4. Restore schedule order.

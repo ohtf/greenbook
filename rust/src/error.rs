@@ -32,6 +32,9 @@ pub enum ScheduleError {
     #[error("series `{series}` references unknown antigen `{antigen}`")]
     UnknownAntigen { series: String, antigen: String },
 
+    #[error("series `{series}` is invalid: {reason}")]
+    InvalidSeries { series: String, reason: String },
+
     #[error("no schedule versions found for country `{country}` in {dir}")]
     NoScheduleVersions { country: String, dir: String },
 
