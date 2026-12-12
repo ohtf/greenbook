@@ -20,11 +20,11 @@ Build the format and engine correctly so that historical versions, at-risk rules
 
 Clinical content. Each change needs a cited source and a human review before it merges. None of these items are for the nightly queue.
 
-- [ ] **R1 - Bring the current schedule up to date.** `rules/schedule-uk-2026-01-01.toml` describes the schedule from before 1 July 2025. Replace it with versions for 1 July 2025, 1 January 2026 and 1 September 2026, using birth-cohort conditions for the 18-month appointment, the second MMR dose and Hib/MenC, and an MMR series and a varicella series that both accept MMRV. Add the DTaP/IPV pre-school booster, which the file is missing, and the MenACWY teenage booster. Add the MMRV products (ProQuad, Priorix Tetra) and a varicella antigen to a new product map version, with SNOMED concepts checked using `sct`. Sources: the letter of 30 April 2025 and its Annexe A, Green Book chapter 11 of 30 March 2026, and the complete routine immunisation schedule from 1 September 2026, all linked from the [schedule changelog](../docs/green-book/how-the-schedule-has-changed.md).
+- [ ] **R1 - Bring the current schedule up to date.** `rules/schedule-uk-2026-01-01.toml` describes the schedule from before 1 July 2025. Replace it with versions for 1 July 2025, 1 January 2026 and 1 September 2026, using birth-cohort conditions for the 18-month appointment, the second MMR dose and Hib/MenC, and an MMR series and a varicella series that both accept MMRV. Add the DTaP/IPV pre-school booster, which the file is missing, and the MenACWY teenage booster. Give HPV one dose, as it has been since 1 September 2023; the file still has two. Add the MMRV products (ProQuad, Priorix Tetra) and a varicella antigen to a new product map version, with SNOMED concepts checked using `sct`. Sources: the letter of 30 April 2025 and its Annexe A, Green Book chapter 11 of 30 March 2026, and the complete routine immunisation schedule from 1 September 2026, all linked from the [schedule changelog](../docs/green-book/how-the-schedule-has-changed.md).
 - [ ] **R2 - Doses at one year are allowed from 11 months.** In the 2026 file, the one-year doses (MMR, PCV, MenB, Hib/MenC) have `earliest_age = "11 months"`. Green Book chapter 11 gives them at "one year old (on or after the child's first birthday)" and says "any dose of MMR or MMRV given below the age of one year should be discounted". Unless the 11 months was deliberate ([queries.md](./queries.md), question 3), correct them to 12 months and regenerate the expected outputs. The older files do not have this problem.
 - [ ] **R3 - Fill the gap from 7 May 2013 to 31 August 2014.** No schedule file covers it. Add versions for 1 June 2013 (MenC dose at four months withdrawn, teenage MenC booster added) and 1 July 2013 (rotavirus added).
 - [ ] **R4 - End the 2014 version at the right date.** `schedule-uk-2014-09-01.toml` has `valid_to = "2016-09-19"`, but MenB for babies born on or after 1 July 2015 and MenACWY for teenagers started on 1 September 2015. End it on 31 August 2015 and add a version from 1 September 2015.
-- [ ] **R5 - Fill the gap from September 2016 to June 2025.** Add versions for the withdrawal of the infant MenC dose during 2016, the 6-in-1 for babies born on or after 1 August 2017, HPV for boys born on or after 1 September 2006 from September 2019, and pneumococcal vaccine in two doses for babies born on or after 1 January 2020.
+- [ ] **R5 - Fill the gap from September 2016 to June 2025.** Add versions for the withdrawal of the infant MenC dose during 2016, the 6-in-1 for babies born on or after 1 August 2017, HPV for boys born on or after 1 September 2006 from September 2019, pneumococcal vaccine in two doses for babies born on or after 1 January 2020, and HPV in one dose from 1 September 2023.
 - [ ] **R6 - Find the 1992 and 1996 Green Book editions** and any earlier schedule documents, through an archive or library search.
 - [ ] **R7 - Capture the schedule back to about 1990,** in small reviewed slices, once R6 has found the sources.
 
@@ -44,7 +44,7 @@ Clinical content. Each change needs a cited source and a human review before it 
 
 ### Tests
 
-- [ ] **R17 - HPV fixtures (nightly).** Add conformance cases for a partly vaccinated teenager and for an unvaccinated older child. Done when both cases pass in both engines.
+- [ ] **R17 - HPV fixtures.** Add conformance cases for a partly vaccinated teenager and for an unvaccinated older child. Waits for R1: the 2026 file's HPV series has two doses, so cases written against it now would record the wrong answer. Done when both cases pass in both engines.
 - [ ] **R20 - Use the MMR catch-up scenarios (nightly).** Turn the scenarios in [`test-data/mmr-test-scenarios.md`](../test-data/mmr-test-scenarios.md) into tests, or record why a scenario cannot be tested yet. Done when each scenario is a test or has a note.
 - [ ] **R21 - A late presenter.** A child who first presents at three with no vaccinations. Catch-up rules are deferred, so the case records what the engine says today.
 
@@ -66,11 +66,10 @@ Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an ap
 
 The [nightly runbook](./nightly.md) picks from this list, in this order. Each item is small, needs no clinical judgement, and has a stated test for done. Add an item here only when it meets those conditions.
 
-1. R17
-2. R16
-3. HS-17
-4. R9
-5. R20
+1. R16
+2. HS-17
+3. R9
+4. R20
 
 ## Deferred
 

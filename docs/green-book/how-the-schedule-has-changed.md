@@ -10,6 +10,7 @@ greenbook needs this history as data, because a child's vaccinations are judged 
 | --- | --- | --- |
 | 1 January 2026 | A new appointment at 18 months, with a fourth dose of the 6-in-1 vaccine and the second MMR dose. MMRV is used instead of MMR. | The new appointment is for children born on or after 1 July 2024. Children born on or before 30 June 2024 keep the second MMR dose at three years and four months |
 | 1 July 2025 | The first pneumococcal dose moves to 16 weeks, and the second MenB dose moves to 12 weeks. The Hib/MenC vaccine at one year is withdrawn. | The first two changes apply to babies who have their 12-week visit from that date. Hib/MenC is withdrawn for children born on or after 1 July 2024 |
+| 1 September 2023 | The HPV vaccine becomes one injection instead of two. | Young people under 25. Children born from 1 September 2009 to 31 August 2010 who had already had one dose count as fully vaccinated |
 | 1 January 2020 | The pneumococcal vaccine becomes two doses instead of three. | Children born on or after 1 January 2020 |
 | September 2019 | Boys are offered the HPV vaccine as well as girls. | Boys born on or after 1 September 2006 |
 | Autumn 2017 | The 5-in-1 vaccine for babies is replaced by a 6-in-1 vaccine that also protects against hepatitis B. | Babies born on or after 1 August 2017 |
@@ -45,6 +46,14 @@ Sources: the [letter of 30 April 2025](https://www.gov.uk/government/publication
 The manufacturer stopped making Menitorix. The JCVI then recommended several changes at once. It brought the second MenB dose forward to give earlier protection, and moved the first pneumococcal dose to 16 weeks so that babies do not have an extra injection at 12 weeks.
 
 Sources: the [letter of 30 April 2025](https://www.gov.uk/government/publications/changes-to-the-routine-childhood-schedule-letter) and its [Annexe A](https://www.gov.uk/government/publications/changes-to-the-routine-childhood-schedule-letter/annexe-a-the-new-routine-childhood-vaccination-schedule).
+
+### 1 September 2023: HPV becomes one injection
+
+From 1 September 2023 the HPV vaccine is given as one injection instead of two to young people under 25. The JCVI advised that one dose protects as well as two. It is still offered in school year 8, starting with children born from 1 September 2010 to 31 August 2011.
+
+Children born from 1 September 2009 to 31 August 2010 had started the two-dose course in the 2022 to 2023 school year. Those who had already had one dose count as fully vaccinated, and those who had none are offered one. People who are immunosuppressed or living with HIV still have three doses.
+
+Sources: the [letter of 29 June 2023](https://www.gov.uk/government/publications/hpv-vaccination-programme-changes-from-september-2023-letter/hpv-vaccination-programme-changes-from-september-2023-letter), and [Green Book chapter 18a](https://www.gov.uk/government/publications/human-papillomavirus-hpv-the-green-book-chapter-18a) as updated on 20 June 2023.
 
 ### 1 January 2020: pneumococcal vaccine becomes two doses
 
@@ -140,8 +149,9 @@ greenbook holds four schedule files in `rules/`. Together they do not yet cover 
 | HPV in two injections, from 2014 | Yes, `schedule-uk-2014-09-01.toml` |
 | MenB from 2015, the 6-in-1 from 2017, HPV for boys from 2019, and pneumococcal vaccine in two doses from 2020 | Yes, `schedule-uk-2026-01-01.toml` |
 | MenACWY for teenagers, the pre-school booster, and the children's flu vaccine | No |
+| HPV in one injection, from September 2023 | No |
 | The changes of 1 July 2025 and 1 January 2026 | No |
 
-The file named `schedule-uk-2026-01-01.toml` describes the schedule that applied before 1 July 2025. It does not include the changes that took effect on 1 July 2025 or on 1 January 2026.
+The file named `schedule-uk-2026-01-01.toml` describes the schedule that applied before 1 July 2025. It does not include the changes that took effect on 1 July 2025 or on 1 January 2026, and its HPV series still has two doses, as before September 2023.
 
-There are also two periods with no schedule file at all: from 7 May 2013 to 31 August 2013, and from 20 September 2016 to 31 December 2025.
+There are also two periods with no schedule file at all: from 7 May 2013 to 31 August 2014, and from 20 September 2016 to 31 December 2025.
