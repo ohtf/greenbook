@@ -1,0 +1,88 @@
+{
+  "status": "up_to_date_for_age",
+  "fully_vaccinated": true,
+  "evaluated_at": "2025-06-01",
+  "schedule_version": "2020-01-01",
+  "by_series": [
+    {
+      "series_id": "hpv-girls",
+      "display_name": "HPV (girls only)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": true,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2024-09-01",
+          "age_at_dose": "12y 6mo",
+          "vaccine_code": "synthetic-hpv",
+          "display": "Synthetic HPV vaccine",
+          "assigned_dose_number": 1,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": [
+        "female-only series; patient gender is other/unknown, treated as eligible"
+      ]
+    },
+    {
+      "series_id": "hpv-boys",
+      "display_name": "HPV (boys only)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": true,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2024-09-01",
+          "age_at_dose": "12y 6mo",
+          "vaccine_code": "synthetic-hpv",
+          "display": "Synthetic HPV vaccine",
+          "assigned_dose_number": 1,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": [
+        "male-only series; patient gender is other/unknown, treated as eligible"
+      ]
+    },
+    {
+      "series_id": "hpv-all",
+      "display_name": "HPV (girls, and boys born on or after 1 September 2006)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": true,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2024-09-01",
+          "age_at_dose": "12y 6mo",
+          "vaccine_code": "synthetic-hpv",
+          "display": "Synthetic HPV vaccine",
+          "assigned_dose_number": 1,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": [
+        "series restricts males by birth cohort; patient gender is other/unknown, treated as eligible"
+      ]
+    }
+  ],
+  "unmatched_doses": [],
+  "duplicate_doses": []
+}

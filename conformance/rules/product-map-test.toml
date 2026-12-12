@@ -33,3 +33,9 @@ code = "synthetic-6-in-1"
 display = "Synthetic 6-in-1 vaccine"
 product_class = "6-in-1"
 antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib", "hepatitis-b"]
+
+[[product]]
+code = "synthetic-hpv"
+display = "Synthetic HPV vaccine"
+product_class = "HPV"
+antigens = ["hpv"]

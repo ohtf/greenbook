@@ -45,7 +45,6 @@ Clinical content. Each change needs a cited source and a human review before it 
 ### Tests
 
 - [ ] **R17 - HPV fixtures (nightly).** Add conformance cases for a partly vaccinated teenager and for an unvaccinated older child. Done when both cases pass in both engines.
-- [ ] **R18 - Unknown sex and HPV (nightly).** Add a conformance case for a patient whose gender is `unknown`, checked against a schedule with a male birth-cohort restriction on HPV, so the `eligibility_uncertain` flag is covered. Done when the case passes in both engines.
 - [ ] **R20 - Use the MMR catch-up scenarios (nightly).** Turn the scenarios in [`test-data/mmr-test-scenarios.md`](../test-data/mmr-test-scenarios.md) into tests, or record why a scenario cannot be tested yet. Done when each scenario is a test or has a note.
 - [ ] **R21 - A late presenter.** A child who first presents at three with no vaccinations. Catch-up rules are deferred, so the case records what the engine says today.
 
@@ -67,12 +66,11 @@ Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an ap
 
 The [nightly runbook](./nightly.md) picks from this list, in this order. Each item is small, needs no clinical judgement, and has a stated test for done. Add an item here only when it meets those conditions.
 
-1. R18
-2. R17
-3. R16
-4. HS-17
-5. R9
-6. R20
+1. R17
+2. R16
+3. HS-17
+4. R9
+5. R20
 
 ## Deferred
 
@@ -91,5 +89,6 @@ Out of scope for now. The format and engine must not rule them out.
 - HS-16: the CLI resets SIGPIPE, so piping its output into `head` no longer panics.
 - HS-19: `s/check-docs-nav`, run in CI, checks every docs page is in the nav or excluded.
 - R19: conformance case `historical-pediacel-2006`, a 5-in-1 dose checked against the 2006 schedule.
+- R18: conformance cases `sex-unknown-hpv` and `male-born-before-hpv-cohort`, on synthetic rules, cover every eligibility rule that depends on sex, including the `eligibility_uncertain` flag.
 - R11: a dose dated before birth is outside the standard schedule with a note to check the record, and its age shows as "before birth". Conformance case `dose-dated-before-birth`.
 - 2026-12: series accept a list of product classes and name their programme; birth-cohort conditions on series and doses; dated product maps; the release process; the schedule changelog; the documentation pass.

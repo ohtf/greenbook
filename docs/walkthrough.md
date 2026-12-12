@@ -17,6 +17,8 @@ Every command runs from the root of the repository and uses the Rust command-lin
 | `historical-pediacel-2006` | A 5-in-1 dose from 2007, checked against the 2006 schedule it was given under |
 | `mmrv-counts-in-two-programmes` | One MMRV dose counting towards MMR and towards varicella (synthetic rules) |
 | `cohort-born-before-july-2024`, `cohort-born-after-july-2024` | Doses that depend on date of birth (synthetic rules) |
+| `sex-unknown-hpv` | Sex recorded as unknown: series that depend on sex are applied, and marked uncertain (synthetic rules) |
+| `male-born-before-hpv-cohort` | A boy born before the HPV cut-off for boys: that series does not apply to him (synthetic rules) |
 
 ## Which series are met
 

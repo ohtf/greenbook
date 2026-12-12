@@ -1,0 +1,62 @@
+{
+  "status": "up_to_date_for_age",
+  "fully_vaccinated": true,
+  "evaluated_at": "2020-01-01",
+  "schedule_version": "2020-01-01",
+  "by_series": [
+    {
+      "series_id": "hpv-girls",
+      "display_name": "HPV (girls only)",
+      "status": "not_applicable",
+      "eligible": false,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": true,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "hpv-boys",
+      "display_name": "HPV (boys only)",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 1,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2018-12-01",
+          "age_at_dose": "12y 6mo",
+          "vaccine_code": "synthetic-hpv",
+          "display": "Synthetic HPV vaccine",
+          "assigned_dose_number": 1,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "series_id": "hpv-all",
+      "display_name": "HPV (girls, and boys born on or after 1 September 2006)",
+      "status": "not_applicable",
+      "eligible": false,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": true,
+      "doses_recorded": [],
+      "notes": [
+        "male born before 2006-09-01 - outside the eligible birth cohort"
+      ]
+    }
+  ],
+  "unmatched_doses": [],
+  "duplicate_doses": []
+}

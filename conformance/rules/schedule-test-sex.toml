@@ -1,0 +1,77 @@
+# Synthetic schedule for the conformance suite. It is not a real schedule.
+#
+# It exercises eligibility by sex. Each series is its own programme and
+# accepts the same HPV class, so one dose counts once in each series the child
+# is eligible for:
+#
+#   hpv-girls  population "female", like the HPV programme from 2008 to 2019
+#   hpv-boys   population "male", which no UK programme has used; it covers the
+#              rule
+#   hpv-all    population "all" with male_born_on_or_after, like HPV from
+#              September 2019: all girls, and boys born on or after 1 September
+#              2006
+
+[jurisdiction]
+country = "XX"
+schedule_authority = "Synthetic test data"
+product_coding_system = "synthetic"
+language = "en-GB"
+
+[schedule]
+valid_from = "2020-01-01"
+source_document = "Synthetic conformance schedule"
+source_url = "https://example.test/schedule-test-sex"
+
+[[series]]
+id = "hpv-girls"
+display_name = "HPV (girls only)"
+description = "One HPV dose at 12 years, for girls only."
+programme = "hpv-girls"
+accepts = ["HPV"]
+antigens = ["hpv"]
+
+[series.eligibility]
+population = "female"
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+earliest_age = "12 years"
+
+[[series]]
+id = "hpv-boys"
+display_name = "HPV (boys only)"
+description = "One HPV dose at 12 years, for boys only."
+programme = "hpv-boys"
+accepts = ["HPV"]
+antigens = ["hpv"]
+
+[series.eligibility]
+population = "male"
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+earliest_age = "12 years"
+
+[[series]]
+id = "hpv-all"
+display_name = "HPV (girls, and boys born on or after 1 September 2006)"
+description = "One HPV dose at 12 years, for all girls and for boys born on or after 1 September 2006."
+programme = "hpv-all"
+accepts = ["HPV"]
+antigens = ["hpv"]
+
+[series.eligibility]
+population = "all"
+male_born_on_or_after = "2006-09-01"
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+earliest_age = "12 years"
+
+[[antigen]]
+id = "hpv"
+display_name = "Human papillomavirus (HPV)"
+snomed_concept = "240532009"
