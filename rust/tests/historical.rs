@@ -31,7 +31,8 @@ fn temp_rules_dir(test_name: &str) -> PathBuf {
 
 #[test]
 fn pediacel_conforms_to_the_2006_schedule_but_not_the_2026_schedule() {
-    let products = load_product_map(&repo_path("rules/product-map-uk-snomed-dm.toml")).unwrap();
+    let products =
+        load_product_map(&repo_path("rules/product-map-uk-snomed-dm-2006-11-01.toml")).unwrap();
     let bundle = r#"
 {
   "resourceType": "Bundle",

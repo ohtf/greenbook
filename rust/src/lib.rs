@@ -7,6 +7,7 @@ pub mod evaluate;
 pub mod fhir;
 pub mod products;
 pub mod schedule;
+pub mod versions;
 
 pub use age::AgeOffset;
 pub use error::{EvaluationError, FhirError, ParseError, ScheduleError};
@@ -15,7 +16,10 @@ pub use evaluate::{
     UnmatchedDose, VaccinationStatus,
 };
 pub use fhir::{parse_fhir_bundle, Immunisation, VaccinationRecord};
-pub use products::{load_product_map, Product, ProductMap};
+pub use products::{
+    load_product_map, load_product_map_versions, product_map_for_date, Product, ProductMap,
+    ProductMapVersion,
+};
 pub use schedule::{
     effective_schedule_for_versions, load_effective_schedule_for_date, load_schedule,
     load_schedule_versions, Antigen, Dose, DoseEligibility, Eligibility, HistoricalSchedule,

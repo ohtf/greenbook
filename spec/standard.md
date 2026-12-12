@@ -27,10 +27,10 @@ rules/
   schedule-uk-2020-01-01.toml
   schedule-uk-2015-09-01.toml
   ...
-  product-map-uk-snomed-dm.toml    # UK SNOMED drug extension product mapping
+  product-map-uk-snomed-dm-2006-11-01.toml   # UK SNOMED drug extension product map
 ```
 
-After the `schedule-` prefix, a schedule file is named `<jurisdiction>-<valid_from>` so its effective date is inferable from the name without parsing the file. A product map is named `product-map-<jurisdiction>-<coding-system>`.
+After the `schedule-` prefix, a schedule file is named `<jurisdiction>-<valid_from>` so its effective date is inferable from the name without parsing the file. A product map is named `product-map-<jurisdiction>-<coding-system>-<valid_from>`.
 
 The format is global by design (the `jurisdiction` block carries the country and authority), so adding a second jurisdiction needs no format change - the jurisdiction code is already in the filename, so the flat layout absorbs new countries directly:
 
@@ -38,8 +38,8 @@ The format is global by design (the `jurisdiction` block carries the country and
 rules/
   schedule-uk-2026-01-01.toml
   schedule-us-2026-01-01.toml
-  product-map-uk-snomed-dm.toml
-  product-map-us-cvx.toml
+  product-map-uk-snomed-dm-2006-11-01.toml
+  product-map-us-cvx-2026-01-01.toml
 ```
 
 Should one jurisdiction's history grow large enough to warrant it, files may later be grouped into per-kind or per-country subdirectories (`rules/uk/schedule-2026-01-01.toml`) without a format change. No non-UK data exists yet.
@@ -382,13 +382,19 @@ snomed_description = "Human papillomavirus infection (disorder)"
 
 ---
 
-## Product Mapping File: `rules/product-map-uk-snomed-dm.toml`
+## Product Mapping File: `rules/product-map-*.toml`
 
 FHIR records contain product codes (SNOMED CT). The mapping file bridges each product code to two things: its `product_class` (the conformance unit the Green Book names, used to match doses to series) and the `antigens` it covers (used for the disease-coverage view). See [conformance vs coverage](./conformance-vs-coverage.md).
 
 This mapping is maintained using SNOMED CT ECL queries against the UK drug extension, which encodes the antigen composition of each product via the SNOMED concept hierarchy. For v1 a hand-curated table covering the ~10-15 products in the current schedule is sufficient.
 
-The mapping is a separate file per coding system so it can be maintained independently and shared across jurisdictions using the same coding system. For SNOMED UK dm+d, the canonical map is currently a historical superset: old and current products can live in the same file because a product's antigen composition is intrinsic, while the schedule decides whether that product class conforms at a given date. If a future coding system requires validity ranges or retired-code handling that cannot be represented as a simple superset, product maps can become dated files and selected alongside schedule versions.
+The mapping is a separate file per coding system so it can be maintained independently and shared across jurisdictions using the same coding system.
+
+Product maps are versioned like schedules. Each version is a dated file with a `valid_from` and an optional `valid_to` in its header, and the same range rules apply: versions are half-open, the next version's `valid_from` ends one without a `valid_to`, and duplicates or overlaps are load errors. Each version holds every product known at its date, old and current, because a product's antigen composition is intrinsic and the schedule decides whether its class conforms at a given date. A new version is added when a product's code, class or antigens change, so that an evaluation at an earlier date keeps the mapping that applied then.
+
+An evaluation uses one product map version: the one in force on the evaluation date for the coding system the schedule names in `jurisdiction.product_coding_system`. A date no version covers is an error. `evaluate-auto` selects the version from the rules directory; `evaluate` and `--product-map` take an explicit file.
+
+Like schedules, product maps load strictly: an unknown key, a product code listed twice, or a `valid_to` before `valid_from` is an error.
 
 When products change over time, a historical dose of the old product counts toward the antigens it actually covered, not those of the replacement. Antigen-level evaluation handles this naturally: a Pediacel (5-in-1) dose counts toward diphtheria/tetanus/pertussis/polio/Hib but not hepatitis B, even when the schedule that applies to the patient now expects 6-in-1. The test suite must exercise both the 5-in-1 → 6-in-1 transition and the MMRV → MMR case, where the non-overlapping varicella antigen makes the substitution lossy in the opposite direction.
 
@@ -399,6 +405,7 @@ When products change over time, a historical dose of the old product counts towa
 
 coding_system = "snomed-uk-dm"
 coding_system_url = "https://snomed.info/sct"
+valid_from = "2006-11-01"
 last_verified = "2026-01-01"
 
 [[product]]

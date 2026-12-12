@@ -17,7 +17,7 @@ cargo clippy --all-targets -- -D warnings
 ```sh
 # from the repo root, so the data paths below resolve:
 cargo run --manifest-path rust/Cargo.toml --bin greenbook -- \
-  evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm.toml \
+  evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm-2006-11-01.toml \
   conformance/fixtures/six-month-fully-vaccinated.json --evaluated-at 2026-04-29
 ```
 
@@ -30,11 +30,11 @@ cargo run --manifest-path rust/Cargo.toml --bin greenbook -- \
   versions rules --country UK
 
 cargo run --manifest-path rust/Cargo.toml --bin greenbook -- \
-  evaluate-auto rules rules/product-map-uk-snomed-dm.toml \
-  conformance/fixtures/six-month-fully-vaccinated.json --evaluated-at 2026-04-29 --verbose
+  evaluate-auto rules test-data/historical-pediacel-2006.json \
+  --evaluated-at 2007-01-15 --verbose
 ```
 
-`evaluate-auto <rules-dir> <product-map> <bundle>` builds an effective schedule by selecting each dose slot from the schedule version in force when that slot first became due for the patient. With only the current `2026-01-01` schedule in `rules/`, historical patients whose due dates predate that file will correctly report a schedule-coverage gap until older Green Book versions are curated.
+`evaluate-auto <rules-dir> <bundle> [--product-map <file>]` picks the product map version in force on the evaluation date from `rules-dir`, unless `--product-map` names a file, and builds an effective schedule by selecting each dose slot from the schedule version in force when that slot first became due for the patient. With only the current `2026-01-01` schedule in `rules/`, historical patients whose due dates predate that file will correctly report a schedule-coverage gap until older Green Book versions are curated.
 
 ## Conformance goldens
 

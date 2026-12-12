@@ -6,8 +6,9 @@ use clap::{CommandFactory, Parser, Subcommand};
 use clap_complete::{generate, Shell};
 use greenbook::evaluate::{OverallStatus, SeriesCompletionStatus, VaccinationStatus};
 use greenbook::{
-    evaluate, load_effective_schedule_for_date, load_product_map, load_schedule,
-    load_schedule_versions, parse_fhir_bundle, ScheduleSelection,
+    evaluate, load_effective_schedule_for_date, load_product_map, load_product_map_versions,
+    load_schedule, load_schedule_versions, parse_fhir_bundle, product_map_for_date,
+    ScheduleSelection,
 };
 use std::fs;
 use std::io::IsTerminal;
@@ -43,14 +44,15 @@ enum Command {
         #[arg(long)]
         evaluated_at: Option<NaiveDate>,
     },
-    /// Evaluate a FHIR bundle using schedule versions selected from a rules directory.
+    /// Evaluate a FHIR bundle using schedule and product map versions selected from a rules directory.
     EvaluateAuto {
-        /// Directory containing schedule-<country>-*.toml files.
+        /// Directory containing schedule-<country>-*.toml and product-map-<country>-*.toml files.
         rules_dir: PathBuf,
-        /// Path to a product mapping TOML file.
-        products: PathBuf,
         /// Path to a FHIR Bundle JSON file.
         bundle: PathBuf,
+        /// Use this product map file instead of the version in force on the evaluation date.
+        #[arg(long, value_name = "FILE")]
+        product_map: Option<PathBuf>,
         /// Jurisdiction code.
         #[arg(long, default_value = "UK")]
         country: String,
@@ -150,27 +152,44 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         }
         Command::EvaluateAuto {
             rules_dir,
-            products,
             bundle,
+            product_map,
             country,
             format,
             evaluated_at,
             verbose,
         } => {
-            let products = load_product_map(&products)?;
             let bundle_json = fs::read_to_string(&bundle)?;
             let record = parse_fhir_bundle(&bundle_json)?;
             let evaluated_at = evaluated_at.unwrap_or_else(|| Local::now().date_naive());
             let historical =
                 load_effective_schedule_for_date(&rules_dir, &country, record.dob, evaluated_at)?;
+            let (products, products_path) = match product_map {
+                Some(path) => (load_product_map(&path)?, path),
+                None => {
+                    let coding_system = &historical.schedule.jurisdiction.product_coding_system;
+                    let versions = load_product_map_versions(&rules_dir, &country, coding_system)?;
+                    let version = product_map_for_date(&versions, evaluated_at)?;
+                    (version.map.clone(), version.path.clone())
+                }
+            };
             let status = evaluate(&record, &historical.schedule, &products, evaluated_at)?;
+            let products_label = format!(
+                "{} (valid from {})",
+                products_path.display(),
+                products.valid_from
+            );
 
             match format {
                 OutputFormat::Json => {
                     println!("{}", serde_json::to_string_pretty(&status)?);
                 }
                 OutputFormat::Report => {
-                    print_report(&status, &record, verbose.then_some(&historical.selection));
+                    print_report(
+                        &status,
+                        &record,
+                        verbose.then_some((&historical.selection, products_label.as_str())),
+                    );
                 }
                 OutputFormat::Status => {
                     print_status(&status);
@@ -180,6 +199,12 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
         }
         Command::Versions { rules_dir, country } => {
             let versions = load_schedule_versions(&rules_dir, &country)?;
+            let mut coding_systems: Vec<String> = versions
+                .iter()
+                .map(|v| v.schedule.jurisdiction.product_coding_system.clone())
+                .collect();
+            coding_systems.dedup();
+            println!("Schedule versions:");
             for version in versions {
                 let meta = &version.schedule.schedule;
                 let effective_to = version
@@ -195,6 +220,22 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                 );
                 if let Some(summary) = &meta.change_summary {
                     println!("    {}", summary.trim());
+                }
+            }
+            for coding_system in coding_systems {
+                println!();
+                println!("Product map versions ({coding_system}):");
+                for version in load_product_map_versions(&rules_dir, &country, &coding_system)? {
+                    let effective_to = version
+                        .effective_to
+                        .map(|d| d.to_string())
+                        .unwrap_or_else(|| "open".into());
+                    println!(
+                        "{}  effective_to={}  {}",
+                        version.map.valid_from,
+                        effective_to,
+                        version.path.display()
+                    );
                 }
             }
             Ok(())
@@ -342,7 +383,7 @@ fn print_status(status: &VaccinationStatus) {
 fn print_report(
     status: &VaccinationStatus,
     record: &greenbook::VaccinationRecord,
-    selection: Option<&ScheduleSelection>,
+    selection: Option<(&ScheduleSelection, &str)>,
 ) {
     println!("Greenbook evaluation");
     println!("====================");
@@ -352,7 +393,8 @@ fn print_report(
     println!("DOB:               {}", record.dob);
     println!("Evaluated at:      {}", status.evaluated_at);
     println!("Schedule version:  {}", status.schedule_version);
-    if let Some(selection) = selection {
+    if let Some((selection, product_map)) = selection {
+        println!("Product map:       {}", product_map);
         println!("Schedule rule:     {}", selection.rule);
         println!("Schedule versions:");
         for version in &selection.versions {

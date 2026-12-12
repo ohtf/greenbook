@@ -49,6 +49,32 @@ pub enum ScheduleError {
 
     #[error("no schedule version for country `{country}` covers {date}")]
     NoScheduleForDate { country: String, date: String },
+
+    #[error("product map `{path}` is invalid: {reason}")]
+    InvalidProductMap { path: String, reason: String },
+
+    #[error("no `{coding_system}` product maps found for country `{country}` in {dir}")]
+    NoProductMaps {
+        country: String,
+        coding_system: String,
+        dir: String,
+    },
+
+    #[error("duplicate `{coding_system}` product map version `{valid_from}`")]
+    DuplicateProductMapVersion {
+        coding_system: String,
+        valid_from: String,
+    },
+
+    #[error("`{coding_system}` product map versions overlap: `{first}` and `{second}`")]
+    OverlappingProductMapVersions {
+        coding_system: String,
+        first: String,
+        second: String,
+    },
+
+    #[error("no `{coding_system}` product map version covers {date}")]
+    NoProductMapForDate { coding_system: String, date: String },
 }
 
 #[derive(Debug, Error)]

@@ -2,6 +2,7 @@
 # are not SNOMED CT concepts.
 
 coding_system = "synthetic"
+valid_from = "2020-01-01"
 
 [[product]]
 code = "synthetic-mmr"

@@ -278,10 +278,10 @@ greenbook evaluate <schedule-file> <product-map> <fhir-bundle> [--evaluated-at Y
 Evaluates a patient's vaccination history against one explicit schedule file. This is still useful for fixtures, conformance, and testing a proposed schedule file in isolation.
 
 ```
-greenbook evaluate-auto <rules-dir> <product-map> <fhir-bundle> [--country UK] [--evaluated-at YYYY-MM-DD] [--format report|json|status] [--verbose]
+greenbook evaluate-auto <rules-dir> <fhir-bundle> [--product-map <file>] [--country UK] [--evaluated-at YYYY-MM-DD] [--format report|json|status] [--verbose]
 ```
 
-Builds the effective historical schedule from every schedule file in `rules-dir`, selecting dose slots by the version in force when each slot first became due. `--verbose` includes the schedule-selection rationale in report output.
+Uses the product map version in force on the evaluation date from `rules-dir`, unless `--product-map` names a file. Builds the effective historical schedule from every schedule file in `rules-dir`, selecting dose slots by the version in force when each slot first became due. `--verbose` includes the schedule-selection rationale in report output.
 
 ```
 greenbook render <schedule-file> [--format table|markdown|html]
@@ -326,7 +326,7 @@ greenbook/
   spec/                  # specification documents (this file, standard.md, ...)
   rules/                 # canonical sources (top-level, language-neutral)
     schedule-uk-2026-01-01.toml
-    product-map-uk-snomed-dm.toml
+    product-map-uk-snomed-dm-2006-11-01.toml
   conformance/           # shared test harness
     cases.json           # case manifest
     fixtures/*.json      # FHIR bundles

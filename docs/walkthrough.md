@@ -20,7 +20,7 @@ Drop `--format status` and the default `report` shows conformance **per series**
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
-  evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm.toml \
+  evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm-2006-11-01.toml \
   conformance/fixtures/six-month-fully-vaccinated.json --evaluated-at 2026-04-29
 ```
 
@@ -99,13 +99,14 @@ The bundled historical demo is a child born in November 2006 with one Pediacel 5
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
-  evaluate-auto rules rules/product-map-uk-snomed-dm.toml \
+  evaluate-auto rules \
   test-data/historical-pediacel-2006.json \
   --evaluated-at 2007-01-15 --verbose
 ```
 
 ```text
 Schedule version:  2006-11-01
+Product map:       rules/product-map-uk-snomed-dm-2006-11-01.toml (valid from 2006-11-01)
 Schedule rule:     dose slots are selected from the schedule version in force when each dose first became due; not-yet-due slots are projected from the version in force on evaluated_at
 
 By series:
@@ -121,7 +122,7 @@ Point the same record at the 2026 schedule manually and you get the naive failur
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
-  evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm.toml \
+  evaluate rules/schedule-uk-2026-01-01.toml rules/product-map-uk-snomed-dm-2006-11-01.toml \
   test-data/historical-pediacel-2006.json --evaluated-at 2007-01-15
 ```
 

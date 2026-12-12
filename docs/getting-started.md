@@ -21,7 +21,7 @@ All commands below run **from the repo root**, so the canonical data paths (`rul
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
       evaluate \
       rules/schedule-uk-2026-01-01.toml \
-      rules/product-map-uk-snomed-dm.toml \
+      rules/product-map-uk-snomed-dm-2006-11-01.toml \
       conformance/fixtures/six-month-fully-vaccinated.json \
       --evaluated-at 2026-04-29
     ```
@@ -41,7 +41,6 @@ All commands below run **from the repo root**, so the canonical data paths (`rul
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
       evaluate-auto \
       rules \
-      rules/product-map-uk-snomed-dm.toml \
       test-data/historical-pediacel-2006.json \
       --evaluated-at 2007-01-15 \
       --verbose
@@ -72,7 +71,7 @@ Most of the time you do not want the JSON - you want the one-line verdict. The `
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
       evaluate \
       rules/schedule-uk-2026-01-01.toml \
-      rules/product-map-uk-snomed-dm.toml \
+      rules/product-map-uk-snomed-dm-2006-11-01.toml \
       conformance/fixtures/six-month-fully-vaccinated.json \
       --evaluated-at 2026-04-29 \
       --format status
@@ -100,7 +99,7 @@ Most of the time you do not want the JSON - you want the one-line verdict. The `
     cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
       evaluate \
       rules/schedule-uk-2026-01-01.toml \
-      rules/product-map-uk-snomed-dm.toml \
+      rules/product-map-uk-snomed-dm-2006-11-01.toml \
       conformance/fixtures/six-month-fully-vaccinated.json \
       --evaluated-at 2026-04-29 \
       --format json | jq -r '.status'

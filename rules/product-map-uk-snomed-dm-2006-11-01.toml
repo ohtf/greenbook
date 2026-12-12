@@ -1,11 +1,18 @@
 # Product-to-antigen mapping for UK SNOMED drug extension codes.
 # Each entry maps a product SNOMED code to:
 #   - product_class: the conformance class the Green Book names (drives series
-#     matching — see spec/conformance-vs-coverage.md)
+#     matching - see spec/conformance-vs-coverage.md)
 #   - antigens: the diseases the product covers (for the deferred coverage view)
+#
+# Product maps are versioned like schedules. This version applies from
+# 2006-11-01, the start of the earliest schedule version in rules/, and holds
+# every product the curated schedules need, old and current. When a product's
+# code, class or antigens change, add a new dated file rather than editing this
+# one, so evaluations at earlier dates keep the mapping that applied then.
 
 coding_system = "snomed-uk-dm"
 coding_system_url = "https://snomed.info/sct"
+valid_from = "2006-11-01"
 last_verified = "2026-06-27"
 verification_notes = "Concept IDs checked with sct against UK SNOMED release uk_sct2mo_42.2.0_20260603000001z."
 

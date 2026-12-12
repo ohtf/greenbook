@@ -3,7 +3,8 @@
 
 use crate::age::AgeOffset;
 use crate::error::ScheduleError;
-use chrono::{Days, NaiveDate};
+use crate::versions::{covers, effective_ends, RangeProblem};
+use chrono::NaiveDate;
 use serde::Deserialize;
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap};
@@ -327,39 +328,22 @@ pub fn effective_schedule_for_versions(
 fn validate_and_fill_effective_ranges(
     versions: &mut [ScheduleVersion],
 ) -> Result<(), ScheduleError> {
-    for i in 0..versions.len() {
-        let valid_from = versions[i].schedule.schedule.valid_from;
-        if i > 0 && versions[i - 1].schedule.schedule.valid_from == valid_from {
-            return Err(ScheduleError::DuplicateScheduleVersion(
-                valid_from.to_string(),
-            ));
-        }
-
-        if let Some(valid_to) = versions[i].schedule.schedule.valid_to {
-            if valid_to < valid_from {
-                return Err(ScheduleError::InvalidScheduleRange {
-                    valid_from: valid_from.to_string(),
-                });
-            }
-        }
-
-        let next_valid_from = versions.get(i + 1).map(|v| v.schedule.schedule.valid_from);
-        let explicit_to_exclusive = versions[i]
-            .schedule
-            .schedule
-            .valid_to
-            .and_then(|d| d.checked_add_days(Days::new(1)));
-
-        if let (Some(explicit_to), Some(next)) = (explicit_to_exclusive, next_valid_from) {
-            if explicit_to > next {
-                return Err(ScheduleError::OverlappingScheduleVersions {
-                    first: valid_from.to_string(),
-                    second: next.to_string(),
-                });
-            }
-        }
-
-        versions[i].effective_to = explicit_to_exclusive.or(next_valid_from);
+    let ranges: Vec<_> = versions
+        .iter()
+        .map(|v| (v.schedule.schedule.valid_from, v.schedule.schedule.valid_to))
+        .collect();
+    let ends = effective_ends(&ranges).map_err(|problem| match problem {
+        RangeProblem::Duplicate(d) => ScheduleError::DuplicateScheduleVersion(d.to_string()),
+        RangeProblem::Inverted(d) => ScheduleError::InvalidScheduleRange {
+            valid_from: d.to_string(),
+        },
+        RangeProblem::Overlap(a, b) => ScheduleError::OverlappingScheduleVersions {
+            first: a.to_string(),
+            second: b.to_string(),
+        },
+    })?;
+    for (version, end) in versions.iter_mut().zip(ends) {
+        version.effective_to = end;
     }
     Ok(())
 }
@@ -371,11 +355,7 @@ fn version_for_date<'a>(
 ) -> Result<&'a ScheduleVersion, ScheduleError> {
     versions
         .iter()
-        .find(|v| {
-            let start = v.schedule.schedule.valid_from;
-            let end = v.effective_to;
-            start <= date && end.is_none_or(|e| date < e)
-        })
+        .find(|v| covers(v.schedule.schedule.valid_from, v.effective_to, date))
         .ok_or_else(|| ScheduleError::NoScheduleForDate {
             country: country.to_string(),
             date: date.to_string(),
