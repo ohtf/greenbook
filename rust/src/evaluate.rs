@@ -33,7 +33,7 @@ use crate::error::EvaluationError;
 use crate::fhir::{Immunisation, VaccinationRecord};
 use crate::products::ProductMap;
 use crate::schedule::{in_birth_cohort, Dose, Eligibility, Schedule, Series};
-use chrono::{Datelike, Months, NaiveDate};
+use chrono::{Months, NaiveDate};
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 
@@ -760,31 +760,25 @@ fn aggregate(series: &[SeriesStatus]) -> OverallStatus {
 }
 
 /// Render the gap between two dates as a compact human age string like
-/// "3mo 2w 6d". Used for "age at dose" in the report. Calendar-aware: months are
-/// real calendar months, then remaining days are split into weeks and days.
-/// A date before birth has no age and renders as "before birth".
+/// "3mo 2w 6d". Used for "age at dose" in the report. Calendar-aware: whole
+/// months are counted from the date of birth, clamping to the end of a shorter
+/// month, and the remaining days are split into weeks and days. Counting from
+/// the date of birth, not month by month, stops the day of the month slipping
+/// after a short month. Matches ageBetween() in js/greenbook.js. A date before
+/// birth has no age and renders as "before birth".
 fn age_between(dob: NaiveDate, when: NaiveDate) -> String {
     if when < dob {
         return "before birth".into();
     }
-    let mut years: u32 = (when.year() - dob.year()) as u32;
-    let mut after_years = dob.with_year(dob.year() + years as i32).unwrap_or(dob);
-    if after_years > when && years > 0 {
-        years -= 1;
-        after_years = dob.with_year(dob.year() + years as i32).unwrap_or(dob);
-    }
+    let after = |months: u32| dob.checked_add_months(Months::new(months));
     let mut months = 0u32;
-    let mut cursor = after_years;
-    while let Some(next) = cursor.checked_add_months(Months::new(1)) {
-        if next > when {
-            break;
-        }
-        cursor = next;
+    while after(months + 1).is_some_and(|d| d <= when) {
         months += 1;
     }
-    let days_after_months = (when - cursor).num_days().max(0) as u32;
-    let weeks = days_after_months / 7;
-    let leftover = days_after_months % 7;
+    let anchor = after(months).unwrap_or(dob);
+    let days = (when - anchor).num_days().max(0) as u32;
+    let (years, months) = (months / 12, months % 12);
+    let (weeks, leftover) = (days / 7, days % 7);
     let mut parts = Vec::new();
     if years > 0 {
         parts.push(format!("{}y", years));
@@ -799,4 +793,38 @@ fn age_between(dob: NaiveDate, when: NaiveDate) -> String {
         parts.push(format!("{}d", leftover));
     }
     parts.join(" ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::age_between;
+    use chrono::NaiveDate;
+
+    fn d(s: &str) -> NaiveDate {
+        s.parse().unwrap()
+    }
+
+    #[test]
+    fn counts_months_from_the_date_of_birth() {
+        // Counting month by month would slip from the 29th to the 28th after
+        // February and give "11mo 3w 5d".
+        assert_eq!(age_between(d("2024-10-29"), d("2025-10-24")), "11mo 3w 4d");
+        assert_eq!(age_between(d("2024-10-29"), d("2025-10-29")), "1y");
+        assert_eq!(age_between(d("2025-10-29"), d("2025-12-24")), "1mo 3w 4d");
+    }
+
+    #[test]
+    fn a_leap_day_birthday_is_reached_on_the_last_day_of_february() {
+        assert_eq!(age_between(d("2024-02-29"), d("2025-02-28")), "1y");
+        assert_eq!(age_between(d("2024-02-29"), d("2025-02-27")), "11mo 4w 1d");
+    }
+
+    #[test]
+    fn the_day_of_birth_and_before_it() {
+        assert_eq!(age_between(d("2025-10-29"), d("2025-10-29")), "0d");
+        assert_eq!(
+            age_between(d("2025-10-29"), d("2024-12-24")),
+            "before birth"
+        );
+    }
 }

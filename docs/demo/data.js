@@ -767,6 +767,115 @@ window.GREENBOOK = {
       }
     },
     {
+      "id": "one-year-doses-before-first-birthday",
+      "label": "One-year doses five days early",
+      "description": "The toddler from behind-for-age-toddler, born 2024-10-29, with all four one-year doses (MMR, the second pneumococcal dose, the third MenB dose and Hib/MenC) given on 2025-10-24, five days before the first birthday. Green Book chapter 11 gives these doses on or after the first birthday, and says an MMR dose given before one year should be discounted. Whether the engine counts them depends on each dose's earliest_age in the schedule file; see roadmap R2. The ages at dose also check that months are counted from the date of birth, across February.",
+      "evaluatedAt": "2026-04-29",
+      "record": {
+        "patientId": "early-one-year-doses",
+        "dob": "2024-10-29",
+        "gender": "male",
+        "immunisations": [
+          {
+            "date": "2024-12-24",
+            "vaccine_code": "13082601000001103",
+            "display": "Infanrix Hexa vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2024-12-24",
+            "vaccine_code": "9558401000001109",
+            "display": "Rotarix vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2024-12-24",
+            "vaccine_code": "11978101000001102",
+            "display": "Bexsero vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-01-21",
+            "vaccine_code": "13082601000001103",
+            "display": "Infanrix Hexa vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-01-21",
+            "vaccine_code": "9558401000001109",
+            "display": "Rotarix vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-01-21",
+            "vaccine_code": "10582301000001108",
+            "display": "Prevenar 13 vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-02-18",
+            "vaccine_code": "13082601000001103",
+            "display": "Infanrix Hexa vaccine (product)",
+            "dose_number": 3,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-02-18",
+            "vaccine_code": "11978101000001102",
+            "display": "Bexsero vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-10-24",
+            "vaccine_code": "9312401000001102",
+            "display": "Priorix vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-10-24",
+            "vaccine_code": "10582301000001108",
+            "display": "Prevenar 13 vaccine (product)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-10-24",
+            "vaccine_code": "11978101000001102",
+            "display": "Bexsero vaccine (product)",
+            "dose_number": 3,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-10-24",
+            "vaccine_code": "9469401000001101",
+            "display": "Menitorix vaccine (product)",
+            "dose_number": 1,
+            "procedure_code": null,
+            "procedure_display": null
+          }
+        ]
+      }
+    },
+    {
       "id": "out-of-schedule-doses",
       "label": "Doses outside the schedule",
       "description": "An infant with two doses given OUTSIDE the standard schedule: a 6-in-1 second dose only one week after the first (interval shorter than the 4-week minimum), and a rotavirus dose given after the 14w6d hard cutoff. Demonstrates §5 'outside standard schedule' labelling - the doses are recorded but do not count. Evaluate at 2026-04-29.",

@@ -55,6 +55,7 @@ const LABELS = {
   'duplicate-echo': 'Duplicate "echo" dose',
   'dose-number-mismatch': 'Mis-keyed dose number',
   'dose-dated-before-birth': 'Dose dated before birth',
+  'one-year-doses-before-first-birthday': 'One-year doses five days early',
 };
 
 // All presets are evaluated at this date so the demo is deterministic (it is the

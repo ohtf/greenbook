@@ -12,5 +12,6 @@
   {"id": "historical-pediacel-2006", "fixture": "historical-pediacel-2006.json", "schedule": "rules/schedule-uk-2006-11-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2007-01-15"},
   {"id": "dose-dated-before-birth", "fixture": "dose-dated-before-birth.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2026-04-29"},
   {"id": "sex-unknown-hpv", "fixture": "sex-unknown-hpv.json", "schedule": "conformance/rules/schedule-test-sex.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2025-06-01"},
-  {"id": "male-born-before-hpv-cohort", "fixture": "male-born-before-hpv-cohort.json", "schedule": "conformance/rules/schedule-test-sex.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2020-01-01"}
+  {"id": "male-born-before-hpv-cohort", "fixture": "male-born-before-hpv-cohort.json", "schedule": "conformance/rules/schedule-test-sex.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2020-01-01"},
+  {"id": "one-year-doses-before-first-birthday", "fixture": "one-year-doses-before-first-birthday.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2026-04-29"}
 ]

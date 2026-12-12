@@ -1,0 +1,303 @@
+{
+  "comment": "The toddler from behind-for-age-toddler, born 2024-10-29, with all four one-year doses (MMR, the second pneumococcal dose, the third MenB dose and Hib/MenC) given on 2025-10-24, five days before the first birthday. Green Book chapter 11 gives these doses on or after the first birthday, and says an MMR dose given before one year should be discounted. Whether the engine counts them depends on each dose's earliest_age in the schedule file; see roadmap R2. The ages at dose also check that months are counted from the date of birth, across February.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "early-one-year-doses",
+        "birthDate": "2024-10-29",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "13082601000001103",
+              "display": "Infanrix Hexa vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2024-12-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "9558401000001109",
+              "display": "Rotarix vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2024-12-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "11978101000001102",
+              "display": "Bexsero vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2024-12-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "13082601000001103",
+              "display": "Infanrix Hexa vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-01-21",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "9558401000001109",
+              "display": "Rotarix vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-01-21",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "10582301000001108",
+              "display": "Prevenar 13 vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-01-21",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "13082601000001103",
+              "display": "Infanrix Hexa vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-02-18",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 3
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "11978101000001102",
+              "display": "Bexsero vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-02-18",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "9312401000001102",
+              "display": "Priorix vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-10-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "10582301000001108",
+              "display": "Prevenar 13 vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-10-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 2
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "11978101000001102",
+              "display": "Bexsero vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-10-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 3
+          }
+        ]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "9469401000001101",
+              "display": "Menitorix vaccine (product)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/early-one-year-doses"
+        },
+        "occurrenceDateTime": "2025-10-24",
+        "protocolApplied": [
+          {
+            "doseNumberPositiveInt": 1
+          }
+        ]
+      }
+    }
+  ]
+}
