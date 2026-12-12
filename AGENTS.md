@@ -51,10 +51,11 @@ cd rust && cargo run --bin conformance -- --generate
 ```sh
 s/lint     # cargo fmt --check and clippy -D warnings
 s/test     # rust tests, js conformance, demo assets up to date
+s/check-docs-nav   # every docs page is in the nav or excluded
 reuse lint
 ```
 
-CI enforces all of the above plus `cargo audit`, REUSE compliance, and zizmor workflow security.
+CI enforces all of the above plus `cargo audit` and zizmor workflow security.
 
 ## Git Workflow
 

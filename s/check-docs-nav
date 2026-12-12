@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Check that the docs site's navigation and its pages agree.
+#
+# Zensical builds a page whether or not the nav lists it, so a page added
+# without a nav entry builds cleanly and is then reachable only by guessing
+# its URL. This fails when:
+#
+#   - a Markdown page under docs/ is neither in `nav:` nor in `exclude_docs:`
+#   - a `nav:` entry names a file that does not exist
+#   - an `exclude_docs:` entry names a file that does not exist
+#
+# It reads mkdocs.yml without a YAML parser, so it runs in a bare container:
+# nav entries are the file paths inside the `nav:` block, and exclusions are
+# the indented lines of the `exclude_docs: |` block, one literal path each.
+#
+#   s/check-docs-nav
+
+set -euo pipefail
+cd "$(cd "$(dirname "$0")/.." && pwd)"
+
+config="mkdocs.yml"
+docs_dir="docs"
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+
+# The lines of one top-level block, from its key to the next top-level key.
+block() {
+  awk -v key="$1:" '
+    index($0, key) == 1 { inside = 1; next }
+    inside && /^[^[:space:]#]/ { exit }
+    inside { print }
+  ' "$config"
+}
+
+block nav \
+  | grep -oE ':[[:space:]]*[A-Za-z0-9_./-]+\.(md|html)[[:space:]]*$' \
+  | sed -E 's/^:[[:space:]]*//; s/[[:space:]]*$//' \
+  | sort -u >"$tmp/nav"
+block exclude_docs \
+  | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//' \
+  | grep -v '^$' \
+  | sort -u >"$tmp/excluded"
+(cd "$docs_dir" && find . -name '*.md' | sed 's|^\./||' | sort -u) >"$tmp/pages"
+
+if [ ! -s "$tmp/nav" ]; then
+  echo "error: found no page entries in the nav: block of $config." >&2
+  exit 1
+fi
+
+orphans="$(sort -u "$tmp/nav" "$tmp/excluded" | comm -23 "$tmp/pages" -)"
+missing="$(while read -r entry; do [ -f "$docs_dir/$entry" ] || echo "$entry"; done <"$tmp/nav")"
+stale="$(while read -r entry; do [ -f "$docs_dir/$entry" ] || echo "$entry"; done <"$tmp/excluded")"
+
+status=0
+if [ -n "$orphans" ]; then
+  status=1
+  echo "error: pages under $docs_dir/ that are not in the nav of $config:" >&2
+  printf '  %s\n' $orphans >&2
+  echo "Add each to nav:, or to exclude_docs: if it is not meant to be a site page." >&2
+fi
+if [ -n "$missing" ]; then
+  status=1
+  echo "error: nav entries in $config with no file under $docs_dir/:" >&2
+  printf '  %s\n' $missing >&2
+fi
+if [ -n "$stale" ]; then
+  status=1
+  echo "error: exclude_docs entries in $config with no file under $docs_dir/:" >&2
+  printf '  %s\n' $stale >&2
+fi
+
+if [ "$status" -eq 0 ]; then
+  echo "docs nav OK: $(wc -l <"$tmp/nav") nav entries, $(wc -l <"$tmp/excluded") excluded pages, every page accounted for."
+fi
+exit "$status"

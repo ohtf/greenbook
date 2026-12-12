@@ -9,6 +9,7 @@ One repeated process per script. Simple scripts `exec` the underlying tool and f
 | `s/version++` | Cuts a release: checks, bumps the version, regenerates `CHANGELOG.md` and opens a `release/vX.Y.Z` pull request. See [AGENTS.md](../AGENTS.md#releases). |
 | `s/check-release-version` | Checks that every version-bearing file and `CHANGELOG.md` agree with a release tag. Used by `s/version++` and the release workflows. |
 | `s/docs` | Serves the Zensical docs site locally with live reload and opens a browser. |
+| `s/check-docs-nav` | Fails when a page under `docs/` is neither in the `nav:` of `mkdocs.yml` nor in `exclude_docs:`, or either names a missing file. CI runs it. |
 | `s/demo` | Serves the web demo (`docs/demo/`) on a local port and opens a browser. |
 | `s/present` | Serves the reveal.js presentation (`docs/presentation/`) on a local port and opens a browser. |
 | `s/up` | Builds the Zensical site and serves it via Docker Compose (nginx) at `http://localhost:8080/`. |

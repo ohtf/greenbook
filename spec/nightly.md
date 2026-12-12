@@ -39,13 +39,13 @@ The run may push one new `claude/` branch, open one PR from it against `main`, a
 - Merge, approve, close or enable auto-merge on any PR, including Dependabot's and its own.
 - Comment on or label any issue or PR, or close an issue. The PR description and the run report carry everything.
 - Push to `main` or to any branch other than its own, force-push, delete a branch, create a tag or release, or run `s/version++` or `cargo publish`.
-- Add, remove or update a dependency, or change CI, release, Dependabot or REUSE configuration. A queue item that names a CI change, such as HS-19, may add one step to `.github/workflows/ci.yml` that runs a script from `s/`, pinned the way the other steps are.
+- Add, remove or update a dependency, or change CI, release, Dependabot or REUSE configuration. A queue item that names a CI change may add one step to `.github/workflows/ci.yml` that runs a script from `s/`, pinned the way the other steps are.
 - Edit this file, the "Scheduled runs" section of [AGENTS.md](../AGENTS.md), or the order of the nightly queue.
 
 ## Limits and checks
 
 - Work within the runner's time limit, or two hours if it sets none. Keep the last 20 minutes for the final checks, the commit, the PR and the report. Runs are daily and shorter than a day, so they do not overlap.
-- Before every commit run `s/lint` and `s/test`. Run `reuse lint` too if it is installed; otherwise say in the report that CI will check REUSE. If the change touches `docs/` or `mkdocs.yml`, also run `zensical build --clean` if it is installed. Never skip or weaken a check, and never report a check as passed if it did not run.
+- Before every commit run `s/lint` and `s/test`. Run `reuse lint` too if it is installed; otherwise say in the report that CI will check REUSE. If the change touches `docs/` or `mkdocs.yml`, also run `s/check-docs-nav`, and `zensical build --clean` if it is installed. Never skip or weaken a check, and never report a check as passed if it did not run.
 - New source files need SPDX headers in the form the existing files use: `Marcus Baw and Baw Medical Ltd` as the copyright holder, `AGPL-3.0-or-later` for code and `CC-BY-SA-4.0` for prose.
 - If time runs out or a check still fails, push the work and open the PR as a draft whose opening lines say what is unfinished or failing.
 - After opening the PR, wait for its CI if time allows. Fix failures the change caused, and report others.

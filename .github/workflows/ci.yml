@@ -57,6 +57,16 @@ jobs:
           node docs/demo/build-data.mjs
           git diff --exit-code docs/demo/data.js docs/demo/engine.js
 
+  docs-nav:
+    name: Docs navigation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every docs page is in the nav or excluded
+        run: s/check-docs-nav
+
   audit:
     name: Security audit
     runs-on: ubuntu-latest
