@@ -6,8 +6,9 @@
 #
 # auto-tag.yml dispatches this after it tags a release commit on main. It can
 # also be run by hand from the Actions tab to retry a release for an existing
-# tag. It publishes no binaries and nothing to crates.io; whether it should is
-# an open question in spec/queries.md.
+# tag. It publishes no binaries and nothing to crates.io or npm: while
+# greenbook is a proof of concept, a GitHub Release is the only distribution
+# (decided 2026-12-12, roadmap R23).
 
 name: Release
 
