@@ -1,0 +1,37 @@
+# Publications that define the UK routine immunisation schedule, checked for
+# updates by s/check-schedule-sources and by the nightly agent (spec/nightly.md).
+#
+# `reviewed_through` is the timestamp, in UTC, of the newest update the
+# maintainer has reviewed. An update after it is reported until someone reviews
+# it, records what it changes (in the roadmap, the schedule changelog or
+# spec/queries.md), and moves `reviewed_through` forward in a reviewed commit.
+# An empty value means no update has been reviewed yet.
+#
+# `check` says how to read the page:
+#   govuk  the GOV.UK content API, which gives each update's time and note
+#   nhsuk  the page's `dateModified` metadata, which has no notes, so any edit
+#          to the page is reported
+#
+# Keep to one `key = "value"` per line: the script reads this file without a
+# TOML parser.
+
+[[publication]]
+id = "green-book-chapter-11"
+title = "UK immunisation schedule: the green book, chapter 11 (UKHSA)"
+url = "https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11"
+check = "govuk"
+reviewed_through = "2026-04-01T14:09:13Z"
+
+[[publication]]
+id = "complete-routine-immunisation-schedule"
+title = "Complete routine immunisation schedule (UKHSA)"
+url = "https://www.gov.uk/government/publications/the-complete-routine-immunisation-schedule"
+check = "govuk"
+reviewed_through = "2026-09-24T12:27:44Z"
+
+[[publication]]
+id = "nhs-vaccinations-and-when-to-have-them"
+title = "NHS vaccinations and when to have them (nhs.uk)"
+url = "https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/"
+check = "nhsuk"
+reviewed_through = ""

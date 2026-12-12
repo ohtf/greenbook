@@ -9,8 +9,9 @@ greenbook makes clinical claims. The nightly run does engineering work around th
 ## Start
 
 1. Fetch `origin` and work from a clean checkout of `origin/main`, never from a local development branch.
-2. List open PRs with `gh pr list --state open --json number,headRefName,author,body`. If one has a `claude/` head branch or `<!-- greenbook-nightly -->` in its body, earlier nightly work is awaiting review: report its number and stop.
-3. Run `s/lint` and `s/test`. If either fails on `main`, report the failure and stop. Fixing `main` is not nightly work.
+2. Run `s/check-schedule-sources`, which checks the GOV.UK and nhs.uk pages in `sources/watched-publications.toml` for updates the maintainer has not reviewed. Do this every night, before any step that can stop the run, and put its result first in the report: each new update with its date, page and note. Exit status 1 means there are updates to review; 2 means a page could not be read, which must be reported as "could not check", never as "no update". Do not act on an update yourself: do not change `rules/`, and do not move `reviewed_through`.
+3. List open PRs with `gh pr list --state open --json number,headRefName,author,body`. If one has a `claude/` head branch or `<!-- greenbook-nightly -->` in its body, earlier nightly work is awaiting review: report its number and stop.
+4. Run `s/lint` and `s/test`. If either fails on `main`, report the failure and stop. Fixing `main` is not nightly work.
 
 If a GitHub query fails, report the failure and stop. A failed lookup is not an empty result.
 
@@ -40,7 +41,7 @@ The run may push one new `claude/` branch, open one PR from it against `main`, a
 - Comment on or label any issue or PR, or close an issue. The PR description and the run report carry everything.
 - Push to `main` or to any branch other than its own, force-push, delete a branch, create a tag or release, or run `s/version++` or `cargo publish`.
 - Add, remove or update a dependency, or change CI, release, Dependabot or REUSE configuration. A queue item that names a CI change may add one step to `.github/workflows/ci.yml` that runs a script from `s/`, pinned the way the other steps are.
-- Edit this file, the "Scheduled runs" section of [AGENTS.md](../AGENTS.md), or the order of the nightly queue.
+- Edit this file, the "Scheduled runs" section of [AGENTS.md](../AGENTS.md), the order of the nightly queue, or `sources/watched-publications.toml`.
 
 ## Limits and checks
 
@@ -55,4 +56,4 @@ The run may push one new `claude/` branch, open one PR from it against `main`, a
 
 Follow the house-style [PR description](https://github.com/pacharanero/house-style/blob/main/commits.md#pull-request-descriptions) shape. The visible opener is two or three lines: what the PR does and why, its roadmap code, and any decision the maintainer must make. Everything else, including the checks run and their results, goes inside `<details><summary>`, with the model name and effort level as the summary. End the body with `<!-- greenbook-nightly -->`.
 
-End the run with a short report: the PR link or why there is none, the queue item, the checks that passed, failed or did not run, any open Dependabot PRs (left for the maintainer), and anything that needs a decision. A night with no eligible work needs one line.
+End the run with a short report. Start with the result of `s/check-schedule-sources`. Then give the PR link or why there is none, the queue item, the checks that passed, failed or did not run, any open Dependabot PRs (left for the maintainer), and anything that needs a decision. A night with no eligible work and no new schedule updates needs one line.

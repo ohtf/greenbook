@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Report updates to the published schedule that nobody has reviewed yet.
+#
+#   s/check-schedule-sources
+#
+# Reads sources/watched-publications.toml and checks each publication for an
+# update after its `reviewed_through` timestamp. GOV.UK pages are read through
+# the GOV.UK content API, which lists each update with a note; nhs.uk pages
+# through their `dateModified` metadata.
+#
+# Exit status: 0 when nothing is new, 1 when there are updates to review, and
+# 2 when a page could not be checked. A failed check is never reported as "no
+# update".
+#
+# Needs curl, jq and GNU date. The nightly agent runs this; see spec/nightly.md.
+
+set -euo pipefail
+cd "$(cd "$(dirname "$0")/.." && pwd)"
+
+watch="sources/watched-publications.toml"
+agent="greenbook-schedule-source-check (+https://github.com/ohtf/greenbook)"
+
+for tool in curl jq date; do
+  command -v "$tool" >/dev/null || { echo "s/check-schedule-sources needs $tool." >&2; exit 2; }
+done
+
+# One tab-separated line per [[publication]]: id, title, url, check, reviewed.
+entries="$(awk '
+  function flush() { if (id != "") print id "\t" title "\t" url "\t" check "\t" reviewed }
+  /^\[\[publication\]\]/ { flush(); id = title = url = check = reviewed = ""; next }
+  match($0, /^[a-z_]+ = "/) {
+    key = substr($0, 1, RLENGTH - 4)
+    value = substr($0, RLENGTH + 1); sub(/"[[:space:]]*$/, "", value)
+    if (key == "id") id = value
+    else if (key == "title") title = value
+    else if (key == "url") url = value
+    else if (key == "check") check = value
+    else if (key == "reviewed_through") reviewed = value
+  }
+  END { flush() }
+' "$watch")"
+
+if [ -z "$entries" ]; then
+  echo "Found no publications in $watch." >&2
+  exit 2
+fi
+
+new=0
+failed=0
+
+while IFS=$'\t' read -r id title url check reviewed; do
+  since="${reviewed:-never reviewed}"
+  case "$check" in
+    govuk)
+      api="https://www.gov.uk/api/content/${url#https://www.gov.uk/}"
+      if ! json="$(curl -fsS --max-time 30 -A "$agent" "$api" 2>&1)"; then
+        echo "FAILED  $id: could not read $api: $json"
+        failed=1
+        continue
+      fi
+      if ! updates="$(jq -r --arg after "$reviewed" '
+          [.details.change_history[]? | select(.public_timestamp > $after)]
+          | sort_by(.public_timestamp) | reverse[]
+          | "        " + .public_timestamp + "  " + (.note | gsub("\\s+"; " ") | sub(" $"; ""))
+        ' <<<"$json")"; then
+        echo "FAILED  $id: the GOV.UK content API returned something unexpected"
+        failed=1
+        continue
+      fi
+      if [ -n "$updates" ]; then
+        echo "NEW     $id: updated since $since"
+        echo "        $title"
+        echo "        $url"
+        echo "$updates"
+        new=1
+      else
+        echo "ok      $id: no update since $since"
+      fi
+      ;;
+    nhsuk)
+      if ! html="$(curl -fsSL --max-time 30 -A "$agent" "$url" 2>&1)"; then
+        echo "FAILED  $id: could not read $url: ${html:0:200}"
+        failed=1
+        continue
+      fi
+      modified="$(grep -o '"dateModified": *"[^"]*"' <<<"$html" | head -1 | sed 's/.*: *"//; s/"$//')"
+      if [ -z "$modified" ] || ! modified="$(date -u -d "$modified" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null)"; then
+        echo "FAILED  $id: found no dateModified on $url"
+        failed=1
+        continue
+      fi
+      if [[ "$modified" > "$reviewed" ]]; then
+        echo "NEW     $id: modified $modified, since $since (this site gives no note of what changed)"
+        echo "        $title"
+        echo "        $url"
+        new=1
+      else
+        echo "ok      $id: not modified since $since"
+      fi
+      ;;
+    *)
+      echo "FAILED  $id: unknown check '$check' in $watch"
+      failed=1
+      ;;
+  esac
+done <<<"$entries"
+
+if [ "$failed" -eq 1 ]; then
+  exit 2
+fi
+if [ "$new" -eq 1 ]; then
+  echo
+  echo "Review each update. Record what it changes in spec/roadmap.md, the schedule changelog or spec/queries.md, then move reviewed_through forward in $watch."
+  exit 1
+fi
+exit 0

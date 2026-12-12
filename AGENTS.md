@@ -83,6 +83,8 @@ The nightly agent follows [spec/nightly.md](spec/nightly.md) from the current re
 
 ## Editing Notes
 
+- Marcus reviews every change to the clinical content of `rules/` (schedule versions and product maps) before it lands on `main`. Prepare such a change on a branch, cite its source in the commit, and show him the diff or open a PR; do not commit it straight to `main`. A better editorial process may replace this once there are more contributors.
+- `s/check-schedule-sources` reports updates to the published schedule (GOV.UK and nhs.uk) that have not been reviewed. Only Marcus moves `reviewed_through` in `sources/watched-publications.toml`, after reviewing an update and recording what it changes.
 - Use the local `sct` SNOMED tooling when curating historical vaccine products. Prefer `sct lexical <brand-or-class>` to find candidate UK dm+d concepts, then `sct lookup <sctid>` to verify the concept identity before adding it to a product map in `rules/` or to a fixture. Do not copy old/demo SCTIDs forward without verification; several stale-looking codes can resolve to unrelated current products or no concept at all. `sct` can also help with ReadV2/CTV3/SNOMED crosswalks if older source data arrives in primary-care coding systems.
 
 ## Assurance
