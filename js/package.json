@@ -6,7 +6,9 @@
   "type": "commonjs",
   "main": "greenbook.js",
   "exports": "./greenbook.js",
-  "files": ["greenbook.js"],
+  "files": [
+    "greenbook.js"
+  ],
   "scripts": {
     "test": "node test/conformance.mjs"
   }
