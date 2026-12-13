@@ -266,6 +266,12 @@ pub fn evaluate(
 ### Commands
 
 ```
+greenbook version [--format text|json]
+```
+
+Prints the tool's name and version. `--format json` prints an object with `name` and `version`. `--version`, `-V`, `-v` and `-version` print the same line as the text form.
+
+```
 greenbook versions <rules-dir> [--country <code>]
 ```
 
