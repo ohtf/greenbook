@@ -32,6 +32,7 @@ If an item needs a decision the spec does not settle, do not guess. Add the ques
 - After changing `js/greenbook.js` or anything the demo reads, run `node docs/demo/build-data.mjs`. Never edit `docs/demo/engine.js` or `docs/demo/data.js` by hand. `s/test` compares those two files with the staged copies, so stage them before running it.
 - Do not edit [SAFETY.md](../SAFETY.md). If the work reveals a new hazard, describe it in the PR opener for the maintainer to record.
 - Follow house-style [writing.md](https://github.com/pacharanero/house-style/blob/main/writing.md) for prose and conventional commits for commit subjects; `CHANGELOG.md` is generated from them.
+- Commits and the PR carry no tool-added attribution: no `Co-Authored-By` or `Claude-Session` trailer, and no "Generated with" line or session link in the PR description. The repository's `.claude/settings.json` turns these off; if any appear anyway, remove them before pushing. The PR's `<summary>` line is the one place that names the model.
 
 ## Permissions
 

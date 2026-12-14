@@ -64,6 +64,7 @@ CI enforces all of the above plus `cargo audit` and zizmor workflow security.
 - Use a descriptive branch and PR if the repo moves to multiple contributors or protected-branch status.
 - PR descriptions: a two-or-three-line visible summary, then detail folded in `<details><summary>`.
 - Conventional commits (`feat(area):`, `fix:`, `docs:`, `chore(deps):`, `ci:`).
+- No tool-added attribution in commits or PRs: no `Co-Authored-By` or session trailers, and no "Generated with" line or session link in a PR description (house-style [commits.md](https://github.com/pacharanero/house-style/blob/main/commits.md#no-tool-attribution)). The tracked `.claude/settings.json` turns these off for Claude Code, including cloud and scheduled runs. When squash-merging a PR whose commits carry them, write the squash message without them.
 
 ## Releases
 

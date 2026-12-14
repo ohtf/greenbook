@@ -7,6 +7,7 @@ version = 1
 # that cannot reliably carry an inline header. Existing in-file metadata wins.
 [[annotations]]
 path = [
+    ".claude/settings.json",
     ".github/**",
     ".gitignore",
     "conformance/**",
