@@ -1,5 +1,10 @@
 # greenbook
 
+[![CI](https://github.com/ohtf/greenbook/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ohtf/greenbook/actions/workflows/ci.yml)
+[![Docs](https://github.com/ohtf/greenbook/actions/workflows/docs.yml/badge.svg?branch=main)](https://ohtf.github.io/greenbook/)
+[![Release](https://img.shields.io/github/v/release/ohtf/greenbook)](https://github.com/ohtf/greenbook/releases/latest)
+[![Licence: AGPL-3.0-or-later and CC-BY-SA-4.0](https://img.shields.io/badge/licence-AGPL--3.0--or--later%20%7C%20CC--BY--SA--4.0-blue)](#licence)
+
 The UK routine childhood immunisation schedule as data, with every past version kept, and an engine that checks a child's FHIR vaccination record against it.
 
 Given a record, greenbook reports whether the child is up to date for their age, which doses are missing or were given outside the schedule, and whether they have had every dose the schedule defines. It checks each dose against the schedule version that was in force when that dose fell due.

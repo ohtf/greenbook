@@ -48,9 +48,8 @@ Clinical content. Each change needs a cited source and a human review before it 
 
 ## House-style audit
 
-Audit of 2026-12-07 against [pacharanero/house-style](https://github.com/pacharanero/house-style). HS-1 to HS-16 and HS-19 are done. The open items:
+Audit of 2026-12-07 against [pacharanero/house-style](https://github.com/pacharanero/house-style). HS-1 to HS-17 and HS-19 are done. The open item:
 
-- [ ] **HS-17 - Informative badges in the README (nightly).** CI status, licence and docs-site badges that link to their sources. See [repo-presentation.md](https://github.com/pacharanero/house-style/blob/main/repo-presentation.md).
 - [ ] **HS-18 - A hero image in the README.** A screenshot of the demo dashboard near the top. Check it at the README's rendered width.
 
 Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an application), `library-extraction.md` (one crate, no extracted engine yet) and `mcp.md` (no MCP server).
@@ -59,9 +58,8 @@ Not applicable: `tauri-gui.md` and `ui.md` (the demo is a static page, not an ap
 
 The [nightly runbook](./nightly.md) picks from this list, in this order. Each item is small, needs no clinical judgement, and has a stated test for done. Add an item here only when it meets those conditions.
 
-1. HS-17
-2. R9
-3. R20
+1. R9
+2. R20
 
 ## Deferred
 
@@ -78,6 +76,7 @@ Out of scope for now. The format and engine must not rule them out.
 - Historical versions: selection by due date, `evaluate-auto`, `versions`, the source corpus, and schedule versions for 2006, 2010 and 2014.
 - House-style audit items HS-1 to HS-15: licensing and REUSE, CI hardening, SAFETY.md, Dependabot, docs, scripts and agent instructions.
 - HS-16: the CLI resets SIGPIPE, so piping its output into `head` no longer panics.
+- HS-17: the README opens with CI, docs, release and licence badges, each linking to its source.
 - HS-19: `s/check-docs-nav`, run in CI, checks every docs page is in the nav or excluded.
 - R19: conformance case `historical-pediacel-2006`, a 5-in-1 dose checked against the 2006 schedule.
 - R18: conformance cases `sex-unknown-hpv` and `male-born-before-hpv-cohort`, on synthetic rules, cover every eligibility rule that depends on sex, including the `eligibility_uncertain` flag.
