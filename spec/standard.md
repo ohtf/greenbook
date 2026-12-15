@@ -10,6 +10,7 @@ This document defines the data formats and evaluation semantics. It is implement
 
 - [TOML](https://toml.io/) (Tom's Obvious Minimal Language)
 - Human-readable without training; editable by clinical informaticians, ideally with GUI tooling support
+- Plain text, not a specialist language. SNOMED CT ECL, FHIR (`PlanDefinition`, `ImmunizationRecommendation`) and a custom rule language were considered as the authoring format and not chosen: each needs a specialist to read, and FHIR's schedule resources were not designed for dated versions. The aim is that a clinician can read a schedule file and check it against the Green Book without help
 - Strongly typed (TOML's type system prevents YAML-style ambiguities)
 - Schedule is **series-centric** for authoring; the CLI `render` command produces the **age-centric** table for publication
 - Each schedule version is a separate dated file
@@ -626,6 +627,10 @@ The current schedule has additional or extended series for immunocompromised chi
 ### Catch-up schedules
 
 When a patient presents late (for example a 3-year-old with no previous vaccinations), the catch-up schedule differs from the primary one. v1 evaluates only against the primary schedule and flags incomplete series. The `eligibility` structure must accommodate catch-up rules in a future version without a rewrite, and the v1 test suite includes catch-up scenarios so the structure is exercised against realistic inputs from the outset.
+
+### Catch-up campaigns when a vaccine is introduced
+
+When a vaccine joins the routine schedule, older children are often offered it once, in a campaign for named birth cohorts, as with MenC from 1999. Whether a child should have had a dose then depends on their date of birth and on the campaign, not only on the routine schedule: a child aged five when a campaign started may have been in its cohorts, and a child aged fifteen may not. A campaign can use the same birth-cohort conditions as a series (`born_on_or_after`, `born_before`), but it has its own dates and is not one of the routine schedule's dose slots, so it may need its own kind of series. Until campaigns are modelled, a campaign dose is judged against the routine schedule's slots like any other dose, and a child is not expected to have had one.
 
 ---
 

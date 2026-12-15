@@ -32,7 +32,7 @@ Clinical content. Each change needs a cited source and a human review before it 
 - [ ] **R8 - Antigen coverage in the reference output.** Add `by_antigen` to the Rust engine and the expected outputs. The JavaScript engine computes it for the demo today and drops it before comparison.
 - [ ] **R9 - Reconcile the types with the spec (nightly).** `spec/rust-impl.md` describes an `Interval` type and fields that have drifted from `rust/src/schedule.rs`. Make the document match the code, or note where the code should change. Done when every struct in `rust-impl.md` matches the code or carries a note.
 - [ ] **R10 - Predicted future schedule.** List the doses a child has not yet reached the age for, with dates, assuming no schedule change.
-- [ ] **R12 - Other record-quality checks.** Implausibly spaced doses and other record errors that are distinct from schedule non-conformance.
+- [ ] **R12 - Other record-quality checks.** Implausibly spaced doses and other record errors that are distinct from schedule non-conformance, such as a product recorded on a date when it was not in use in the UK. That one needs each product's dates of use in the product map.
 
 ### Command-line tool
 
@@ -67,6 +67,9 @@ Out of scope for now. The format and engine must not rule them out.
 
 - **At-risk and overriding rules.** A numbered priority on eligibility rules, like DNS MX records: a higher-priority rule that matches replaces the primary one. See [standard.md](./standard.md), "Future extensions".
 - **Catch-up schedules.** Different from evaluating against the routine schedule. The engine currently reports incomplete series.
+- **Catch-up campaigns when a vaccine is introduced.** One-off offers to older birth cohorts, such as MenC from 1999. See [standard.md](./standard.md), "Catch-up campaigns when a vaccine is introduced".
+- **Seasonal programmes.** The children's flu vaccine is offered every autumn by age or school year, which does not fit a series of doses at set ages. Evaluation leaves it out for now.
+- **The schedule as a dataset of its own.** The schedule and product files could be published separately from the engine, with their own identity, so that a standards body or the schedule's publisher could adopt and maintain them. They are useful without greenbook's engine.
 - **Other jurisdictions.** The jurisdiction code is already in each file name, so another country's files can sit beside the UK's in `rules/` with no format change.
 
 ## Done
@@ -81,7 +84,7 @@ Out of scope for now. The format and engine must not rule them out.
 - R19: conformance case `historical-pediacel-2006`, a 5-in-1 dose checked against the 2006 schedule.
 - R18: conformance cases `sex-unknown-hpv` and `male-born-before-hpv-cohort`, on synthetic rules, cover every eligibility rule that depends on sex, including the `eligibility_uncertain` flag.
 - R11: a dose dated before birth is outside the standard schedule with a note to check the record, and its age shows as "before birth". Conformance case `dose-dated-before-birth`.
-- R2: in the 2026 schedule file the one-year doses (MMR, PCV, MenB, Hib/MenC) count from 12 months, as Green Book chapter 11 says, not from 11 months.
+- R2: in the 2026 schedule file the one-year doses (MMR, PCV, MenB, Hib/MenC) count from 12 months, as Green Book chapter 11 says, not from 11 months. The 11 months came from the first sketch of the format in the April 2026 scoping conversation and had no stated reason.
 - Schedule data review: Marcus reviews every change to `rules/` before it merges, and `s/check-schedule-sources` reports unreviewed updates to the published schedule each night. Decided 2026-12-12.
 - R22: v0.1.0, the first release, published as a GitHub Release on 2026-12-12.
 - R23: releases are GitHub Releases only, with no binaries, crates.io or npm, while greenbook is a proof of concept. Decided 2026-12-12.
