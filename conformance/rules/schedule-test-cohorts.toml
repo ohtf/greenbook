@@ -99,48 +99,58 @@ earliest_age = "18 months"
 id = "measles"
 display_name = "Measles"
 snomed_concept = "14189004"
+snomed_description = "Measles (disorder)"
 
 [[antigen]]
 id = "mumps"
 display_name = "Mumps"
 snomed_concept = "36989005"
+snomed_description = "Mumps (disorder)"
 
 [[antigen]]
 id = "rubella"
 display_name = "Rubella"
 snomed_concept = "36653000"
+snomed_description = "Rubella (disorder)"
 
 [[antigen]]
 id = "hib"
 display_name = "Haemophilus influenzae type b (Hib)"
-snomed_concept = "433692003"
+snomed_concept = "709410003"
+snomed_description = "Haemophilus influenzae type b infection (disorder)"
 
 [[antigen]]
 id = "meningococcal-c"
 display_name = "Meningococcal group C"
-snomed_concept = "860806007"
+snomed_concept = "1388517009"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
 
 [[antigen]]
 id = "diphtheria"
 display_name = "Diphtheria"
-snomed_concept = "397428000"
+snomed_concept = "397430003"
+snomed_description = "Diphtheria caused by Corynebacterium diphtheriae (disorder)"
 
 [[antigen]]
 id = "tetanus"
 display_name = "Tetanus"
 snomed_concept = "76902006"
+snomed_description = "Tetanus (disorder)"
 
 [[antigen]]
 id = "pertussis"
 display_name = "Pertussis (whooping cough)"
 snomed_concept = "27836007"
+snomed_description = "Pertussis (disorder)"
 
 [[antigen]]
 id = "polio"
 display_name = "Poliomyelitis"
 snomed_concept = "398102009"
+snomed_description = "Acute poliomyelitis (disorder)"
 
 [[antigen]]
 id = "hepatitis-b"
 display_name = "Hepatitis B"
 snomed_concept = "66071002"
+snomed_description = "Viral hepatitis type B (disorder)"

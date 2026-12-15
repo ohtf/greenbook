@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Check every SNOMED CT code in the schedule and product files against a
+# SNOMED CT release, using sct.
+#
+#   s/check-snomed
+#
+# Each antigen's snomed_concept and each product's code must be an active
+# concept in the release, and its fully specified name must equal the file's
+# snomed_description (for an antigen) or display (for a product). A code that
+# exists but names an unrelated concept fails, which is the point: in December
+# 2026 four antigen codes, first written from memory, resolved to a procedure,
+# two other disorders and nothing.
+#
+# Checks rules/schedule-*.toml, rules/product-map-*.toml and the antigen
+# registries of conformance/rules/schedule-*.toml. The product codes in
+# conformance/rules/ are made up and are skipped.
+#
+# Needs sct and jq. Point SCT_DB at the newest UK SNOMED CT release you have
+# (an sct SQLite database); without it, sct uses its default database, which
+# may be older. CI has no SNOMED release, so this runs locally: run it after
+# changing any SNOMED code. Exit status 1 means a code failed; 2 means the
+# check could not run.
+
+set -euo pipefail
+cd "$(cd "$(dirname "$0")/.." && pwd)"
+
+for tool in sct jq; do
+  command -v "$tool" >/dev/null || { echo "s/check-snomed needs $tool." >&2; exit 2; }
+done
+
+# Codes that are known to fail, each with the reason it is still there. A code
+# here is reported on every run instead of failing, and an entry whose code no
+# longer appears in the files fails, so this list cannot go stale.
+declare -A known_exceptions=(
+  [10582301000001108]="inactive Prevenar 13 concept, used by the product map and fixtures; which concept should replace it is an open question in spec/queries.md"
+)
+
+# One tab-separated line per antigen or product: file, kind, id, code, name.
+extract() {
+  awk -v file="$1" '
+    function flush() {
+      if (kind != "") print file "\t" kind "\t" id "\t" code "\t" name
+      kind = id = code = name = ""
+    }
+    function value() { v = $0; sub(/^[a-z_]+ = "/, "", v); sub(/"[[:space:]]*$/, "", v); return v }
+    /^\[\[antigen\]\]/ { flush(); kind = "antigen"; next }
+    /^\[\[product\]\]/ { flush(); kind = "product"; next }
+    /^\[/ { flush(); next }
+    kind == "antigen" && /^id = "/ { id = value() }
+    kind == "antigen" && /^snomed_concept = "/ { code = value() }
+    kind == "antigen" && /^snomed_description = "/ { name = value() }
+    kind == "product" && /^code = "/ { code = value(); id = code }
+    kind == "product" && /^display = "/ { name = value() }
+    END { flush() }
+  ' "$1"
+}
+
+entries="$(
+  for f in rules/schedule-*.toml rules/product-map-*.toml conformance/rules/schedule-*.toml; do
+    extract "$f"
+  done
+)"
+if [ -z "$entries" ]; then
+  echo "Found no antigens or products to check." >&2
+  exit 2
+fi
+
+declare -A fsn_of active_of seen
+failed=0
+checked=0
+
+while IFS=$'\t' read -r file kind id code name; do
+  if [ -z "$code" ]; then
+    echo "FAIL  $file: $kind $id has no code"
+    failed=1
+    continue
+  fi
+  if [ -z "${fsn_of[$code]+set}" ]; then
+    if json="$(sct lookup "$code" --format json 2>/dev/null)"; then
+      fsn_of[$code]="$(jq -r '.fsn // empty' <<<"$json")"
+      active_of[$code]="$(jq -r '.active // empty' <<<"$json")"
+    else
+      fsn_of[$code]=""
+      active_of[$code]=""
+    fi
+  fi
+  fsn="${fsn_of[$code]}"
+  checked=$((checked + 1))
+  seen[$code]=1
+  if [ -n "${known_exceptions[$code]+set}" ]; then
+    echo "KNOWN $file: $kind $id: $code: ${known_exceptions[$code]}"
+  elif [ -z "$fsn" ]; then
+    echo "FAIL  $file: $kind $id: $code is not in this SNOMED CT release"
+    failed=1
+  elif [ "${active_of[$code]}" != "true" ]; then
+    echo "FAIL  $file: $kind $id: $code (\"$fsn\") is inactive in this SNOMED CT release"
+    failed=1
+  elif [ -z "$name" ]; then
+    echo "FAIL  $file: $kind $id: $code has no description to check; SNOMED CT calls it \"$fsn\""
+    failed=1
+  elif [ "$name" != "$fsn" ]; then
+    echo "FAIL  $file: $kind $id: $code is \"$fsn\" in SNOMED CT, but the file says \"$name\""
+    failed=1
+  fi
+done <<<"$entries"
+
+for code in "${!known_exceptions[@]}"; do
+  if [ -z "${seen[$code]+set}" ]; then
+    echo "FAIL  known_exceptions in s/check-snomed lists $code, which no file uses any more; remove it"
+    failed=1
+  fi
+done
+
+default_database="sct's default database"
+database="${SCT_DB:-$default_database}"
+if [ "$failed" -eq 1 ]; then
+  echo "Checked against $database." >&2
+  exit 1
+fi
+echo "SNOMED CT codes OK against $database: $checked entries, ${#fsn_of[@]} distinct codes, each active and matching its fully specified name, apart from ${#known_exceptions[@]} known exception(s)."

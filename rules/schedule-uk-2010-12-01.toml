@@ -217,12 +217,14 @@ earliest_age = "13 years"
 
 
 # ---------- ANTIGEN REGISTRY ----------
+# SNOMED CT concepts checked with s/check-snomed against the UK release
+# uk_sct2mo_43.0.1_20260923000001z on 2026-12-15.
 
 [[antigen]]
 id = "diphtheria"
 display_name = "Diphtheria"
-snomed_concept = "397428000"
-snomed_description = "Diphtheria (disorder)"
+snomed_concept = "397430003"
+snomed_description = "Diphtheria caused by Corynebacterium diphtheriae (disorder)"
 
 [[antigen]]
 id = "tetanus"
@@ -245,14 +247,14 @@ snomed_description = "Acute poliomyelitis (disorder)"
 [[antigen]]
 id = "hib"
 display_name = "Haemophilus influenzae type b (Hib)"
-snomed_concept = "433692003"
+snomed_concept = "709410003"
 snomed_description = "Haemophilus influenzae type b infection (disorder)"
 
 [[antigen]]
 id = "meningococcal-c"
 display_name = "Meningococcal group C"
-snomed_concept = "860806007"
-snomed_description = "Infection caused by Neisseria meningitidis serogroup C (disorder)"
+snomed_concept = "1388517009"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
 
 [[antigen]]
 id = "pneumococcal"

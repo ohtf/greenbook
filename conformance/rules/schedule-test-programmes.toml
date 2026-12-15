@@ -74,18 +74,22 @@ min_interval_from_previous = "4 weeks"
 id = "measles"
 display_name = "Measles"
 snomed_concept = "14189004"
+snomed_description = "Measles (disorder)"
 
 [[antigen]]
 id = "mumps"
 display_name = "Mumps"
 snomed_concept = "36989005"
+snomed_description = "Mumps (disorder)"
 
 [[antigen]]
 id = "rubella"
 display_name = "Rubella"
 snomed_concept = "36653000"
+snomed_description = "Rubella (disorder)"
 
 [[antigen]]
 id = "varicella"
 display_name = "Varicella"
 snomed_concept = "38907003"
+snomed_description = "Varicella (disorder)"

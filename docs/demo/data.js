@@ -277,8 +277,8 @@ window.GREENBOOK = {
       {
         "id": "diphtheria",
         "display_name": "Diphtheria",
-        "snomed_concept": "397428000",
-        "snomed_description": "Diphtheria (disorder)"
+        "snomed_concept": "397430003",
+        "snomed_description": "Diphtheria caused by Corynebacterium diphtheriae (disorder)"
       },
       {
         "id": "tetanus",
@@ -301,32 +301,32 @@ window.GREENBOOK = {
       {
         "id": "hib",
         "display_name": "Haemophilus influenzae type b (Hib)",
-        "snomed_concept": "433692003",
+        "snomed_concept": "709410003",
         "snomed_description": "Haemophilus influenzae type b infection (disorder)"
       },
       {
         "id": "hepatitis-b",
         "display_name": "Hepatitis B",
         "snomed_concept": "66071002",
-        "snomed_description": "Hepatitis B (disorder)"
+        "snomed_description": "Viral hepatitis type B (disorder)"
       },
       {
         "id": "rotavirus",
         "display_name": "Rotavirus",
         "snomed_concept": "18624000",
-        "snomed_description": "Disease due to Rotavirus (disorder)"
+        "snomed_description": "Disease caused by Rotavirus (disorder)"
       },
       {
         "id": "meningococcal-b",
         "display_name": "Meningococcal group B",
-        "snomed_concept": "860805006",
-        "snomed_description": "Infection caused by Neisseria meningitidis serogroup B (disorder)"
+        "snomed_concept": "1354584007",
+        "snomed_description": "Meningococcal infectious disease caused by Neisseria meningitidis serogroup B (disorder)"
       },
       {
         "id": "meningococcal-c",
         "display_name": "Meningococcal group C",
-        "snomed_concept": "860806007",
-        "snomed_description": "Infection caused by Neisseria meningitidis serogroup C (disorder)"
+        "snomed_concept": "1388517009",
+        "snomed_description": "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
       },
       {
         "id": "pneumococcal",
