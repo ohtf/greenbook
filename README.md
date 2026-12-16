@@ -47,6 +47,16 @@ The schedule also changes often, and some changes apply by date of birth. A syst
 
 greenbook writes each version of the schedule as a dated TOML file and evaluates records against the version that applied. The long-term aim is for the computable schedule to be the source, with the PDF and every system's rules generated from it. [Why a computable version is necessary](https://ohtf.github.io/greenbook/green-book/why-computable/) explains this in more detail.
 
+## How it started
+
+I started greenbook in April 2026, in my own time. I was then working as a freelance developer, through subcontractors, on NHS England's Check Children's Vaccinations project. Telling whether a child is fully vaccinated needs the schedule as data, including how it has changed, and that data did not exist, so I began writing it.
+
+In June 2026 NHS England had my work on that project ended. An email between two companies in the supply chain, which I obtained through a subject access request, says NHS England had reviewed my social media posts, "which expressed quite strong opinions relating to NHS England and health digital policy", and judged my continued involvement too great a risk to its reputation. The same email says no concerns had been raised about my work on the project. [The Register reported the story](https://www.theregister.com/public-sector/2026/12/08/doctor-and-open-source-advocate-dumped-from-nhs-project-over-critical-social-media-posts/5314278) on 8 December 2026.
+
+greenbook was never part of that work, and it is not an NHS England product. It could have been NHS England's. Instead it is open source, for the NHS and anyone else to use.
+
+Marcus Baw
+
 ## Repository
 
 | Path | What |
