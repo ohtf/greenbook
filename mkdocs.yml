@@ -5,6 +5,9 @@ site_description: A computable, versioned UK childhood immunisation schedule (th
 repo_url: https://github.com/ohtf/greenbook
 repo_name: ohtf/greenbook
 
+copyright: >-
+  An experimental project of the <a href="https://openhealthtechnology.org">Open Health Technology Foundation</a>.
+
 docs_dir: docs
 
 # The demo and the presentation are static sub-apps living under docs/. Zensical
