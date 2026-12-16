@@ -30,6 +30,10 @@ cd "$(cd "$(dirname "$0")/.." && pwd)"
 for tool in sct jq; do
   command -v "$tool" >/dev/null || { echo "s/check-snomed needs $tool." >&2; exit 2; }
 done
+if [ -n "${SCT_DB:-}" ] && [ ! -f "$SCT_DB" ]; then
+  echo "SCT_DB is set to $SCT_DB, but there is no file there." >&2
+  exit 2
+fi
 
 # Codes that are known to fail, each with the reason it is still there. A code
 # here is reported on every run instead of failing, and an entry whose code no
@@ -69,6 +73,8 @@ if [ -z "$entries" ]; then
 fi
 
 declare -A fsn_of active_of seen
+errors="$(mktemp)"
+trap 'rm -f "$errors"' EXIT
 failed=0
 checked=0
 
@@ -79,12 +85,18 @@ while IFS=$'\t' read -r file kind id code name; do
     continue
   fi
   if [ -z "${fsn_of[$code]+set}" ]; then
-    if json="$(sct lookup "$code" --format json 2>/dev/null)"; then
+    # A concept the release lacks is a finding; any other sct failure means
+    # the check cannot run, and must not be reported as missing codes.
+    if json="$(sct lookup "$code" --format json 2>"$errors")"; then
       fsn_of[$code]="$(jq -r '.fsn // empty' <<<"$json")"
       active_of[$code]="$(jq -r '.active // empty' <<<"$json")"
-    else
+    elif grep -q "Concept $code not found" "$errors"; then
       fsn_of[$code]=""
       active_of[$code]=""
+    else
+      echo "sct could not look up $code, so the check cannot run:" >&2
+      cat "$errors" >&2
+      exit 2
     fi
   fi
   fsn="${fsn_of[$code]}"
