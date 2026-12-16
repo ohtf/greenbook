@@ -39,7 +39,7 @@ fi
 # here is reported on every run instead of failing, and an entry whose code no
 # longer appears in the files fails, so this list cannot go stale.
 declare -A known_exceptions=(
-  [10582301000001108]="inactive Prevenar 13 concept, used by the product map and fixtures; which concept should replace it is an open question in spec/queries.md"
+  [10582301000001108]="inactive Prevenar 13 concept, used by the product map and fixtures; roadmap R24 replaces it (spec/queries.md, question 1)"
 )
 
 # One tab-separated line per antigen or product: file, kind, id, code, name.

@@ -37,6 +37,8 @@ Experimental. Not certified, not deployed, not authorised for clinical use. The 
 
 **H3 has occurred.** On 2026-12-10 the schedule files were compared with the published schedule. `rules/schedule-uk-2026-01-01.toml` does not include the changes that took effect on 1 July 2025 and 1 January 2026, and on 2026-12-12 its HPV series was found to have two doses, although HPV has been one dose since 1 September 2023. There is also no schedule file for 20 September 2016 to 31 December 2025. Until this is corrected, an evaluation is not evidence of a child's vaccination status if any of that child's doses fell due in that period or since 1 July 2025. The comparison is recorded in [the schedule changelog](docs/green-book/how-the-schedule-has-changed.md), and the corrections are listed in the [roadmap](spec/roadmap.md).
 
+**H2 is likely for any real record.** On 2026-12-16 the vaccine codes in NHS England's sandbox records were compared with the product map. Real records code the actual product, such as a particular manufacturer's pre-filled syringe. The map lists brands and matches codes exactly, so those doses would be reported as unknown products and the child as behind for age. Until products are matched through the SNOMED CT hierarchy ([roadmap](spec/roadmap.md) R24), an evaluation of a real record is not evidence of a child's vaccination status.
+
 ## Medical-device applicability
 
 - Intended purpose: read-only evaluation of a FHIR vaccination history against a computable schedule for research, demonstration, and software-engineering purposes. Not intended for diagnosis, prevention, monitoring, treatment, or alleviation of disease in a clinical workflow.
