@@ -501,7 +501,7 @@ notes = "Td/IPV - used for teenage booster."
 
 Sources of FHIR vaccination records compatible with this format:
 
-- NHS Digital Immunisation FHIR API ([`NHSDigital/immunisation-fhir-api`](https://github.com/NHSDigital/immunisation-fhir-api))
+- NHS Digital Immunisation FHIR API ([`NHSDigital/immunisation-fhir-api`](https://github.com/uk-gov-mirror/nhsdigital.immunisation-fhir-api), now private; the link goes to the uk-gov-mirror copy)
 - NIMS (National Immunisation Management System) exports
 - GP system exports (EMIS, SystmOne) via [GP Connect](https://digital.nhs.uk/services/gp-connect)
 
