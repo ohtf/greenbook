@@ -14,5 +14,7 @@
   {"id": "sex-unknown-hpv", "fixture": "sex-unknown-hpv.json", "schedule": "conformance/rules/schedule-test-sex.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2025-06-01"},
   {"id": "male-born-before-hpv-cohort", "fixture": "male-born-before-hpv-cohort.json", "schedule": "conformance/rules/schedule-test-sex.toml", "products": "conformance/rules/product-map-test.toml", "evaluated_at": "2020-01-01"},
   {"id": "one-year-doses-before-first-birthday", "fixture": "one-year-doses-before-first-birthday.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2026-04-29"},
-  {"id": "hpv-cervarix-product-pack-and-generic", "fixture": "hpv-cervarix-product-pack-and-generic.json", "schedule": "rules/schedule-uk-2010-12-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2012-01-01"}
+  {"id": "hpv-cervarix-product-pack-and-generic", "fixture": "hpv-cervarix-product-pack-and-generic.json", "schedule": "rules/schedule-uk-2010-12-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2012-01-01"},
+  {"id": "current-schedule-18-month-old", "fixture": "current-schedule-18-month-old.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2026-11-20"},
+  {"id": "mmrv-transition-born-late-2024", "fixture": "mmrv-transition-born-late-2024.json", "schedule": "rules/schedule-uk-2026-01-01.toml", "products": "rules/product-map-uk-snomed-dm-2006-11-01.toml", "evaluated_at": "2026-06-01"}
 ]

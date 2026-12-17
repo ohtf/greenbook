@@ -57,19 +57,6 @@
       "notes": []
     },
     {
-      "series_id": "hib-menc-booster",
-      "display_name": "Hib/MenC booster",
-      "status": "none",
-      "eligible": true,
-      "eligibility_uncertain": false,
-      "doses_expected": 1,
-      "doses_due": 1,
-      "doses_valid": 0,
-      "up_to_date_for_age": false,
-      "doses_recorded": [],
-      "notes": []
-    },
-    {
       "series_id": "mmr-primary",
       "display_name": "MMR (first dose)",
       "status": "complete",
@@ -109,12 +96,38 @@
       "notes": []
     },
     {
+      "series_id": "varicella",
+      "display_name": "Varicella (chickenpox)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "dtap-ipv-preschool-booster",
+      "display_name": "4-in-1 pre-school booster",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
       "series_id": "hpv-primary",
       "display_name": "HPV",
       "status": "none",
       "eligible": true,
       "eligibility_uncertain": false,
-      "doses_expected": 2,
+      "doses_expected": 1,
       "doses_due": 0,
       "doses_valid": 0,
       "up_to_date_for_age": true,
@@ -122,8 +135,21 @@
       "notes": []
     },
     {
-      "series_id": "tdap-ipv-booster",
-      "display_name": "Td/IPV booster (3-in-1 teenage booster)",
+      "series_id": "td-ipv-booster",
+      "display_name": "3-in-1 teenage booster (Td/IPV)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 0,
+      "doses_valid": 0,
+      "up_to_date_for_age": true,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "menacwy-teenage",
+      "display_name": "MenACWY",
       "status": "none",
       "eligible": true,
       "eligibility_uncertain": false,

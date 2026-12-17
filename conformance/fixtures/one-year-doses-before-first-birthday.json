@@ -1,5 +1,5 @@
 {
-  "comment": "The toddler from behind-for-age-toddler, born 2024-10-29, with all four one-year doses (MMR, the second pneumococcal dose, the third MenB dose and Hib/MenC) given on 2025-10-24, five days before the first birthday. Green Book chapter 11 gives these doses on or after the first birthday, and says an MMR dose given before one year should be discounted. Whether the engine counts them depends on each dose's earliest_age in the schedule file; see roadmap R2. The ages at dose also check that months are counted from the date of birth, across February.",
+  "comment": "The toddler from behind-for-age-toddler, born 2024-10-29, with four doses given on 2025-10-24, five days before the first birthday: MMR, the second pneumococcal dose, the third MenB dose and Hib/MenC. Hib/MenC was withdrawn for children born on or after 1 July 2024, so against the 2026 schedule that dose is unmatched. Green Book chapter 11 gives these doses on or after the first birthday, and says an MMR dose given before one year should be discounted. Whether the engine counts them depends on each dose's earliest_age in the schedule file; see roadmap R2. The ages at dose also check that months are counted from the date of birth, across February.",
   "resourceType": "Bundle",
   "type": "collection",
   "entry": [
@@ -147,7 +147,7 @@
         "patient": {
           "reference": "Patient/early-one-year-doses"
         },
-        "occurrenceDateTime": "2025-01-21",
+        "occurrenceDateTime": "2025-02-18",
         "protocolApplied": [
           {
             "doseNumberPositiveInt": 1
@@ -195,7 +195,7 @@
         "patient": {
           "reference": "Patient/early-one-year-doses"
         },
-        "occurrenceDateTime": "2025-02-18",
+        "occurrenceDateTime": "2025-01-21",
         "protocolApplied": [
           {
             "doseNumberPositiveInt": 2

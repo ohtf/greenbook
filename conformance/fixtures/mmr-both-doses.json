@@ -1,5 +1,5 @@
 {
-  "comment": "Both MMR doses given on time. MMR is one product class serving two series (first dose at 12 months, second at 3y4m). This fixture proves the class-as-one-programme allocation: dose 1 fills mmr-primary, dose 2 fills mmr-second, each Complete, with no spurious 'extra dose' or 'too early' flags. Each carries a VaccinationProcedure procedure code that agrees with date order. Evaluate at 2026-04-29 (age ~3y6m).",
+  "comment": "Both MMR doses given on time, the second on 2026-02-28, the day the child turns 3 years 4 months. MMR is one product class serving two series (first dose at 12 months, second at 3y4m). This fixture proves the class-as-one-programme allocation: dose 1 fills mmr-primary, dose 2 fills mmr-second, each Complete, with no spurious 'extra dose' or 'too early' flags. Each carries a VaccinationProcedure procedure code that agrees with date order. Born 2022-10-29, the child is in the cohort offered MMRV at 3y4m from 1 January 2026, so the varicella dose is due and missing because MMR was given instead. Evaluate at 2026-04-29 (age ~3y6m).",
   "resourceType": "Bundle",
   "type": "collection",
   "entry": [
@@ -28,7 +28,7 @@
         }],
         "vaccineCode": { "coding": [{ "system": "http://snomed.info/sct", "code": "9312401000001102", "display": "Priorix vaccine (product)" }] },
         "patient": { "reference": "Patient/preschooler" },
-        "occurrenceDateTime": "2026-02-15",
+        "occurrenceDateTime": "2026-02-28",
         "protocolApplied": [{ "doseNumberPositiveInt": 2 }]
       }
     }

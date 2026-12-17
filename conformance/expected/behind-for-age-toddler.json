@@ -7,13 +7,13 @@
     {
       "series_id": "6in1-primary",
       "display_name": "6-in-1",
-      "status": "complete",
+      "status": "partial",
       "eligible": true,
       "eligibility_uncertain": false,
-      "doses_expected": 3,
-      "doses_due": 3,
+      "doses_expected": 4,
+      "doses_due": 4,
       "doses_valid": 3,
-      "up_to_date_for_age": true,
+      "up_to_date_for_age": false,
       "doses_recorded": [
         {
           "date": "2024-12-24",
@@ -104,8 +104,8 @@
           "flags": []
         },
         {
-          "date": "2025-02-18",
-          "age_at_dose": "3mo 2w 6d",
+          "date": "2025-01-21",
+          "age_at_dose": "2mo 3w 2d",
           "vaccine_code": "23584211000001109",
           "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 2,
@@ -128,8 +128,8 @@
       "up_to_date_for_age": false,
       "doses_recorded": [
         {
-          "date": "2025-01-21",
-          "age_at_dose": "2mo 3w 2d",
+          "date": "2025-02-18",
+          "age_at_dose": "3mo 2w 6d",
           "vaccine_code": "16649411000001104",
           "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
           "assigned_dose_number": 1,
@@ -138,19 +138,6 @@
           "flags": []
         }
       ],
-      "notes": []
-    },
-    {
-      "series_id": "hib-menc-booster",
-      "display_name": "Hib/MenC booster",
-      "status": "none",
-      "eligible": true,
-      "eligibility_uncertain": false,
-      "doses_expected": 1,
-      "doses_due": 1,
-      "doses_valid": 0,
-      "up_to_date_for_age": false,
-      "doses_recorded": [],
       "notes": []
     },
     {
@@ -173,6 +160,32 @@
       "eligible": true,
       "eligibility_uncertain": false,
       "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "varicella",
+      "display_name": "Varicella (chickenpox)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 2,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "dtap-ipv-preschool-booster",
+      "display_name": "4-in-1 pre-school booster",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
       "doses_due": 0,
       "doses_valid": 0,
       "up_to_date_for_age": true,
@@ -185,7 +198,7 @@
       "status": "none",
       "eligible": true,
       "eligibility_uncertain": false,
-      "doses_expected": 2,
+      "doses_expected": 1,
       "doses_due": 0,
       "doses_valid": 0,
       "up_to_date_for_age": true,
@@ -193,8 +206,21 @@
       "notes": []
     },
     {
-      "series_id": "tdap-ipv-booster",
-      "display_name": "Td/IPV booster (3-in-1 teenage booster)",
+      "series_id": "td-ipv-booster",
+      "display_name": "3-in-1 teenage booster (Td/IPV)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 0,
+      "doses_valid": 0,
+      "up_to_date_for_age": true,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "menacwy-teenage",
+      "display_name": "MenACWY",
       "status": "none",
       "eligible": true,
       "eligibility_uncertain": false,

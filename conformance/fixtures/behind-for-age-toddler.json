@@ -1,5 +1,5 @@
 {
-  "comment": "An 18-month-old who had the primary infant doses but missed every 12-month appointment: Hib/MenC booster, MMR dose 1, MenB dose 3, PCV dose 2. Demonstrates the BEHIND_FOR_AGE headline and the per-series gap breakdown. Evaluate at 2026-04-29 (age ~18 months).",
+  "comment": "A toddler born 2024-10-29 who had the infant doses but missed the one-year appointment (PCV dose 2, MenB dose 3, MMR dose 1), evaluated on 2026-04-29, the day they turn 18 months, so the 18-month doses (a fourth 6-in-1, the second MMR and the first varicella dose) are due too. Born after 1 July 2024, so Hib/MenC does not apply. Demonstrates the BEHIND_FOR_AGE headline and the per-series gap breakdown.",
   "resourceType": "Bundle",
   "type": "collection",
   "entry": [
@@ -67,7 +67,7 @@
         "status": "completed",
         "vaccineCode": { "coding": [{ "system": "http://snomed.info/sct", "code": "16649411000001104", "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)" }] },
         "patient": { "reference": "Patient/toddler-1" },
-        "occurrenceDateTime": "2025-01-21",
+        "occurrenceDateTime": "2025-02-18",
         "protocolApplied": [{ "doseNumberPositiveInt": 1 }]
       }
     },
@@ -87,7 +87,7 @@
         "status": "completed",
         "vaccineCode": { "coding": [{ "system": "http://snomed.info/sct", "code": "23584211000001109", "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)" }] },
         "patient": { "reference": "Patient/toddler-1" },
-        "occurrenceDateTime": "2025-02-18",
+        "occurrenceDateTime": "2025-01-21",
         "protocolApplied": [{ "doseNumberPositiveInt": 2 }]
       }
     }

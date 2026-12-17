@@ -56,31 +56,30 @@ const LABELS = {
   'dose-number-mismatch': 'Mis-keyed dose number',
   'dose-dated-before-birth': 'Dose dated before birth',
   'one-year-doses-before-first-birthday': 'One-year doses five days early',
+  'current-schedule-18-month-old': 'On-schedule 18-month-old',
+  'mmrv-transition-born-late-2024': 'MMR then MMRV, born late 2024',
 };
 
-// All presets are evaluated at this date so the demo is deterministic (it is the
-// date the fixtures and the walkthrough are written around).
-const EVALUATED_AT = '2026-04-29';
-
-// Presets are the conformance cases evaluated against the demo's schedule. Cases
-// that use synthetic test rules (conformance/rules/) are left out.
+// Presets are the conformance cases evaluated against the demo's schedule, each
+// at its case's own evaluation date, so the demo shows exactly what the
+// conformance suite checks. Cases that use synthetic test rules
+// (conformance/rules/) are left out.
 function buildFixtures() {
   const cases = JSON.parse(readFileSync(join(repo, 'conformance', 'cases.json'), 'utf8'));
-  const files = cases
+  return cases
     .filter((c) => join(repo, c.schedule) === SCHEDULE)
-    .map((c) => c.fixture)
-    .sort();
-  return files.map((file) => {
-    const id = basename(file, '.json');
-    const bundle = JSON.parse(readFileSync(join(FIXTURES_DIR, file), 'utf8'));
-    return {
-      id,
-      label: LABELS[id] || id.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      description: bundle.comment || null,
-      evaluatedAt: EVALUATED_AT,
-      record: gb.parseFhirBundle(bundle),
-    };
-  });
+    .sort((a, b) => a.fixture.localeCompare(b.fixture))
+    .map((c) => {
+      const id = basename(c.fixture, '.json');
+      const bundle = JSON.parse(readFileSync(join(FIXTURES_DIR, c.fixture), 'utf8'));
+      return {
+        id,
+        label: LABELS[id] || id.replace(/-/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()),
+        description: bundle.comment || null,
+        evaluatedAt: c.evaluated_at,
+        record: gb.parseFhirBundle(bundle),
+      };
+    });
 }
 
 const schedule = tomlToObject(SCHEDULE);

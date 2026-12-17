@@ -1,0 +1,262 @@
+{
+  "comment": "A child born 2025-05-15 who has had every dose of the schedule from 1 July 2025 and 1 January 2026 on time, evaluated on 2026-11-20 at 18 months. Infant doses at 8, 12 and 16 weeks (MenB dose 2 at 12 weeks, PCV dose 1 at 16 weeks); PCV, MenB and MMRV (ProQuad) at one year; a fourth 6-in-1 dose (Vaxelis) and MMRV (Priorix Tetra) at 18 months. Each MMRV dose counts towards MMR and towards varicella. Expect up to date for age, with every series due so far complete.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "current-18-month",
+        "birthDate": "2025-05-15",
+        "gender": "female"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "34765811000001105",
+              "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-07-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "23584211000001109",
+              "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-07-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "34609911000001106",
+              "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-07-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "34765811000001105",
+              "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-08-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "23584211000001109",
+              "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-08-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "34609911000001106",
+              "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-08-07"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "34765811000001105",
+              "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-09-04"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "16649411000001104",
+              "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2025-09-04"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "16649411000001104",
+              "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2026-05-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "23584211000001109",
+              "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2026-05-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "45480711000001107",
+              "display": "ProQuad vaccine powder and solvent for suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2026-05-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "39367111000001105",
+              "display": "Vaxelis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2026-11-15"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "45525711000001102",
+              "display": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/current-18-month"
+        },
+        "occurrenceDateTime": "2026-11-15"
+      }
+    }
+  ]
+}

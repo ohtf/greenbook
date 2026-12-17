@@ -147,7 +147,7 @@
         "patient": {
           "reference": "Patient/dose-before-birth"
         },
-        "occurrenceDateTime": "2026-01-21",
+        "occurrenceDateTime": "2026-02-18",
         "protocolApplied": [
           {
             "doseNumberPositiveInt": 1
@@ -195,7 +195,7 @@
         "patient": {
           "reference": "Patient/dose-before-birth"
         },
-        "occurrenceDateTime": "2026-02-18",
+        "occurrenceDateTime": "2026-01-21",
         "protocolApplied": [
           {
             "doseNumberPositiveInt": 2

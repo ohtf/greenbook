@@ -143,3 +143,39 @@ generic_products = [
   "9896511000001102", # Diphtheria + Poliomyelitis + Tetanus vaccine (product)
 ]
 codelist = "codelists/uk-snomed-dm-td-ipv.codelist"
+
+[[product]]
+id = "mmrv"
+display = "MMRV vaccine"
+product_class = "MMRV"
+antigens = ["measles", "mumps", "rubella", "varicella"]
+generic_products = [
+  "45480911000001109", # Measles + Mumps + Rubella + Varicella vaccine (product)
+]
+codelist = "codelists/uk-snomed-dm-mmrv.codelist"
+notes = "Routine from 1 January 2026 (ProQuad, Priorix Tetra). A schedule counts it towards MMR and towards varicella by listing class MMRV in both programmes' accepts."
+
+[[product]]
+id = "varicella"
+display = "Varicella (chickenpox) vaccine"
+product_class = "Varicella"
+antigens = ["varicella"]
+generic_products = [
+  "9895611000001108", # Varicella vaccine (product)
+]
+codelist = "codelists/uk-snomed-dm-varicella.codelist"
+notes = "Single-antigen varicella vaccines (Varilrix, Varivax). Not used in the routine programme, but the MMRV letter of 31 October 2025 counts prior varicella-containing vaccines. The VTM covers no shingles vaccine."
+
+[[product]]
+id = "menacwy"
+display = "MenACWY conjugate vaccine"
+product_class = "MenACWY"
+antigens = ["meningococcal-a", "meningococcal-c", "meningococcal-w", "meningococcal-y"]
+generic_products = [
+  "17192211000001101", # Meningococcal oligosaccharide A, C, W135 and Y conjugate vaccine powder and solvent for solution for injection 0.5ml vials (product)
+  "20556211000001108", # Meningococcal polysaccharide A, C, W135 and Y conjugate vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (product)
+  "40039411000001101", # Meningococcal polysaccharide A, C, W135 and Y conjugate vaccine solution for injection 0.5ml vials (product)
+  "46256611000001107", # Meningococcal oligosaccharide A, C, W135 and Y conjugate vaccine solution for injection 0.5ml vials (product)
+]
+codelist = "codelists/uk-snomed-dm-menacwy.codelist"
+notes = "Listed by VMP, not by the VTM Meningococcal groups A + C + W135 + Y vaccine, because that VTM also covers ACWY Vax, a plain polysaccharide vaccine used for travel, under VMP 3559311000001108. The teenage programme uses the conjugate vaccines (Menveo, Nimenrix, MenQuadfi)."

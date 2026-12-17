@@ -7,7 +7,7 @@ Every command runs from the root of the repository and uses the Rust command-lin
 | Fixture | What it shows |
 |---------|---------------|
 | `six-month-fully-vaccinated` | A baby who has had every dose so far: up to date for age, not yet fully vaccinated |
-| `behind-for-age-toddler` | Infant doses given, one-year appointment missed: behind for age |
+| `behind-for-age-toddler` | Infant doses given, one-year and 18-month appointments missed: behind for age |
 | `out-of-schedule-doses` | Doses given too early and too late: recorded, not counted |
 | `unmatched-doses` | A 5-in-1 dose and an unknown product code: listed, not dropped |
 | `mmr-both-doses` | Two MMR series sharing their doses by date |
@@ -15,6 +15,8 @@ Every command runs from the root of the repository and uses the Rust command-lin
 | `dose-number-mismatch` | A wrong recorded dose number: date order wins, and the mismatch is flagged |
 | `dose-dated-before-birth` | A dose keyed with the wrong year, before the child was born: outside the schedule, with a note to check the record |
 | `one-year-doses-before-first-birthday` | The one-year doses given five days before the first birthday |
+| `current-schedule-18-month-old` | Every dose of the 2025 and 2026 schedule on time, including MMRV at one year and 18 months: up to date |
+| `mmrv-transition-born-late-2024` | A child born in late 2024 with MMR at one year and MMRV at 18 months: MMR complete, one of two varicella doses |
 | `hpv-cervarix-product-pack-and-generic` | One vaccine coded three ways, as actual product, pack and generic product: all three count |
 | `historical-pediacel-2006` | A 5-in-1 dose from 2007, checked against the 2006 schedule it was given under |
 | `mmrv-counts-in-two-programmes` | One MMRV dose counting towards MMR and towards varicella (synthetic rules) |
@@ -38,7 +40,7 @@ Fully vaccinated:  no (strict: every eligible series complete)
 
 By series:
 ---------
-  [COMPLETE   ] 6-in-1 (3/3 due, 3 total) - up to date
+  [PARTIAL    ] 6-in-1 (3/3 due, 4 total) - up to date
       - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
       - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
       - ok              2026-02-18  dose 3  (3mo 2w 6d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
@@ -48,7 +50,7 @@ By series:
   [PARTIAL    ] MenB (2/2 due, 3 total) - up to date
 ```
 
-The doses are recorded as real records code them: the actual product a manufacturer makes, here Infanrix Hexa and Rotarix. The [product map](concepts/domain-model.md#matching-the-codes-in-real-records) matches such codes, and packs, brands and generic products too, through codelists generated from SNOMED CT. Read the counts as valid doses out of those due, then the series total. MenB is `PARTIAL`, with 2 of 3 doses, but still up to date: its third dose is not due until 12 months, so it is not held against a 6-month-old. The Hib/MenC and Td/IPV boosters show no doses and no false flags, because a dose counts only towards a series that accepts its [product class](concepts/conformance-vs-coverage.md). A 6-in-1 dose is never pulled into a booster series because of shared antigens.
+The doses are recorded as real records code them: the actual product a manufacturer makes, here Infanrix Hexa and Rotarix. The [product map](concepts/domain-model.md#matching-the-codes-in-real-records) matches such codes, and packs, brands and generic products too, through codelists generated from SNOMED CT. Read the counts as valid doses out of those due, then the series total. The 6-in-1 and MenB are `PARTIAL` but still up to date: the fourth 6-in-1 dose is due at 18 months and the third MenB dose at one year, so neither is held against a 6-month-old. The Hib/MenC and Td/IPV boosters show no doses and no false flags, because a dose counts only towards a series that accepts its [product class](concepts/conformance-vs-coverage.md). A 6-in-1 dose is never pulled into a booster series because of shared antigens.
 
 ## Behind for age
 
@@ -60,13 +62,15 @@ A toddler with the same infant doses who missed the one-year appointment:
 
 ```text
 Up-to-date status: BEHIND_FOR_AGE
+  [PARTIAL    ] 6-in-1 (3/4 due, 4 total) - BEHIND
   [PARTIAL    ] MenB (2/3 due, 3 total) - BEHIND
   [PARTIAL    ] PCV (pneumococcal) (1/2 due, 2 total) - BEHIND
-  [NONE       ] Hib/MenC booster (0/1 due, 1 total) - BEHIND
   [NONE       ] MMR (first dose) (0/1 due, 1 total) - BEHIND
+  [NONE       ] MMR (second dose) (0/1 due, 1 total) - BEHIND
+  [NONE       ] Varicella (chickenpox) (0/1 due, 2 total) - BEHIND
 ```
 
-The infant series are still complete, but four doses due at one year are missing, so the headline turns to `BEHIND_FOR_AGE`. The series marked `BEHIND` are the list of doses to catch up.
+The toddler had the infant doses but missed the one-year appointment, and is checked on the day they turn 18 months, so the 18-month doses are due as well. The headline turns to `BEHIND_FOR_AGE`, and the series marked `BEHIND` are the list of doses to catch up. Born after 1 July 2024, the toddler has no Hib/MenC dose to miss, and has a fourth 6-in-1 dose and the second MMR dose at 18 months instead.
 
 ## Outside the standard schedule
 
@@ -108,7 +112,8 @@ Schedule versions:
 2006-11-01  effective_to=2010-12-01  rules/schedule-uk-2006-11-01.toml  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
 2010-12-01  effective_to=2013-05-07  rules/schedule-uk-2010-12-01.toml  Green Book Chapter 11, December 2010, Table 11.1
 2014-09-01  effective_to=2016-09-20  rules/schedule-uk-2014-09-01.toml  Green Book Chapter 11, April 2014, Table 11.1
-2026-01-01  effective_to=open  rules/schedule-uk-2026-01-01.toml  Green Book Chapter 11, updated 30 March 2026
+2025-07-01  effective_to=2026-01-01  rules/schedule-uk-2025-07-01.toml  Green Book chapter 11, 28 May 2025 (published 3 June 2025), Table 11.1
+2026-01-01  effective_to=open  rules/schedule-uk-2026-01-01.toml  Green Book chapter 11, 30 March 2026, Table 1
 
 Product map versions (snomed-uk-dm):
 2006-11-01  effective_to=open  rules/product-map-uk-snomed-dm-2006-11-01.toml

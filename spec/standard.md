@@ -52,6 +52,8 @@ The jurisdiction code is `UK`. ISO 3166-1 alpha-2 assigns the United Kingdom the
 
 ### Full annotated example
 
+The values illustrate the format and are not kept up to date with the schedule; the schedule files themselves are in `rules/`.
+
 ```toml
 # =============================================================================
 # NHS Routine Childhood Immunisation Schedule

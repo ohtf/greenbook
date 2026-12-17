@@ -38,9 +38,10 @@ fn six_month_old_on_schedule_evaluates_correctly() {
             .status
     };
 
+    // Three of four 6-in-1 doses: the fourth is not due until 18 months.
     assert_eq!(
         series_status("6in1-primary"),
-        SeriesCompletionStatus::Complete
+        SeriesCompletionStatus::Partial
     );
     assert_eq!(
         series_status("rotavirus-primary"),
@@ -56,17 +57,19 @@ fn six_month_old_on_schedule_evaluates_correctly() {
         SeriesCompletionStatus::Partial
     );
 
-    assert_eq!(
-        series_status("hib-menc-booster"),
-        SeriesCompletionStatus::None
-    );
     assert_eq!(series_status("mmr-primary"), SeriesCompletionStatus::None);
     assert_eq!(series_status("mmr-second"), SeriesCompletionStatus::None);
+    assert_eq!(series_status("varicella"), SeriesCompletionStatus::None);
     assert_eq!(series_status("hpv-primary"), SeriesCompletionStatus::None);
     assert_eq!(
-        series_status("tdap-ipv-booster"),
+        series_status("td-ipv-booster"),
         SeriesCompletionStatus::None
     );
+    // Hib/MenC at one year was withdrawn for children born from 1 July 2024.
+    assert!(status
+        .by_series
+        .iter()
+        .all(|s| s.series_id != "hib-menc-booster"));
 
     // Headline status: the infant has every dose due so far, so they are
     // up-to-date for age - even though later doses (MMR, HPV, ...) are not given.
@@ -74,7 +77,8 @@ fn six_month_old_on_schedule_evaluates_correctly() {
     // But not "fully vaccinated" in the strict sense: not every series complete.
     assert!(!status.fully_vaccinated);
 
-    // Every recorded dose for the 6-in-1 series should be within the schedule.
+    // Every recorded dose for the 6-in-1 series should be within the schedule,
+    // and the series is up to date although partial.
     let six_in_one = status
         .by_series
         .iter()
@@ -82,6 +86,8 @@ fn six_month_old_on_schedule_evaluates_correctly() {
         .unwrap();
     assert_eq!(six_in_one.doses_recorded.len(), 3);
     assert!(six_in_one.doses_recorded.iter().all(|d| d.within_schedule));
+    assert_eq!(six_in_one.doses_due, 3);
+    assert!(six_in_one.up_to_date_for_age);
 
     // Not-yet-due series are up-to-date for age (nothing due means no gap).
     let hpv = status
@@ -109,7 +115,7 @@ fn evaluate_fixture(fixture: &str, evaluated_at: NaiveDate) -> greenbook::Vaccin
 }
 
 #[test]
-fn toddler_missing_twelve_month_doses_is_behind_for_age() {
+fn toddler_missing_one_year_and_eighteen_month_doses_is_behind_for_age() {
     let status = evaluate_fixture(
         "behind-for-age-toddler.json",
         NaiveDate::from_ymd_opt(2026, 4, 29).unwrap(),
@@ -118,12 +124,20 @@ fn toddler_missing_twelve_month_doses_is_behind_for_age() {
     // Doses that are due but missing make the patient behind, not "partial".
     assert_eq!(status.status, OverallStatus::BehindForAge);
 
-    // The 12-month doses are due by 18 months but were not given.
+    // The one-year doses were not given.
     let series = |id: &str| status.by_series.iter().find(|s| s.series_id == id).unwrap();
-    assert!(!series("hib-menc-booster").up_to_date_for_age);
     assert!(!series("mmr-primary").up_to_date_for_age);
-    // The primary infant course was completed on time.
-    assert!(series("6in1-primary").up_to_date_for_age);
+    assert!(!series("pcv-primary").up_to_date_for_age);
+    assert!(!series("menb-primary").up_to_date_for_age);
+    // Evaluated on the day they turn 18 months, so the 18-month doses are due
+    // too: the fourth 6-in-1 dose, the second MMR and the first varicella.
+    assert_eq!(series("6in1-primary").doses_valid, 3);
+    assert_eq!(series("6in1-primary").doses_due, 4);
+    assert!(!series("6in1-primary").up_to_date_for_age);
+    assert!(!series("mmr-second").up_to_date_for_age);
+    assert!(!series("varicella").up_to_date_for_age);
+    // The rotavirus course was completed on time.
+    assert!(series("rotavirus-primary").up_to_date_for_age);
 }
 
 #[test]

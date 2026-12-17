@@ -1,0 +1,53 @@
+{
+  "comment": "A child born 2024-09-01, in the cohort born from 1 July to 31 December 2024, with MMR (Priorix) at one year on 2025-09-01 and MMRV (Priorix Tetra) at 18 months on 2026-03-01, evaluated on 2026-06-01. Only those two doses are recorded. Expect the MMR series complete, and one of the cohort's two varicella doses given, the second not due until 3 years 4 months, so varicella is up to date. The headline is behind for age because the infant doses are not recorded.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "mmrv-late-2024",
+        "birthDate": "2024-09-01",
+        "gender": "male"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "4621611000001106",
+              "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/mmrv-late-2024"
+        },
+        "occurrenceDateTime": "2025-09-01"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "45525711000001102",
+              "display": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/mmrv-late-2024"
+        },
+        "occurrenceDateTime": "2026-03-01"
+      }
+    }
+  ]
+}

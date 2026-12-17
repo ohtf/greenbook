@@ -12,14 +12,15 @@ window.GREENBOOK = {
     },
     "schedule": {
       "valid_from": "2026-01-01",
-      "source_document": "Green Book Chapter 11, updated 30 March 2026",
-      "source_url": "https://assets.publishing.service.gov.uk/media/69cbb5ef8017673ffec0f313/Green-book-chapter-11-immunisation-schedules_30_03_26.pdf"
+      "source_document": "Green Book chapter 11, 30 March 2026, Table 1",
+      "source_url": "https://assets.publishing.service.gov.uk/media/69cbb5ef8017673ffec0f313/Green-book-chapter-11-immunisation-schedules_30_03_26.pdf",
+      "change_summary": "MMRV replaces MMR, and varicella (chickenpox) vaccination begins: two doses for\nchildren born on or after 1 January 2025 (at one year and 18 months), two for\nthose born from 1 July to 31 December 2024 (at 18 months and 3 years 4 months),\nand one at 3 years 4 months for those born from 1 September 2022 to 30 June\n2024. Hib/MenC no longer appears: every child it applied to is past one year.\n"
     },
     "series": [
       {
         "id": "6in1-primary",
         "display_name": "6-in-1",
-        "description": "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio, Hib (Haemophilus influenzae type b) and hepatitis B.",
+        "description": "Immunisation against diphtheria, tetanus, pertussis (whooping cough), polio, Hib (Haemophilus influenzae type b) and hepatitis B: three primary doses, and a fourth at 18 months for children born on or after 1 July 2024.",
         "programme": "6-in-1",
         "accepts": [
           "6-in-1"
@@ -52,6 +53,14 @@ window.GREENBOOK = {
             "target_age": "16 weeks",
             "earliest_age": "14 weeks",
             "min_interval_from_previous": "4 weeks"
+          },
+          {
+            "number": 4,
+            "target_age": "18 months",
+            "earliest_age": "18 months",
+            "eligibility": {
+              "born_on_or_after": "2024-07-01"
+            }
           }
         ]
       },
@@ -107,8 +116,8 @@ window.GREENBOOK = {
           },
           {
             "number": 2,
-            "target_age": "16 weeks",
-            "earliest_age": "14 weeks",
+            "target_age": "12 weeks",
+            "earliest_age": "10 weeks",
             "min_interval_from_previous": "4 weeks"
           },
           {
@@ -136,8 +145,8 @@ window.GREENBOOK = {
         "dose": [
           {
             "number": 1,
-            "target_age": "12 weeks",
-            "earliest_age": "8 weeks"
+            "target_age": "16 weeks",
+            "earliest_age": "14 weeks"
           },
           {
             "number": 2,
@@ -148,35 +157,13 @@ window.GREENBOOK = {
         ]
       },
       {
-        "id": "hib-menc-booster",
-        "display_name": "Hib/MenC booster",
-        "description": "Booster providing additional protection against Hib and meningococcal group C.",
-        "programme": "hib-menc",
-        "accepts": [
-          "Hib/MenC"
-        ],
-        "antigens": [
-          "hib",
-          "meningococcal-c"
-        ],
-        "eligibility": {
-          "population": "all"
-        },
-        "dose": [
-          {
-            "number": 1,
-            "target_age": "12 months",
-            "earliest_age": "12 months"
-          }
-        ]
-      },
-      {
         "id": "mmr-primary",
         "display_name": "MMR (first dose)",
-        "description": "First dose of measles, mumps and rubella vaccine.",
+        "description": "First dose of measles, mumps and rubella vaccine, as MMR or MMRV.",
         "programme": "mmr",
         "accepts": [
-          "MMR"
+          "MMR",
+          "MMRV"
         ],
         "antigens": [
           "measles",
@@ -197,10 +184,11 @@ window.GREENBOOK = {
       {
         "id": "mmr-second",
         "display_name": "MMR (second dose)",
-        "description": "Second dose of measles, mumps and rubella vaccine.",
+        "description": "Second dose of measles, mumps and rubella vaccine: at 18 months for children born on or after 1 July 2024, at 3 years 4 months for those born before.",
         "programme": "mmr",
         "accepts": [
-          "MMR"
+          "MMR",
+          "MMRV"
         ],
         "antigens": [
           "measles",
@@ -213,16 +201,115 @@ window.GREENBOOK = {
         "dose": [
           {
             "number": 2,
+            "target_age": "18 months",
+            "earliest_age": "18 months",
+            "min_interval_from_previous": "1 month",
+            "eligibility": {
+              "born_on_or_after": "2024-07-01"
+            }
+          },
+          {
+            "number": 2,
             "target_age": "3 years 4 months",
-            "earliest_age": "3 years",
-            "min_interval_from_previous": "1 month"
+            "earliest_age": "3 years 4 months",
+            "min_interval_from_previous": "1 month",
+            "eligibility": {
+              "born_before": "2024-07-01"
+            }
+          }
+        ]
+      },
+      {
+        "id": "varicella",
+        "display_name": "Varicella (chickenpox)",
+        "description": "Immunisation against varicella, given as MMRV. The doses depend on the child's date of birth.",
+        "programme": "varicella",
+        "accepts": [
+          "MMRV",
+          "Varicella"
+        ],
+        "antigens": [
+          "varicella"
+        ],
+        "eligibility": {
+          "population": "all",
+          "notes": "A single-antigen varicella vaccine is not part of the programme, but counts: the MMRV letter of 31 October 2025 counts prior varicella-containing vaccines. Children born before 1 September 2022 have no routine varicella dose."
+        },
+        "dose": [
+          {
+            "number": 1,
+            "target_age": "12 months",
+            "earliest_age": "12 months",
+            "eligibility": {
+              "born_on_or_after": "2025-01-01"
+            }
+          },
+          {
+            "number": 2,
+            "target_age": "18 months",
+            "earliest_age": "18 months",
+            "eligibility": {
+              "born_on_or_after": "2025-01-01"
+            }
+          },
+          {
+            "number": 1,
+            "target_age": "18 months",
+            "earliest_age": "18 months",
+            "eligibility": {
+              "born_on_or_after": "2024-07-01",
+              "born_before": "2025-01-01"
+            }
+          },
+          {
+            "number": 2,
+            "target_age": "3 years 4 months",
+            "earliest_age": "3 years 4 months",
+            "eligibility": {
+              "born_on_or_after": "2024-07-01",
+              "born_before": "2025-01-01"
+            }
+          },
+          {
+            "number": 1,
+            "target_age": "3 years 4 months",
+            "earliest_age": "3 years 4 months",
+            "eligibility": {
+              "born_on_or_after": "2022-09-01",
+              "born_before": "2024-07-01"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dtap-ipv-preschool-booster",
+        "display_name": "4-in-1 pre-school booster",
+        "description": "Pre-school booster against diphtheria, tetanus, pertussis and polio.",
+        "programme": "dtap-ipv",
+        "accepts": [
+          "DTaP/IPV"
+        ],
+        "antigens": [
+          "diphtheria",
+          "tetanus",
+          "pertussis",
+          "polio"
+        ],
+        "eligibility": {
+          "population": "all"
+        },
+        "dose": [
+          {
+            "number": 1,
+            "target_age": "3 years 4 months",
+            "earliest_age": "3 years 4 months"
           }
         ]
       },
       {
         "id": "hpv-primary",
         "display_name": "HPV",
-        "description": "Immunisation against human papillomavirus types causing cervical cancer and other HPV-related cancers.",
+        "description": "Immunisation against human papillomavirus types causing cervical cancer and other HPV-related cancers: one dose since 1 September 2023.",
         "programme": "hpv",
         "accepts": [
           "HPV"
@@ -232,7 +319,7 @@ window.GREENBOOK = {
         ],
         "eligibility": {
           "population": "all",
-          "notes": "All females up to 25th birthday. Males born on or after 2006-09-01 up to 25th birthday.",
+          "notes": "Girls, and boys born on or after 1 September 2006, aged 12 to 13 (school year 8). Eligible up to their 25th birthday.",
           "male_born_on_or_after": "2006-09-01"
         },
         "dose": [
@@ -240,18 +327,13 @@ window.GREENBOOK = {
             "number": 1,
             "target_age": "12 years",
             "earliest_age": "11 years 6 months"
-          },
-          {
-            "number": 2,
-            "target_age": "13 years",
-            "min_interval_from_previous": "6 months"
           }
         ]
       },
       {
-        "id": "tdap-ipv-booster",
-        "display_name": "Td/IPV booster (3-in-1 teenage booster)",
-        "description": "Booster against tetanus, diphtheria and polio.",
+        "id": "td-ipv-booster",
+        "display_name": "3-in-1 teenage booster (Td/IPV)",
+        "description": "Teenage booster against tetanus, diphtheria and polio, in school year 9.",
         "programme": "td-ipv",
         "accepts": [
           "Td/IPV"
@@ -268,7 +350,33 @@ window.GREENBOOK = {
           {
             "number": 1,
             "target_age": "14 years",
-            "earliest_age": "13 years 6 months"
+            "earliest_age": "13 years"
+          }
+        ]
+      },
+      {
+        "id": "menacwy-teenage",
+        "display_name": "MenACWY",
+        "description": "Teenage dose against meningococcal groups A, C, W and Y, in school year 9.",
+        "programme": "menacwy",
+        "accepts": [
+          "MenACWY"
+        ],
+        "antigens": [
+          "meningococcal-a",
+          "meningococcal-c",
+          "meningococcal-w",
+          "meningococcal-y"
+        ],
+        "eligibility": {
+          "population": "all",
+          "notes": "Table 11.2 counts a single dose given after the age of 10 years."
+        },
+        "dose": [
+          {
+            "number": 1,
+            "target_age": "14 years",
+            "earliest_age": "13 years"
           }
         ]
       }
@@ -317,6 +425,12 @@ window.GREENBOOK = {
         "snomed_description": "Disease caused by Rotavirus (disorder)"
       },
       {
+        "id": "meningococcal-a",
+        "display_name": "Meningococcal group A",
+        "snomed_concept": "1388519007",
+        "snomed_description": "Meningococcal infectious disease caused by Neisseria meningitidis serogroup A (disorder)"
+      },
+      {
         "id": "meningococcal-b",
         "display_name": "Meningococcal group B",
         "snomed_concept": "1354584007",
@@ -327,6 +441,18 @@ window.GREENBOOK = {
         "display_name": "Meningococcal group C",
         "snomed_concept": "1388517009",
         "snomed_description": "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
+      },
+      {
+        "id": "meningococcal-w",
+        "display_name": "Meningococcal group W",
+        "snomed_concept": "1388518004",
+        "snomed_description": "Meningococcal infectious disease caused by Neisseria meningitidis serogroup W (disorder)"
+      },
+      {
+        "id": "meningococcal-y",
+        "display_name": "Meningococcal group Y",
+        "snomed_concept": "1388520001",
+        "snomed_description": "Meningococcal infectious disease caused by Neisseria meningitidis serogroup Y (disorder)"
       },
       {
         "id": "pneumococcal",
@@ -353,6 +479,12 @@ window.GREENBOOK = {
         "snomed_description": "Rubella (disorder)"
       },
       {
+        "id": "varicella",
+        "display_name": "Varicella (chickenpox)",
+        "snomed_concept": "38907003",
+        "snomed_description": "Varicella (disorder)"
+      },
+      {
         "id": "hpv",
         "display_name": "Human papillomavirus (HPV)",
         "snomed_concept": "240532009",
@@ -369,7 +501,7 @@ window.GREENBOOK = {
     "product": [
       {
         "id": "six-in-one",
-        "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+        "display": "Vaxelis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)",
         "product_class": "6-in-1",
         "antigens": [
           "diphtheria",
@@ -429,7 +561,7 @@ window.GREENBOOK = {
             "term": "Vaxelis"
           }
         ],
-        "code": "34765811000001105"
+        "code": "39367111000001105"
       },
       {
         "id": "five-in-one",
@@ -1177,6 +1309,235 @@ window.GREENBOOK = {
           }
         ],
         "code": "7374311000001101"
+      },
+      {
+        "id": "mmrv",
+        "display": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+        "product_class": "MMRV",
+        "antigens": [
+          "measles",
+          "mumps",
+          "rubella",
+          "varicella"
+        ],
+        "generic_products": [
+          "45480911000001109"
+        ],
+        "codelist": "codelists/uk-snomed-dm-mmrv.codelist",
+        "notes": "Routine from 1 January 2026 (ProQuad, Priorix Tetra). A schedule counts it towards MMR and towards varicella by listing class MMRV in both programmes' accepts.",
+        "members": [
+          {
+            "code": "2038091000001102",
+            "term": "ProQuad"
+          },
+          {
+            "code": "2088991000001108",
+            "term": "Priorix Tetra"
+          },
+          {
+            "code": "45480411000001101",
+            "term": "Measles, Mumps, Rubella and Varicella vaccine (live) powder and solvent for suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "45480711000001107",
+            "term": "ProQuad vaccine powder and solvent for suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)"
+          },
+          {
+            "code": "45480811000001104",
+            "term": "ProQuad vaccine powder and solvent for suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "45480911000001109",
+            "term": "Measles + Mumps + Rubella + Varicella vaccine"
+          },
+          {
+            "code": "45481611000001108",
+            "term": "Measles, Mumps, Rubella and Varicella vaccine (live) powder and solvent for suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "45525611000001106",
+            "term": "Measles, Mumps, Rubella and Varicella vaccine (live) powder and solvent for solution for injection 0.5ml pre-filled syringes 10 pre-filled disposable injection"
+          },
+          {
+            "code": "45525711000001102",
+            "term": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "45525811000001105",
+            "term": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "45531511000001107",
+            "term": "Measles, Mumps, Rubella and Varicella vaccine (live) powder and solvent for solution for injection 0.5ml pre-filled syringes"
+          }
+        ],
+        "code": "45525711000001102"
+      },
+      {
+        "id": "varicella",
+        "display": "Varilrix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
+        "product_class": "Varicella",
+        "antigens": [
+          "varicella"
+        ],
+        "generic_products": [
+          "9895611000001108"
+        ],
+        "codelist": "codelists/uk-snomed-dm-varicella.codelist",
+        "notes": "Single-antigen varicella vaccines (Varilrix, Varivax). Not used in the routine programme, but the MMRV letter of 31 October 2025 counts prior varicella-containing vaccines. The VTM covers no shingles vaccine.",
+        "members": [
+          {
+            "code": "4622811000001101",
+            "term": "Varicella vaccine (live) powder and solvent for solution for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "4622911000001106",
+            "term": "Varilrix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "4623011000001103",
+            "term": "Varilrix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd) 1 vial"
+          },
+          {
+            "code": "4639911000001104",
+            "term": "Varicella vaccine (live) powder and solvent for solution for injection 0.5ml vials"
+          },
+          {
+            "code": "7990711000001108",
+            "term": "Varicella vaccine (live) powder and solvent for suspension for injection 0.5ml vials"
+          },
+          {
+            "code": "7995311000001102",
+            "term": "Varicella vaccine (live) powder and solvent for suspension for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "7995511000001108",
+            "term": "Varivax vaccine powder and solvent for suspension for injection 0.5ml vials (Merck Sharp & Dohme (UK) Ltd)"
+          },
+          {
+            "code": "7995611000001107",
+            "term": "Varivax vaccine powder and solvent for suspension for injection 0.5ml vials (Merck Sharp & Dohme (UK) Ltd) 1 vial"
+          },
+          {
+            "code": "9380301000001109",
+            "term": "Varilrix"
+          },
+          {
+            "code": "9380401000001101",
+            "term": "Varivax"
+          },
+          {
+            "code": "9895611000001108",
+            "term": "Varicella vaccine"
+          }
+        ],
+        "code": "4622911000001106"
+      },
+      {
+        "id": "menacwy",
+        "display": "MenQuadfi vaccine solution for injection 0.5ml vials (Sanofi)",
+        "product_class": "MenACWY",
+        "antigens": [
+          "meningococcal-a",
+          "meningococcal-c",
+          "meningococcal-w",
+          "meningococcal-y"
+        ],
+        "generic_products": [
+          "17192211000001101",
+          "20556211000001108",
+          "40039411000001101",
+          "46256611000001107"
+        ],
+        "codelist": "codelists/uk-snomed-dm-menacwy.codelist",
+        "notes": "Listed by VMP, not by the VTM Meningococcal groups A + C + W135 + Y vaccine, because that VTM also covers ACWY Vax, a plain polysaccharide vaccine used for travel, under VMP 3559311000001108. The teenage programme uses the conjugate vaccines (Menveo, Nimenrix, MenQuadfi).",
+        "members": [
+          {
+            "code": "10544501000001100",
+            "term": "Menveo"
+          },
+          {
+            "code": "11375101000001102",
+            "term": "Nimenrix"
+          },
+          {
+            "code": "154971000001101",
+            "term": "MenQuadfi"
+          },
+          {
+            "code": "17188611000001101",
+            "term": "Meningococcal oligosaccharide A, C, W135 and Y conjugate vaccine powder and solvent for solution for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "17188711000001105",
+            "term": "Menveo vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "17188811000001102",
+            "term": "Menveo vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd) 1 vial"
+          },
+          {
+            "code": "17192211000001101",
+            "term": "Meningococcal oligosaccharide A, C, W135 and Y conjugate vaccine powder and solvent for solution for injection 0.5ml vials"
+          },
+          {
+            "code": "20517711000001107",
+            "term": "Meningococcal polysaccharide A, C, W135 and Y conjugate vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "20517811000001104",
+            "term": "Nimenrix vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+          },
+          {
+            "code": "20517911000001109",
+            "term": "Nimenrix vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (Pfizer Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "20556211000001108",
+            "term": "Meningococcal polysaccharide A, C, W135 and Y conjugate vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "37542611000001104",
+            "term": "Menveo vaccine powder and solvent for solution for injection 0.5ml vials (Mawdsley-Brooks & Company Ltd)"
+          },
+          {
+            "code": "37542711000001108",
+            "term": "Menveo vaccine powder and solvent for solution for injection 0.5ml vials (Mawdsley-Brooks & Company Ltd) 1 vial"
+          },
+          {
+            "code": "39779511000001103",
+            "term": "Meningococcal polysaccharide A, C, W135 and Y conjugate vaccine solution for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "39779611000001104",
+            "term": "MenQuadfi vaccine solution for injection 0.5ml vials (Sanofi)"
+          },
+          {
+            "code": "39779711000001108",
+            "term": "MenQuadfi vaccine solution for injection 0.5ml vials (Sanofi) 1 vial"
+          },
+          {
+            "code": "40039411000001101",
+            "term": "Meningococcal polysaccharide A, C, W135 and Y conjugate vaccine solution for injection 0.5ml vials"
+          },
+          {
+            "code": "46243811000001104",
+            "term": "Meningococcal oligosaccharide A, C, W135 and Y conjugate vaccine solution for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "46244411000001103",
+            "term": "Menveo vaccine solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "46244511000001104",
+            "term": "Menveo vaccine solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd) 1 vial"
+          },
+          {
+            "code": "46256611000001107",
+            "term": "Meningococcal oligosaccharide A, C, W135 and Y conjugate vaccine solution for injection 0.5ml vials"
+          }
+        ],
+        "code": "39779611000001104"
       }
     ]
   },
@@ -1184,7 +1545,7 @@ window.GREENBOOK = {
     {
       "id": "behind-for-age-toddler",
       "label": "Behind-for-age toddler",
-      "description": "An 18-month-old who had the primary infant doses but missed every 12-month appointment: Hib/MenC booster, MMR dose 1, MenB dose 3, PCV dose 2. Demonstrates the BEHIND_FOR_AGE headline and the per-series gap breakdown. Evaluate at 2026-04-29 (age ~18 months).",
+      "description": "A toddler born 2024-10-29 who had the infant doses but missed the one-year appointment (PCV dose 2, MenB dose 3, MMR dose 1), evaluated on 2026-04-29, the day they turn 18 months, so the 18-month doses (a fourth 6-in-1, the second MMR and the first varicella dose) are due too. Born after 1 July 2024, so Hib/MenC does not apply. Demonstrates the BEHIND_FOR_AGE headline and the per-series gap breakdown.",
       "evaluatedAt": "2026-04-29",
       "record": {
         "patientId": "toddler-1",
@@ -1233,6 +1594,14 @@ window.GREENBOOK = {
           },
           {
             "date": "2025-01-21",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-02-18",
             "vaccine_code": "16649411000001104",
             "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
@@ -1246,12 +1615,121 @@ window.GREENBOOK = {
             "dose_number": 3,
             "procedure_code": null,
             "procedure_display": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "current-schedule-18-month-old",
+      "label": "On-schedule 18-month-old",
+      "description": "A child born 2025-05-15 who has had every dose of the schedule from 1 July 2025 and 1 January 2026 on time, evaluated on 2026-11-20 at 18 months. Infant doses at 8, 12 and 16 weeks (MenB dose 2 at 12 weeks, PCV dose 1 at 16 weeks); PCV, MenB and MMRV (ProQuad) at one year; a fourth 6-in-1 dose (Vaxelis) and MMRV (Priorix Tetra) at 18 months. Each MMRV dose counts towards MMR and towards varicella. Expect up to date for age, with every series due so far complete.",
+      "evaluatedAt": "2026-11-20",
+      "record": {
+        "patientId": "current-18-month",
+        "dob": "2025-05-15",
+        "gender": "female",
+        "immunisations": [
+          {
+            "date": "2025-07-10",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
           },
           {
-            "date": "2025-02-18",
+            "date": "2025-07-10",
             "vaccine_code": "23584211000001109",
             "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
-            "dose_number": 2,
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-07-10",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-08-07",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-08-07",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-08-07",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-09-04",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-09-04",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-05-15",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-05-15",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-05-15",
+            "vaccine_code": "45480711000001107",
+            "display": "ProQuad vaccine powder and solvent for suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-11-15",
+            "vaccine_code": "39367111000001105",
+            "display": "Vaxelis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-11-15",
+            "vaccine_code": "45525711000001102",
+            "display": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
             "procedure_code": null,
             "procedure_display": null
           }
@@ -1310,6 +1788,14 @@ window.GREENBOOK = {
           },
           {
             "date": "2026-01-21",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-02-18",
             "vaccine_code": "16649411000001104",
             "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
@@ -1321,14 +1807,6 @@ window.GREENBOOK = {
             "vaccine_code": "34765811000001105",
             "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
-            "procedure_code": null,
-            "procedure_display": null
-          },
-          {
-            "date": "2026-02-18",
-            "vaccine_code": "23584211000001109",
-            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
-            "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           }
@@ -1388,7 +1866,7 @@ window.GREENBOOK = {
     {
       "id": "mmr-both-doses",
       "label": "Both MMR doses",
-      "description": "Both MMR doses given on time. MMR is one product class serving two series (first dose at 12 months, second at 3y4m). This fixture proves the class-as-one-programme allocation: dose 1 fills mmr-primary, dose 2 fills mmr-second, each Complete, with no spurious 'extra dose' or 'too early' flags. Each carries a VaccinationProcedure procedure code that agrees with date order. Evaluate at 2026-04-29 (age ~3y6m).",
+      "description": "Both MMR doses given on time, the second on 2026-02-28, the day the child turns 3 years 4 months. MMR is one product class serving two series (first dose at 12 months, second at 3y4m). This fixture proves the class-as-one-programme allocation: dose 1 fills mmr-primary, dose 2 fills mmr-second, each Complete, with no spurious 'extra dose' or 'too early' flags. Each carries a VaccinationProcedure procedure code that agrees with date order. Born 2022-10-29, the child is in the cohort offered MMRV at 3y4m from 1 January 2026, so the varicella dose is due and missing because MMR was given instead. Evaluate at 2026-04-29 (age ~3y6m).",
       "evaluatedAt": "2026-04-29",
       "record": {
         "patientId": "preschooler",
@@ -1404,7 +1882,7 @@ window.GREENBOOK = {
             "procedure_display": "Administration of first dose of measles, mumps and rubella vaccine (procedure)"
           },
           {
-            "date": "2026-02-15",
+            "date": "2026-02-28",
             "vaccine_code": "9312401000001102",
             "display": "Priorix vaccine (product)",
             "dose_number": 2,
@@ -1415,9 +1893,38 @@ window.GREENBOOK = {
       }
     },
     {
+      "id": "mmrv-transition-born-late-2024",
+      "label": "MMR then MMRV, born late 2024",
+      "description": "A child born 2024-09-01, in the cohort born from 1 July to 31 December 2024, with MMR (Priorix) at one year on 2025-09-01 and MMRV (Priorix Tetra) at 18 months on 2026-03-01, evaluated on 2026-06-01. Only those two doses are recorded. Expect the MMR series complete, and one of the cohort's two varicella doses given, the second not due until 3 years 4 months, so varicella is up to date. The headline is behind for age because the infant doses are not recorded.",
+      "evaluatedAt": "2026-06-01",
+      "record": {
+        "patientId": "mmrv-late-2024",
+        "dob": "2024-09-01",
+        "gender": "male",
+        "immunisations": [
+          {
+            "date": "2025-09-01",
+            "vaccine_code": "4621611000001106",
+            "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-03-01",
+            "vaccine_code": "45525711000001102",
+            "display": "Priorix Tetra vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": null,
+            "procedure_code": null,
+            "procedure_display": null
+          }
+        ]
+      }
+    },
+    {
       "id": "one-year-doses-before-first-birthday",
       "label": "One-year doses five days early",
-      "description": "The toddler from behind-for-age-toddler, born 2024-10-29, with all four one-year doses (MMR, the second pneumococcal dose, the third MenB dose and Hib/MenC) given on 2025-10-24, five days before the first birthday. Green Book chapter 11 gives these doses on or after the first birthday, and says an MMR dose given before one year should be discounted. Whether the engine counts them depends on each dose's earliest_age in the schedule file; see roadmap R2. The ages at dose also check that months are counted from the date of birth, across February.",
+      "description": "The toddler from behind-for-age-toddler, born 2024-10-29, with four doses given on 2025-10-24, five days before the first birthday: MMR, the second pneumococcal dose, the third MenB dose and Hib/MenC. Hib/MenC was withdrawn for children born on or after 1 July 2024, so against the 2026 schedule that dose is unmatched. Green Book chapter 11 gives these doses on or after the first birthday, and says an MMR dose given before one year should be discounted. Whether the engine counts them depends on each dose's earliest_age in the schedule file; see roadmap R2. The ages at dose also check that months are counted from the date of birth, across February.",
       "evaluatedAt": "2026-04-29",
       "record": {
         "patientId": "early-one-year-doses",
@@ -1466,6 +1973,14 @@ window.GREENBOOK = {
           },
           {
             "date": "2025-01-21",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2025-02-18",
             "vaccine_code": "16649411000001104",
             "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
@@ -1477,14 +1992,6 @@ window.GREENBOOK = {
             "vaccine_code": "34765811000001105",
             "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
-            "procedure_code": null,
-            "procedure_display": null
-          },
-          {
-            "date": "2025-02-18",
-            "vaccine_code": "23584211000001109",
-            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
-            "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
@@ -1612,6 +2119,14 @@ window.GREENBOOK = {
           },
           {
             "date": "2026-01-21",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+            "dose_number": 2,
+            "procedure_code": null,
+            "procedure_display": null
+          },
+          {
+            "date": "2026-02-18",
             "vaccine_code": "16649411000001104",
             "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
@@ -1623,14 +2138,6 @@ window.GREENBOOK = {
             "vaccine_code": "34765811000001105",
             "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
-            "procedure_code": null,
-            "procedure_display": null
-          },
-          {
-            "date": "2026-02-18",
-            "vaccine_code": "23584211000001109",
-            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
-            "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           }

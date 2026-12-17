@@ -1,8 +1,25 @@
 # =============================================================================
-# NHS Routine Childhood Immunisation Schedule
+# UK routine childhood immunisation schedule from 1 January 2026
 # =============================================================================
-# Effective from 2026-01-01.
-# Derived from Green Book Chapter 11, updated 30 March 2026.
+# Source: Green Book chapter 11, dated 30 March 2026, Table 1, "the routine
+# immunisation schedule from 1 January 2026".
+#
+# Also used: the UKHSA and NHS England letter "Introduction of a routine
+# varicella (MMRV) vaccination programme for children at one year and at 18
+# months" of 31 October 2025, Table 1, for which birth cohorts have which
+# varicella doses; and the letter of 30 April 2025 for the second MMR dose of
+# children born before 1 July 2024, which Table 1 leaves out because it
+# excludes catch-up. The complete routine immunisation schedule from
+# 1 September 2026 agrees for children; its 2026 changes were to adult
+# programmes only, so there is no separate childhood version for that date.
+#
+# Not modelled: the selective MMRV catch-up for children born from 1 January
+# 2020 to 31 August 2022, offered from 1 November 2026 to 31 March 2028 to
+# children without chickenpox or two varicella doses. It is a campaign, not a
+# routine dose.
+#
+# earliest_age is both the age a dose counts from and the age a child becomes
+# due for it; see the note in schedule-uk-2025-07-01.toml.
 # =============================================================================
 
 [jurisdiction]
@@ -14,15 +31,22 @@ language = "en-GB"
 
 [schedule]
 valid_from = "2026-01-01"
-source_document = "Green Book Chapter 11, updated 30 March 2026"
+source_document = "Green Book chapter 11, 30 March 2026, Table 1"
 source_url = "https://assets.publishing.service.gov.uk/media/69cbb5ef8017673ffec0f313/Green-book-chapter-11-immunisation-schedules_30_03_26.pdf"
+change_summary = """
+MMRV replaces MMR, and varicella (chickenpox) vaccination begins: two doses for
+children born on or after 1 January 2025 (at one year and 18 months), two for
+those born from 1 July to 31 December 2024 (at 18 months and 3 years 4 months),
+and one at 3 years 4 months for those born from 1 September 2022 to 30 June
+2024. Hib/MenC no longer appears: every child it applied to is past one year.
+"""
 
 # ---------- SERIES ----------
 
 [[series]]
 id = "6in1-primary"
 display_name = "6-in-1"
-description = "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio, Hib (Haemophilus influenzae type b) and hepatitis B."
+description = "Immunisation against diphtheria, tetanus, pertussis (whooping cough), polio, Hib (Haemophilus influenzae type b) and hepatitis B: three primary doses, and a fourth at 18 months for children born on or after 1 July 2024."
 programme = "6-in-1"
 accepts = ["6-in-1"]
 antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib", "hepatitis-b"]
@@ -46,6 +70,14 @@ number = 3
 target_age = "16 weeks"
 earliest_age = "14 weeks"
 min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 4
+target_age = "18 months"
+earliest_age = "18 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2024-07-01"
 
 
 [[series]]
@@ -91,8 +123,8 @@ earliest_age = "8 weeks"
 
 [[series.dose]]
 number = 2
-target_age = "16 weeks"
-earliest_age = "14 weeks"
+target_age = "12 weeks"
+earliest_age = "10 weeks"
 min_interval_from_previous = "4 weeks"
 
 [[series.dose]]
@@ -115,8 +147,8 @@ population = "all"
 
 [[series.dose]]
 number = 1
-target_age = "12 weeks"
-earliest_age = "8 weeks"
+target_age = "16 weeks"
+earliest_age = "14 weeks"
 
 [[series.dose]]
 number = 2
@@ -126,28 +158,11 @@ min_interval_from_previous = "8 weeks"
 
 
 [[series]]
-id = "hib-menc-booster"
-display_name = "Hib/MenC booster"
-description = "Booster providing additional protection against Hib and meningococcal group C."
-programme = "hib-menc"
-accepts = ["Hib/MenC"]
-antigens = ["hib", "meningococcal-c"]
-
-[series.eligibility]
-population = "all"
-
-[[series.dose]]
-number = 1
-target_age = "12 months"
-earliest_age = "12 months"
-
-
-[[series]]
 id = "mmr-primary"
 display_name = "MMR (first dose)"
-description = "First dose of measles, mumps and rubella vaccine."
+description = "First dose of measles, mumps and rubella vaccine, as MMR or MMRV."
 programme = "mmr"
-accepts = ["MMR"]
+accepts = ["MMR", "MMRV"]
 antigens = ["measles", "mumps", "rubella"]
 
 [series.eligibility]
@@ -162,9 +177,9 @@ earliest_age = "12 months"
 [[series]]
 id = "mmr-second"
 display_name = "MMR (second dose)"
-description = "Second dose of measles, mumps and rubella vaccine."
+description = "Second dose of measles, mumps and rubella vaccine: at 18 months for children born on or after 1 July 2024, at 3 years 4 months for those born before."
 programme = "mmr"
-accepts = ["MMR"]
+accepts = ["MMR", "MMRV"]
 antigens = ["measles", "mumps", "rubella"]
 
 [series.eligibility]
@@ -172,22 +187,107 @@ population = "all"
 
 [[series.dose]]
 number = 2
-target_age = "3 years 4 months"
-earliest_age = "3 years"
+target_age = "18 months"
+earliest_age = "18 months"
 min_interval_from_previous = "1 month"
+
+[series.dose.eligibility]
+born_on_or_after = "2024-07-01"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+min_interval_from_previous = "1 month"
+
+[series.dose.eligibility]
+born_before = "2024-07-01"
+
+
+[[series]]
+id = "varicella"
+display_name = "Varicella (chickenpox)"
+description = "Immunisation against varicella, given as MMRV. The doses depend on the child's date of birth."
+programme = "varicella"
+accepts = ["MMRV", "Varicella"]
+antigens = ["varicella"]
+
+[series.eligibility]
+population = "all"
+notes = "A single-antigen varicella vaccine is not part of the programme, but counts: the MMRV letter of 31 October 2025 counts prior varicella-containing vaccines. Children born before 1 September 2022 have no routine varicella dose."
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+earliest_age = "12 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2025-01-01"
+
+[[series.dose]]
+number = 2
+target_age = "18 months"
+earliest_age = "18 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2025-01-01"
+
+[[series.dose]]
+number = 1
+target_age = "18 months"
+earliest_age = "18 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2024-07-01"
+born_before = "2025-01-01"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2024-07-01"
+born_before = "2025-01-01"
+
+[[series.dose]]
+number = 1
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+
+[series.dose.eligibility]
+born_on_or_after = "2022-09-01"
+born_before = "2024-07-01"
+
+
+[[series]]
+id = "dtap-ipv-preschool-booster"
+display_name = "4-in-1 pre-school booster"
+description = "Pre-school booster against diphtheria, tetanus, pertussis and polio."
+programme = "dtap-ipv"
+accepts = ["DTaP/IPV"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
 
 
 [[series]]
 id = "hpv-primary"
 display_name = "HPV"
-description = "Immunisation against human papillomavirus types causing cervical cancer and other HPV-related cancers."
+description = "Immunisation against human papillomavirus types causing cervical cancer and other HPV-related cancers: one dose since 1 September 2023."
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
 
 [series.eligibility]
 population = "all"
-notes = "All females up to 25th birthday. Males born on or after 2006-09-01 up to 25th birthday."
+notes = "Girls, and boys born on or after 1 September 2006, aged 12 to 13 (school year 8). Eligible up to their 25th birthday."
 male_born_on_or_after = "2006-09-01"
 
 [[series.dose]]
@@ -195,16 +295,11 @@ number = 1
 target_age = "12 years"
 earliest_age = "11 years 6 months"
 
-[[series.dose]]
-number = 2
-target_age = "13 years"
-min_interval_from_previous = "6 months"
-
 
 [[series]]
-id = "tdap-ipv-booster"
-display_name = "Td/IPV booster (3-in-1 teenage booster)"
-description = "Booster against tetanus, diphtheria and polio."
+id = "td-ipv-booster"
+display_name = "3-in-1 teenage booster (Td/IPV)"
+description = "Teenage booster against tetanus, diphtheria and polio, in school year 9."
 programme = "td-ipv"
 accepts = ["Td/IPV"]
 antigens = ["tetanus", "diphtheria", "polio"]
@@ -215,12 +310,30 @@ population = "all"
 [[series.dose]]
 number = 1
 target_age = "14 years"
-earliest_age = "13 years 6 months"
+earliest_age = "13 years"
+
+
+[[series]]
+id = "menacwy-teenage"
+display_name = "MenACWY"
+description = "Teenage dose against meningococcal groups A, C, W and Y, in school year 9."
+programme = "menacwy"
+accepts = ["MenACWY"]
+antigens = ["meningococcal-a", "meningococcal-c", "meningococcal-w", "meningococcal-y"]
+
+[series.eligibility]
+population = "all"
+notes = "Table 11.2 counts a single dose given after the age of 10 years."
+
+[[series.dose]]
+number = 1
+target_age = "14 years"
+earliest_age = "13 years"
 
 
 # ---------- ANTIGEN REGISTRY ----------
 # SNOMED CT concepts checked with s/check-snomed against the UK release
-# uk_sct2mo_43.0.1_20260923000001z on 2026-12-15.
+# uk_sct2mo_43.2.0_20261118000001z on 2026-12-17.
 
 [[antigen]]
 id = "diphtheria"
@@ -265,6 +378,12 @@ snomed_concept = "18624000"
 snomed_description = "Disease caused by Rotavirus (disorder)"
 
 [[antigen]]
+id = "meningococcal-a"
+display_name = "Meningococcal group A"
+snomed_concept = "1388519007"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup A (disorder)"
+
+[[antigen]]
 id = "meningococcal-b"
 display_name = "Meningococcal group B"
 snomed_concept = "1354584007"
@@ -275,6 +394,18 @@ id = "meningococcal-c"
 display_name = "Meningococcal group C"
 snomed_concept = "1388517009"
 snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
+
+[[antigen]]
+id = "meningococcal-w"
+display_name = "Meningococcal group W"
+snomed_concept = "1388518004"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup W (disorder)"
+
+[[antigen]]
+id = "meningococcal-y"
+display_name = "Meningococcal group Y"
+snomed_concept = "1388520001"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup Y (disorder)"
 
 [[antigen]]
 id = "pneumococcal"
@@ -299,6 +430,12 @@ id = "rubella"
 display_name = "Rubella"
 snomed_concept = "36653000"
 snomed_description = "Rubella (disorder)"
+
+[[antigen]]
+id = "varicella"
+display_name = "Varicella (chickenpox)"
+snomed_concept = "38907003"
+snomed_description = "Varicella (disorder)"
 
 [[antigen]]
 id = "hpv"
