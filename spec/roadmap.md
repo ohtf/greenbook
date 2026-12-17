@@ -39,7 +39,6 @@ Clinical content. Each change needs a cited source and a human review before it 
 ### Command-line tool
 
 - [ ] **R13 - `validate <schedule>`.** Logical checks beyond what loading already enforces: dose numbers in order (allowing two doses with the same number in different birth cohorts), a minimum interval on every dose after the first, earliest age not after target age.
-- [ ] **R14 - `render <schedule>`.** Turn the series-by-series schedule into the published table by age. This is the command that shows the PDF can be generated from the data.
 - [ ] **R15 - `diff <a> <b>`.** Compare two schedule versions, for reviewing changes.
 
 ### Tests
@@ -87,6 +86,7 @@ Once we've settled tt   ne, c   uld we g     ck t       ur  ne, which is bring t
 - R18: conformance cases `sex-unknown-hpv` and `male-born-before-hpv-cohort`, on synthetic rules, cover every eligibility rule that depends on sex, including the `eligibility_uncertain` flag.
 - R11: a dose dated before birth is outside the standard schedule with a note to check the record, and its age shows as "before birth". Conformance case `dose-dated-before-birth`.
 - R2: in the 2026 schedule file the one-year doses (MMR, PCV, MenB, Hib/MenC) count from 12 months, as Green Book chapter 11 says, not from 11 months. The 11 months came from the first sketch of the format in the April 2026 scoping conversation and had no stated reason.
+- R14: `greenbook render <schedule>` prints a schedule as its table by age, as text, Markdown or JSON, with each dose's window and who it is for, for checking a schedule file against its source.
 - R24: product matching goes through the SNOMED CT hierarchy. Product map entries are written at generic-product level, and `s/product-codelists` generates a `.codelist` per entry with `sct`: the generic products, the actual products and packs beneath them, and their brands. Real records' actual-product codes now match; the fixtures use them, and case `hpv-cervarix-product-pack-and-generic` matches one vaccine coded three ways.
 - Schedule data review: Marcus reviews every change to `rules/` before it merges, and `s/check-schedule-sources` reports unreviewed updates to the published schedule each night. Decided 2026-12-12.
 - R22: v0.1.0, the first release, published as a GitHub Release on 2026-12-12.

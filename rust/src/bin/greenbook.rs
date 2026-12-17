@@ -66,6 +66,14 @@ enum Command {
         #[arg(long)]
         verbose: bool,
     },
+    /// Print a schedule as its table by age, as the Green Book publishes it.
+    Render {
+        /// Path to a schedule TOML file.
+        schedule: PathBuf,
+        /// Output format.
+        #[arg(long, value_enum, default_value_t = RenderFormat::Text)]
+        format: RenderFormat,
+    },
     /// List available schedule versions in a rules directory.
     Versions {
         /// Directory containing schedule-<country>-*.toml files.
@@ -114,6 +122,16 @@ enum OutputFormat {
     Report,
     /// Just the headline answer, in one coloured line.
     Status,
+}
+
+#[derive(Copy, Clone, Debug, clap::ValueEnum)]
+enum RenderFormat {
+    /// An aligned plain-text table.
+    Text,
+    /// A Markdown table.
+    Markdown,
+    /// The rows as JSON.
+    Json,
 }
 
 #[derive(Copy, Clone, Debug, clap::ValueEnum)]
@@ -226,6 +244,18 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                 OutputFormat::Status => {
                     print_status(&status);
                 }
+            }
+            Ok(())
+        }
+        Command::Render { schedule, format } => {
+            let schedule = load_schedule(&schedule)?;
+            match format {
+                RenderFormat::Text => print!("{}", greenbook::render::to_text(&schedule)),
+                RenderFormat::Markdown => print!("{}", greenbook::render::to_markdown(&schedule)),
+                RenderFormat::Json => println!(
+                    "{}",
+                    serde_json::to_string_pretty(&greenbook::render::rows(&schedule))?
+                ),
             }
             Ok(())
         }

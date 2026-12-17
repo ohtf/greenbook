@@ -161,6 +161,17 @@ Unmatched doses:
 
 That is the difference between laying today's schedule over an old record and checking the record against the schedule that existed at the time.
 
+## Checking a schedule file against its source
+
+The schedule files are written series by series, but the Green Book publishes a table by age. `render` turns one into the other, so a schedule file can be read side by side with the table in its source document:
+
+```sh
+cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
+  render rules/schedule-uk-2014-09-01.toml
+```
+
+Each row is an age, with each dose due then, the diseases it protects against, the window in which it counts when that differs from the target age, and who it is for. `--format markdown` gives a Markdown table and `--format json` the rows.
+
 ## Shared doses and duplicate records
 
 Two cases that catch out simpler tools:

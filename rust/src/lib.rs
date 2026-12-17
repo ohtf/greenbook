@@ -7,6 +7,7 @@ pub mod error;
 pub mod evaluate;
 pub mod fhir;
 pub mod products;
+pub mod render;
 pub mod schedule;
 pub mod versions;
 

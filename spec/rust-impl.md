@@ -290,10 +290,10 @@ greenbook evaluate-auto <rules-dir> <fhir-bundle> [--product-map <file>] [--coun
 Uses the product map version in force on the evaluation date from `rules-dir`, unless `--product-map` names a file. Builds the effective historical schedule from every schedule file in `rules-dir`, selecting dose slots by the version in force when each slot first became due. `--verbose` includes the schedule-selection rationale in report output.
 
 ```
-greenbook render <schedule-file> [--format table|markdown|html]
+greenbook render <schedule-file> [--format text|markdown|json]
 ```
 
-Renders the schedule as an age-centric table (as seen in Green Book Chapter 11). Default format is `table` (plain text, box-drawing characters).
+Renders the schedule as an age-centric table, as Green Book chapter 11 publishes it: one row per target age, with each dose due then, the diseases it protects against, its window when that differs from the target age (earliest and latest age, minimum interval), and who it is for (sex and birth cohort). Default format is `text`, an aligned plain-text table; `markdown` gives a Markdown table and `json` the rows. This is how a schedule file is checked against its source document.
 
 ```
 greenbook diff <schedule-file-a> <schedule-file-b> [--format table|json]
