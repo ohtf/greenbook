@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Regenerate the .codelist files that the SNOMED CT product maps name, with sct.
+#
+#   s/product-codelists            # write any codelist whose members changed
+#   s/product-codelists --check    # write nothing; exit 1 if any would change
+#
+# Run it after changing a product map entry or moving to a new SNOMED CT
+# release. Set SCT_DB to choose the release; see rust/src/bin/product-codelists.rs.
+
+set -euo pipefail
+cd "$(cd "$(dirname "$0")/.." && pwd)"
+exec cargo run --quiet --manifest-path rust/Cargo.toml --bin product-codelists -- "$@"

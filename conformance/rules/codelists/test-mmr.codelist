@@ -1,0 +1,10 @@
+---
+id: test-mmr
+title: 'Synthetic MMR vaccine (synthetic)'
+description: 'Made-up codes for the conformance suite. Not SNOMED CT concepts.'
+terminology: synthetic
+---
+
+# concepts
+
+synthetic-mmr Synthetic MMR vaccine

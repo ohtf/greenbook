@@ -19,7 +19,7 @@ That runs the Rust tests, runs the JavaScript engine against the shared conforma
 | `rust/src/age.rs`, `rust/src/versions.rs` | Parsing ages such as "3 years 4 months", date arithmetic, and the rules for dated version ranges |
 | `rust/tests/evaluate.rs` | The engine's answers for the bundled fixtures, with the date of the check fixed at 2026-04-29 |
 | `rust/tests/historical.rs` | Choosing each dose from the schedule version in force when it fell due, and reporting gaps between versions |
-| `rust/tests/product_maps.rs` | Choosing the product map version in force on a date, and rejecting gaps, overlaps and repeated codes |
+| `rust/src/codelist.rs`, `rust/tests/product_maps.rs` | Reading codelists; matching every code in an entry's codelist; choosing the product map version in force on a date; rejecting gaps, overlaps, a code claimed by entries of different classes, and a generic product missing from its codelist |
 | `rust/tests/schedule_format.rs` | Strict loading: unknown keys, an empty list of accepted classes and an impossible birth cohort are errors |
 | `rust/tests/conformance.rs` and `js/test/conformance.mjs` | Both engines reproduce every expected output in `conformance/expected/` |
 

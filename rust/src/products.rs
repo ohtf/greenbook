@@ -1,18 +1,28 @@
 // SPDX-FileCopyrightText: 2026 Marcus Baw and Baw Medical Ltd
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-//! Product maps: each product code's conformance class and antigens.
+//! Product maps: which vaccine products count as which product class.
+//!
+//! A product map is written by a person at the level of the generic product:
+//! each entry names a product class, its antigens, and the generic products
+//! (dm+d VTMs or VMPs) that belong to it. A generated `.codelist` file beside
+//! the map lists every code that counts as that entry: the generic products,
+//! the actual products and packs beneath them, and their brands. The engine
+//! matches a recorded code exactly against those codelists, so it needs no
+//! terminology server. `product-codelists` regenerates the codelists with
+//! `sct`. See spec/standard.md, "Product Mapping File".
 //!
 //! Product maps are versioned like schedules. Each version is a dated file,
 //! `product-map-<jurisdiction>-<coding-system>-<valid_from>.toml`, and holds
 //! every product known at its date. An evaluation uses the version in force on
-//! the evaluation date. See spec/standard.md, "Product Mapping File".
+//! the evaluation date.
 
+use crate::codelist::parse_members;
 use crate::error::ScheduleError;
 use crate::versions::{covers, effective_ends, RangeProblem};
 use chrono::NaiveDate;
 use serde::Deserialize;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -39,7 +49,8 @@ pub struct ProductMapFile {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Product {
-    pub code: String,
+    /// Short identifier, unique within the map.
+    pub id: String,
     pub display: String,
     /// Conformance class (e.g. "6-in-1", "MMR"). A dose conforms to a schedule
     /// series when the series `accepts` its product's class. This is the unit
@@ -47,8 +58,20 @@ pub struct Product {
     /// antigen-coverage view, not for conformance.
     pub product_class: String,
     pub antigens: Vec<String>,
+    /// The generic products whose codes make up this entry. The codelist
+    /// generator expands each one; the engine reads only the codelist.
+    pub generic_products: Vec<String>,
+    /// The generated codelist, relative to the product map file.
+    pub codelist: String,
     #[serde(default)]
     pub notes: Option<String>,
+}
+
+/// One recorded code's match: the entry it belongs to and its term.
+#[derive(Debug, Clone)]
+struct CodeMatch {
+    product: usize,
+    term: String,
 }
 
 #[derive(Debug, Clone)]
@@ -56,26 +79,41 @@ pub struct ProductMap {
     pub coding_system: String,
     pub valid_from: NaiveDate,
     pub valid_to: Option<NaiveDate>,
-    by_code: HashMap<String, Product>,
+    pub products: Vec<Product>,
+    by_code: HashMap<String, CodeMatch>,
 }
 
 impl ProductMap {
+    /// The product map entry a recorded code belongs to, if any.
+    pub fn product_for(&self, code: &str) -> Option<&Product> {
+        self.by_code.get(code).map(|m| &self.products[m.product])
+    }
+
     pub fn antigens_for(&self, code: &str) -> Option<&[String]> {
-        self.by_code.get(code).map(|p| p.antigens.as_slice())
+        self.product_for(code).map(|p| p.antigens.as_slice())
     }
 
     /// The conformance class for a product code, if known.
     pub fn class_for(&self, code: &str) -> Option<&str> {
-        self.by_code.get(code).map(|p| p.product_class.as_str())
+        self.product_for(code).map(|p| p.product_class.as_str())
     }
 
+    /// The code's term, as its codelist records it.
     pub fn display_for(&self, code: &str) -> Option<&str> {
-        self.by_code.get(code).map(|p| p.display.as_str())
+        self.by_code.get(code).map(|m| m.term.as_str())
+    }
+
+    /// How many distinct codes the map recognises.
+    pub fn code_count(&self) -> usize {
+        self.by_code.len()
     }
 }
 
-/// Load one product map file. Unknown keys, a `valid_to` before `valid_from`,
-/// and a product code listed twice are errors.
+/// Load one product map file and the codelists its entries name. Unknown keys,
+/// a `valid_to` before `valid_from`, a repeated entry id, an entry with no
+/// generic products, a missing or empty codelist, a generic product missing
+/// from its own codelist, and one code claimed by entries of different classes
+/// or antigens are all errors.
 pub fn load_product_map(path: &Path) -> Result<ProductMap, ScheduleError> {
     let raw = fs::read_to_string(path)?;
     let file: ProductMapFile = toml::from_str(&raw)?;
@@ -89,17 +127,80 @@ pub fn load_product_map(path: &Path) -> Result<ProductMap, ScheduleError> {
             file.valid_from
         )));
     }
-    let mut by_code = HashMap::new();
-    for product in file.product {
-        let code = product.code.clone();
-        if by_code.insert(code.clone(), product).is_some() {
-            return Err(invalid(format!("product code `{code}` is listed twice")));
+    let base = path.parent().unwrap_or(Path::new("."));
+    let mut ids = HashSet::new();
+    let mut by_code: HashMap<String, CodeMatch> = HashMap::new();
+    for (index, product) in file.product.iter().enumerate() {
+        if !ids.insert(product.id.as_str()) {
+            return Err(invalid(format!(
+                "product id `{}` is listed twice",
+                product.id
+            )));
+        }
+        if product.generic_products.is_empty() {
+            return Err(invalid(format!(
+                "product `{}` lists no generic products",
+                product.id
+            )));
+        }
+        let codelist_path = base.join(&product.codelist);
+        let text = fs::read_to_string(&codelist_path).map_err(|e| {
+            invalid(format!(
+                "product `{}`: cannot read codelist {}: {e}",
+                product.id,
+                codelist_path.display()
+            ))
+        })?;
+        let members = parse_members(&text).map_err(|problem| {
+            invalid(format!(
+                "product `{}`: codelist {}: {problem}",
+                product.id,
+                codelist_path.display()
+            ))
+        })?;
+        if members.is_empty() {
+            return Err(invalid(format!(
+                "product `{}`: codelist {} has no members",
+                product.id,
+                codelist_path.display()
+            )));
+        }
+        for generic in &product.generic_products {
+            if !members.iter().any(|m| &m.code == generic) {
+                return Err(invalid(format!(
+                    "product `{}`: generic product {generic} is not in its codelist {}; regenerate the codelists",
+                    product.id,
+                    codelist_path.display()
+                )));
+            }
+        }
+        for member in members {
+            if let Some(existing) = by_code.get(&member.code) {
+                let other = &file.product[existing.product];
+                if other.product_class != product.product_class
+                    || other.antigens != product.antigens
+                {
+                    return Err(invalid(format!(
+                        "code {} is in the codelists of products `{}` ({}) and `{}` ({}), which differ",
+                        member.code, other.id, other.product_class, product.id, product.product_class
+                    )));
+                }
+                continue;
+            }
+            by_code.insert(
+                member.code,
+                CodeMatch {
+                    product: index,
+                    term: member.term,
+                },
+            );
         }
     }
     Ok(ProductMap {
         coding_system: file.coding_system,
         valid_from: file.valid_from,
         valid_to: file.valid_to,
+        products: file.product,
         by_code,
     })
 }

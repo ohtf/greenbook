@@ -13,7 +13,7 @@ A [FHIR R4](https://hl7.org/fhir/R4/) Bundle containing:
 - One [`Patient`](https://hl7.org/fhir/R4/patient.html) resource (for date of birth)
 - One or more [`Immunization`](https://hl7.org/fhir/R4/immunization.html) resources (one per vaccination event)
 
-NHS Digital uses FHIR R4 with [UK Core](https://simplifier.net/hl7fhirukcorer4) profiles. The `vaccineCode` field in UK records uses [SNOMED CT](https://www.snomed.org/) (UK drug extension), e.g. `39114911000001105` = "Infanrix Hexa vaccine (product)".
+NHS Digital uses FHIR R4 with [UK Core](https://simplifier.net/hl7fhirukcorer4) profiles. The `vaccineCode` field in UK records uses [SNOMED CT](https://www.snomed.org/) (UK drug extension), usually at the level of the actual product, e.g. `34765811000001105` = "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)".
 
 Minimum required fields per `Immunization` resource:
 
@@ -31,7 +31,7 @@ Bundle (Patient + [Immunization])
 [1] parse_record()
     - extract DOB from Patient resource
     - extract (vaccine_code, date) pairs from Immunization resources
-    - map vaccine_code -> antigen(s) via product mapping table
+    - map vaccine_code -> product class and antigen(s) via the product map's codelists
 
   |
   v
@@ -333,6 +333,7 @@ greenbook/
   rules/                 # canonical sources (top-level, language-neutral)
     schedule-uk-2026-01-01.toml
     product-map-uk-snomed-dm-2006-11-01.toml
+    codelists/*.codelist # generated: every code that counts as each product map entry
   conformance/           # shared test harness
     cases.json           # case manifest
     fixtures/*.json      # FHIR bundles
@@ -344,12 +345,14 @@ greenbook/
       evaluate.rs        # evaluation engine
       fhir.rs            # FHIR Bundle parser (Patient + Immunization)
       schedule.rs        # Schedule, Series, Dose, Antigen types + TOML deserialisation
-      products.rs        # ProductMap - vaccine code to class/antigen mapping
+      products.rs        # ProductMap - vaccine code to class/antigen mapping, read from codelists
+      codelist.rs        # reading sct's .codelist format
       age.rs             # AgeOffset parsing
       error.rs           # error types
     src/bin/
       greenbook.rs       # CLI entry point
       conformance.rs     # conformance golden generator
+      product-codelists.rs # regenerates the product map codelists with sct
     tests/
       evaluate.rs        # integration tests
       conformance.rs     # shared-conformance check (cargo test)

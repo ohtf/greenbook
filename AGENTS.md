@@ -18,7 +18,7 @@ This file is the entry point for AI coding agents. Read it before changing anyth
 ## Repository Shape
 
 - `spec/` is the language-neutral source of design truth.
-- `rules/` holds canonical TOML sources: schedule versions (`schedule-*.toml`) and product maps (`product-map-*.toml`).
+- `rules/` holds canonical TOML sources: schedule versions (`schedule-*.toml`) and product maps (`product-map-*.toml`), plus `rules/codelists/`, generated from the product maps with `sct`.
 - `rust/` is the reference implementation and conformance-golden generator.
 - `js/` is a peer JavaScript implementation, kept aligned to Rust through the shared conformance suite.
 - `conformance/` contains FHIR fixtures, case metadata, and Rust-generated expected JSON outputs.
@@ -86,6 +86,7 @@ The nightly agent follows [spec/nightly.md](spec/nightly.md) from the current re
 
 - Marcus reviews every change to the clinical content of `rules/` (schedule versions and product maps) before it lands on `main`. Prepare such a change on a branch, cite its source in the commit, and show him the diff or open a PR; do not commit it straight to `main`. A better editorial process may replace this once there are more contributors.
 - `s/check-schedule-sources` reports updates to the published schedule (GOV.UK and nhs.uk) that have not been reviewed. Only Marcus moves `reviewed_through` in `sources/watched-publications.toml`, after reviewing an update and recording what it changes.
+- Product map entries are written at generic-product level; `s/product-codelists` regenerates `rules/codelists/` with `sct`, and `s/product-codelists --check` reports drift. Never edit a codelist by hand. Read a new or changed codelist before committing it: a generic product can cover vaccines that must not count, as the pneumococcal VTM covers PPV23.
 - After adding or changing any SNOMED CT code in `rules/` or `conformance/rules/`, run `SCT_DB=<newest release .db> s/check-snomed`. It fails on a code that is missing, inactive, or names a different concept from the file's description. CI cannot run it, because CI has no SNOMED CT release.
 - Use the local `sct` SNOMED tooling when curating historical vaccine products. Prefer `sct lexical <brand-or-class>` to find candidate UK dm+d concepts, then `sct lookup <sctid>` to verify the concept identity before adding it to a product map in `rules/` or to a fixture. Do not copy old/demo SCTIDs forward without verification; several stale-looking codes can resolve to unrelated current products or no concept at all. `sct` can also help with ReadV2/CTV3/SNOMED crosswalks if older source data arrives in primary-care coding systems.
 

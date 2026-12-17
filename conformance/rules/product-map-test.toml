@@ -1,41 +1,55 @@
 # Synthetic product map for the conformance suite. The codes are made up and
-# are not SNOMED CT concepts.
+# are not SNOMED CT concepts. Each entry's codelist in codelists/ is written by
+# hand, since there is no terminology to generate it from; product-codelists
+# skips maps whose coding system is not snomed-uk-dm.
 
 coding_system = "synthetic"
 valid_from = "2020-01-01"
 
 [[product]]
-code = "synthetic-mmr"
+id = "mmr"
 display = "Synthetic MMR vaccine"
 product_class = "MMR"
 antigens = ["measles", "mumps", "rubella"]
+generic_products = ["synthetic-mmr"]
+codelist = "codelists/test-mmr.codelist"
 
 [[product]]
-code = "synthetic-mmrv"
+id = "mmrv"
 display = "Synthetic MMRV vaccine"
 product_class = "MMRV"
 antigens = ["measles", "mumps", "rubella", "varicella"]
+generic_products = ["synthetic-mmrv"]
+codelist = "codelists/test-mmrv.codelist"
 
 [[product]]
-code = "synthetic-varicella"
+id = "varicella"
 display = "Synthetic varicella vaccine"
 product_class = "Varicella"
 antigens = ["varicella"]
+generic_products = ["synthetic-varicella"]
+codelist = "codelists/test-varicella.codelist"
 
 [[product]]
-code = "synthetic-hib-menc"
+id = "hib-menc"
 display = "Synthetic Hib/MenC vaccine"
 product_class = "Hib/MenC"
 antigens = ["hib", "meningococcal-c"]
+generic_products = ["synthetic-hib-menc"]
+codelist = "codelists/test-hib-menc.codelist"
 
 [[product]]
-code = "synthetic-6-in-1"
+id = "six-in-one"
 display = "Synthetic 6-in-1 vaccine"
 product_class = "6-in-1"
 antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib", "hepatitis-b"]
+generic_products = ["synthetic-6-in-1"]
+codelist = "codelists/test-six-in-one.codelist"
 
 [[product]]
-code = "synthetic-hpv"
+id = "hpv"
 display = "Synthetic HPV vaccine"
 product_class = "HPV"
 antigens = ["hpv"]
+generic_products = ["synthetic-hpv"]
+codelist = "codelists/test-hpv.codelist"

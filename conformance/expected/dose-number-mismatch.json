@@ -83,8 +83,8 @@
         {
           "date": "2023-10-29",
           "age_at_dose": "1y",
-          "vaccine_code": "9312401000001102",
-          "display": "Priorix vaccine (product)",
+          "vaccine_code": "4621611000001106",
+          "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": true,
           "schedule_notes": [],

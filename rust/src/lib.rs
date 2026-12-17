@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 pub mod age;
+pub mod codelist;
 pub mod error;
 pub mod evaluate;
 pub mod fhir;

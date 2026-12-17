@@ -21,7 +21,9 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 | **Antigen** | A disease target that vaccination protects against (diphtheria, Hib, measles). | disease, pathogen, vaccine target |
 | **Product** | A specific marketed vaccine identified by a SNOMED code (e.g. Infanrix Hexa). | vaccine, brand, jab |
 | **Product class** | The conformance unit the Green Book names (e.g. "6-in-1", "MMR", "Td/IPV"), grouping interchangeable products. | vaccine type, category |
-| **Product map** | The file mapping each product code to its product class and the antigens it covers. | product table, vaccine mapping |
+| **Generic product** | A vaccine regardless of who makes it: the dm+d VTM (any form) or VMP (one form), e.g. "Measles + Mumps + Rubella vaccine". Product map entries are written at this level. | generic, VTM/VMP when the form does not matter |
+| **Product map** | The file that sorts products into product classes. Each entry names a product class, its antigens and its generic products, and a codelist of every code that counts as the entry. | product table, vaccine mapping |
+| **Codelist** | A `.codelist` file, in sct's plain-text format, listing every code that counts as one product map entry: its generic products, the actual products and packs beneath them, and their brands. Generated with `sct`, never edited by hand. | code set, value set (for this file) |
 | **Antigen registry** | The set of antigens a schedule defines, referenced by its series. | antigen list |
 
 ## Evaluation

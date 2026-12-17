@@ -84,8 +84,22 @@ function buildFixtures() {
 }
 
 const schedule = tomlToObject(SCHEDULE);
-const products = tomlToObject(PRODUCTS);
 const fixtures = buildFixtures();
+
+// The product map, with each entry's codelist attached so the demo matches codes
+// exactly as the engines do. Each entry also gets an example code for the
+// custom patient builder: a code the presets already use, so the example is a
+// product in current use, or else the actual product (a member named with its
+// manufacturer) with the shortest name, which picks a product over its packs.
+const products = gb.attachCodelists(tomlToObject(PRODUCTS), (p) => readFileSync(join(dirname(PRODUCTS), p), 'utf8'));
+const presetCodes = new Set(fixtures.flatMap((f) => f.record.immunisations.map((i) => i.vaccine_code)));
+for (const p of products.product) {
+  const named = p.members.filter((m) => m.term.endsWith(')')).sort((a, b) => a.term.length - b.term.length || a.code.localeCompare(b.code));
+  const example = named.find((m) => presetCodes.has(m.code)) || p.members.find((m) => presetCodes.has(m.code)) || named[0] || p.members[0];
+  p.code = example.code;
+  p.display = example.term;
+}
+
 
 const payload = { schedule, products, fixtures };
 

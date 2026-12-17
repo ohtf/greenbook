@@ -9,7 +9,8 @@ One repeated process per script. Simple scripts `exec` the underlying tool and f
 | `s/version++` | Cuts a release: checks, bumps the version, regenerates `CHANGELOG.md` and opens a `release/vX.Y.Z` pull request. See [AGENTS.md](../AGENTS.md#releases). |
 | `s/check-release-version` | Checks that every version-bearing file and `CHANGELOG.md` agree with a release tag. Used by `s/version++` and the release workflows. |
 | `s/docs` | Serves the Zensical docs site locally with live reload and opens a browser. |
-| `s/check-snomed` | Checks every SNOMED CT code in `rules/` and the synthetic schedules against a SNOMED CT release with `sct`: each must be active and match its fully specified name. Local only; set `SCT_DB` to the newest release. |
+| `s/product-codelists` | Regenerates the `.codelist` files the product maps name, with `sct`. `--check` writes nothing and exits 1 if any would change. Local only. |
+| `s/check-snomed` | Checks every antigen code and product map generic product in `rules/` and the synthetic schedules against a SNOMED CT release with `sct` (each must be active and match its fully specified name), and runs `sct codelist validate` on every codelist. Local only; set `SCT_DB` to the newest release. |
 | `s/check-schedule-sources` | Reports updates to the published schedule pages in `sources/watched-publications.toml` that have not been reviewed. Exits 1 when there are updates, 2 when a page cannot be read. The nightly agent runs it. |
 | `s/check-docs-nav` | Fails when a page under `docs/` is neither in the `nav:` of `mkdocs.yml` nor in `exclude_docs:`, or either names a missing file. CI runs it. |
 | `s/demo` | Serves the web demo (`docs/demo/`) on a local port and opens a browser. |

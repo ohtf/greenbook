@@ -26,7 +26,7 @@ If an item needs a decision the spec does not settle, do not guess. Add the ques
 ## Rules for greenbook work
 
 - Do not change the clinical content of `rules/`: schedule versions, product maps, ages, intervals, eligibility or product classes. Those changes need a cited source and a human review. A test that needs rules the real data does not have uses synthetic files in `conformance/rules/`, with made-up product codes.
-- Do not add a real SNOMED CT code anywhere. Use codes already in a product map in `rules/`, or synthetic codes. If a task seems to need a new real code, record it as a question instead.
+- Do not add a real SNOMED CT code anywhere, and do not edit or regenerate `rules/codelists/`, which needs `sct`. Use codes already in a codelist in `rules/codelists/`, or synthetic codes. If a task seems to need a new real code, record it as a question instead.
 - Keep the Rust and JavaScript engines in step. A change to the engine's behaviour goes into `rust/src/` and `js/greenbook.js` in the same PR.
 - Generate expected outputs with `cd rust && cargo run --bin conformance -- --generate`. A new case adds a new file in `conformance/expected/`. If an existing expected output changes and the queue item did not say it would, stop and report it rather than committing the change.
 - After changing `js/greenbook.js` or anything the demo reads, run `node docs/demo/build-data.mjs`. Never edit `docs/demo/engine.js` or `docs/demo/data.js` by hand. `s/test` compares those two files with the staged copies, so stage them before running it.

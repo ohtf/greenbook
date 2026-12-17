@@ -23,17 +23,21 @@ fn temp_dir(test_name: &str) -> PathBuf {
     dir
 }
 
+/// Write a product map with one entry, `example`, whose codelist holds code 1.
 fn write_map(dir: &Path, coding: &str, valid_from: &str, extra_header: &str, class: &str) {
+    let codelist = format!("codelists/{coding}-{valid_from}-example.codelist");
     let body = format!(
         r#"coding_system = "{coding}"
 valid_from = "{valid_from}"
 {extra_header}
 
 [[product]]
-code = "1"
+id = "example"
 display = "Example vaccine"
 product_class = "{class}"
 antigens = ["example"]
+generic_products = ["1"]
+codelist = "{codelist}"
 "#
     );
     fs::write(
@@ -41,6 +45,36 @@ antigens = ["example"]
         body,
     )
     .unwrap();
+    write_codelist(dir, &codelist, &["1 Example vaccine"]);
+}
+
+fn write_codelist(dir: &Path, relative: &str, members: &[&str]) {
+    let path = dir.join(relative);
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    let body = format!("---\nid: test\n---\n\n{}\n", members.join("\n"));
+    fs::write(path, body).unwrap();
+}
+
+/// A map with the given entries, each `(id, class, generic product, codelist members)`.
+fn write_entries(dir: &Path, entries: &[(&str, &str, &str, &[&str])]) -> PathBuf {
+    let mut body = String::from("coding_system = \"test\"\nvalid_from = \"2020-01-01\"\n");
+    for (id, class, generic, members) in entries {
+        let codelist = format!("codelists/{id}.codelist");
+        body.push_str(&format!(
+            "\n[[product]]\nid = \"{id}\"\ndisplay = \"{id}\"\nproduct_class = \"{class}\"\nantigens = [\"example\"]\ngeneric_products = [\"{generic}\"]\ncodelist = \"{codelist}\"\n"
+        ));
+        write_codelist(dir, &codelist, members);
+    }
+    let path = dir.join("map.toml");
+    fs::write(&path, body).unwrap();
+    path
+}
+
+fn invalid_reason(path: &Path) -> String {
+    match load_product_map(path).unwrap_err() {
+        ScheduleError::InvalidProductMap { reason, .. } => reason,
+        other => panic!("unexpected error: {other}"),
+    }
 }
 
 fn d(s: &str) -> NaiveDate {
@@ -123,34 +157,81 @@ fn no_versions_for_the_coding_system_is_an_error() {
 }
 
 #[test]
-fn a_product_code_listed_twice_is_an_error() {
-    let dir = temp_dir("duplicate-code");
-    let path = dir.join("map.toml");
-    fs::write(
-        &path,
-        r#"coding_system = "test"
-valid_from = "2020-01-01"
-
-[[product]]
-code = "1"
-display = "A"
-product_class = "A"
-antigens = []
-
-[[product]]
-code = "1"
-display = "B"
-product_class = "B"
-antigens = []
-"#,
-    )
-    .unwrap();
-    match load_product_map(&path).unwrap_err() {
-        ScheduleError::InvalidProductMap { reason, .. } => {
-            assert!(reason.contains("listed twice"), "{reason}")
-        }
-        other => panic!("unexpected error: {other}"),
+fn every_code_in_an_entrys_codelist_matches_it() {
+    let dir = temp_dir("codelist-match");
+    let path = write_entries(
+        &dir,
+        &[(
+            "mmr",
+            "MMR",
+            "10",
+            &["10 Generic MMR", "11 Brand MMR", "12 MMR pack"],
+        )],
+    );
+    let map = load_product_map(&path).unwrap();
+    for code in ["10", "11", "12"] {
+        assert_eq!(map.class_for(code), Some("MMR"), "code {code}");
     }
+    assert_eq!(map.display_for("12"), Some("MMR pack"));
+    assert_eq!(map.class_for("13"), None);
+    assert_eq!(map.code_count(), 3);
+}
+
+#[test]
+fn entries_of_one_class_may_share_a_code() {
+    let dir = temp_dir("shared-code");
+    let path = write_entries(
+        &dir,
+        &[
+            ("first", "PCV", "1", &["1 First", "9 Shared brand"]),
+            ("second", "PCV", "2", &["2 Second", "9 Shared brand"]),
+        ],
+    );
+    assert_eq!(load_product_map(&path).unwrap().class_for("9"), Some("PCV"));
+}
+
+#[test]
+fn a_code_in_entries_of_different_classes_is_an_error() {
+    let dir = temp_dir("conflicting-code");
+    let path = write_entries(
+        &dir,
+        &[
+            ("first", "MMR", "1", &["1 First", "9 Shared"]),
+            ("second", "MMRV", "2", &["2 Second", "9 Shared"]),
+        ],
+    );
+    let reason = invalid_reason(&path);
+    assert!(
+        reason.contains("code 9") && reason.contains("differ"),
+        "{reason}"
+    );
+}
+
+#[test]
+fn a_generic_product_missing_from_its_codelist_is_an_error() {
+    let dir = temp_dir("missing-generic");
+    let path = write_entries(&dir, &[("mmr", "MMR", "10", &["11 Something else"])]);
+    let reason = invalid_reason(&path);
+    assert!(reason.contains("generic product 10"), "{reason}");
+}
+
+#[test]
+fn a_repeated_entry_id_or_a_missing_codelist_is_an_error() {
+    let dir = temp_dir("repeated-id");
+    // Both entries share one codelist file, so it holds both generic products.
+    let path = write_entries(
+        &dir,
+        &[
+            ("mmr", "MMR", "1", &["1 One", "2 Two"]),
+            ("mmr", "MMR", "2", &["1 One", "2 Two"]),
+        ],
+    );
+    assert!(invalid_reason(&path).contains("listed twice"));
+
+    let dir = temp_dir("missing-codelist");
+    let path = write_entries(&dir, &[("mmr", "MMR", "1", &["1 One"])]);
+    fs::remove_file(dir.join("codelists/mmr.codelist")).unwrap();
+    assert!(invalid_reason(&path).contains("cannot read codelist"));
 }
 
 #[test]

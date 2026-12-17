@@ -19,6 +19,7 @@ path = [
     "mkdocs.yml",
     "requirements.txt",
     "rules/*.toml",
+    "rules/codelists/*.codelist",
     "rust/Cargo.lock",
     "rust/Cargo.toml",
     "rust/README.md",

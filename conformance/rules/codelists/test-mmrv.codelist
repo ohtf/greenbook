@@ -1,0 +1,10 @@
+---
+id: test-mmrv
+title: 'Synthetic MMRV vaccine (synthetic)'
+description: 'Made-up codes for the conformance suite. Not SNOMED CT concepts.'
+terminology: synthetic
+---
+
+# concepts
+
+synthetic-mmrv Synthetic MMRV vaccine

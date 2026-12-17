@@ -17,8 +17,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)"
+            "code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -33,8 +33,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "9558401000001109",
-            "display": "Rotarix vaccine (product)"
+            "code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -49,8 +49,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "11978101000001102",
-            "display": "Bexsero vaccine (product)"
+            "code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -65,8 +65,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)"
+            "code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -81,8 +81,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "9558401000001109",
-            "display": "Rotarix vaccine (product)"
+            "code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -97,8 +97,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "10582301000001108",
-            "display": "Prevenar 13 vaccine (product)"
+            "code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -113,8 +113,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)"
+            "code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },
@@ -129,8 +129,8 @@
         "vaccineCode": {
           "coding": [{
             "system": "http://snomed.info/sct",
-            "code": "11978101000001102",
-            "display": "Bexsero vaccine (product)"
+            "code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
           }]
         },
         "patient": { "reference": "Patient/patient-1" },

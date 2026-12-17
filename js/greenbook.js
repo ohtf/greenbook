@@ -108,10 +108,59 @@
 
   // --- Product map ----------------------------------------------------------
 
-  // Index the product-map file (products.product[]) by SNOMED code.
+  // The members of a .codelist file (sct's plain-text code list format): YAML
+  // front matter between `---` lines, then one `<code> <term>` per line. Lines
+  // starting with `#` are comments, exclusions or pending items, not members.
+  // Matches rust/src/codelist.rs.
+  function parseCodelist(text) {
+    const lines = text.split(/\r?\n/);
+    let i = 0;
+    if (lines.length && lines[0].trim() === '---') {
+      i = 1;
+      while (i < lines.length && lines[i].trim() !== '---') i++;
+      if (i >= lines.length) throw new Error('codelist front matter has no closing ---');
+      i++;
+    }
+    const members = [];
+    const seen = new Set();
+    for (; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line || line.startsWith('#')) continue;
+      const m = line.match(/^(\S+)(?:\s+(.*))?$/);
+      const code = m[1];
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(code)) throw new Error(`codelist line ${i + 1} is not \`<code> <term>\`: ${line}`);
+      if (seen.has(code)) throw new Error(`codelist lists code ${code} twice`);
+      seen.add(code);
+      members.push({ code, term: (m[2] || '').trim() });
+    }
+    return members;
+  }
+
+  // Give each product map entry its codelist members. `readText(path)` returns
+  // the text of a codelist, given the path the entry names (relative to the
+  // product map file), so this works with any file system or none.
+  function attachCodelists(productsFile, readText) {
+    for (const p of productsFile.product || []) p.members = parseCodelist(readText(p.codelist));
+    return productsFile;
+  }
+
+  // Index the product map by every code in its entries' codelists. A code in
+  // two entries of different classes or antigens is an error, as in Rust.
   function makeProductIndex(productsFile) {
     const byCode = new Map();
-    for (const p of productsFile.product || []) byCode.set(p.code, p);
+    for (const p of productsFile.product || []) {
+      if (!p.members) throw new Error(`product ${p.id} has no codelist members; call attachCodelists first`);
+      for (const m of p.members) {
+        const existing = byCode.get(m.code);
+        if (existing) {
+          if (existing.product_class !== p.product_class || existing.antigens.join() !== p.antigens.join()) {
+            throw new Error(`code ${m.code} is in the codelists of products ${existing.id} and ${p.id}, which differ`);
+          }
+          continue;
+        }
+        byCode.set(m.code, { id: p.id, code: m.code, display: m.term, product_class: p.product_class, antigens: p.antigens });
+      }
+    }
     return byCode;
   }
   const classFor = (idx, code) => (idx.has(code) ? idx.get(code).product_class : null);
@@ -458,7 +507,7 @@
   }
 
   return {
-    evaluate, parseFhirBundle, makeProductIndex, classFor, antigensFor,
+    evaluate, parseFhirBundle, parseCodelist, attachCodelists, makeProductIndex, classFor, antigensFor,
     ageOffsetToDate, parseAgeOffset, ageBetween, parseDate, fmtDate, addMonths, addDays,
   };
 });

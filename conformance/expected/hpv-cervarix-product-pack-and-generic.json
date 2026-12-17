@@ -1,0 +1,158 @@
+{
+  "status": "behind_for_age",
+  "fully_vaccinated": false,
+  "evaluated_at": "2012-01-01",
+  "schedule_version": "2010-12-01",
+  "by_series": [
+    {
+      "series_id": "5in1-primary",
+      "display_name": "5-in-1",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 3,
+      "doses_due": 3,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "pcv-primary",
+      "display_name": "PCV (pneumococcal)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 3,
+      "doses_due": 3,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "menc-primary",
+      "display_name": "MenC",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 2,
+      "doses_due": 2,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "hib-menc-booster",
+      "display_name": "Hib/MenC booster",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "mmr-primary",
+      "display_name": "MMR (first dose)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "dtap-ipv-preschool-booster",
+      "display_name": "DTaP/IPV pre-school booster",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "mmr-second",
+      "display_name": "MMR (second dose)",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    },
+    {
+      "series_id": "hpv-primary",
+      "display_name": "HPV",
+      "status": "complete",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 3,
+      "doses_due": 3,
+      "doses_valid": 3,
+      "up_to_date_for_age": true,
+      "doses_recorded": [
+        {
+          "date": "2011-01-10",
+          "age_at_dose": "12y 2mo 1w 2d",
+          "vaccine_code": "12238911000001100",
+          "display": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
+          "assigned_dose_number": 1,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        },
+        {
+          "date": "2011-02-14",
+          "age_at_dose": "12y 3mo 1w 6d",
+          "vaccine_code": "12239011000001109",
+          "display": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection",
+          "assigned_dose_number": 2,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        },
+        {
+          "date": "2011-07-18",
+          "age_at_dose": "12y 8mo 2w 3d",
+          "vaccine_code": "12299011000001104",
+          "display": "Human papillomavirus (type 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes",
+          "assigned_dose_number": 3,
+          "within_schedule": true,
+          "schedule_notes": [],
+          "flags": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "series_id": "td-ipv-booster",
+      "display_name": "Td/IPV booster",
+      "status": "none",
+      "eligible": true,
+      "eligibility_uncertain": false,
+      "doses_expected": 1,
+      "doses_due": 1,
+      "doses_valid": 0,
+      "up_to_date_for_age": false,
+      "doses_recorded": [],
+      "notes": []
+    }
+  ],
+  "unmatched_doses": [],
+  "duplicate_doses": []
+}

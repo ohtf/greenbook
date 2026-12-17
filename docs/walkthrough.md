@@ -15,6 +15,7 @@ Every command runs from the root of the repository and uses the Rust command-lin
 | `dose-number-mismatch` | A wrong recorded dose number: date order wins, and the mismatch is flagged |
 | `dose-dated-before-birth` | A dose keyed with the wrong year, before the child was born: outside the schedule, with a note to check the record |
 | `one-year-doses-before-first-birthday` | The one-year doses given five days before the first birthday |
+| `hpv-cervarix-product-pack-and-generic` | One vaccine coded three ways, as actual product, pack and generic product: all three count |
 | `historical-pediacel-2006` | A 5-in-1 dose from 2007, checked against the 2006 schedule it was given under |
 | `mmrv-counts-in-two-programmes` | One MMRV dose counting towards MMR and towards varicella (synthetic rules) |
 | `cohort-born-before-july-2024`, `cohort-born-after-july-2024` | Doses that depend on date of birth (synthetic rules) |
@@ -38,16 +39,16 @@ Fully vaccinated:  no (strict: every eligible series complete)
 By series:
 ---------
   [COMPLETE   ] 6-in-1 (3/3 due, 3 total) - up to date
-      - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Infanrix Hexa vaccine (product)]
-      - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Infanrix Hexa vaccine (product)]
-      - ok              2026-02-18  dose 3  (3mo 2w 6d)  [Infanrix Hexa vaccine (product)]
+      - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
+      - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
+      - ok              2026-02-18  dose 3  (3mo 2w 6d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
   [COMPLETE   ] Rotavirus (2/2 due, 2 total) - up to date
-      - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Rotarix vaccine (product)]
-      - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Rotarix vaccine (product)]
+      - ok              2025-12-24  dose 1  (1mo 3w 4d)  [Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)]
+      - ok              2026-01-21  dose 2  (2mo 3w 2d)  [Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)]
   [PARTIAL    ] MenB (2/2 due, 3 total) - up to date
 ```
 
-Read the counts as valid doses out of those due, then the series total. MenB is `PARTIAL`, with 2 of 3 doses, but still up to date: its third dose is not due until 12 months, so it is not held against a 6-month-old. The Hib/MenC and Td/IPV boosters show no doses and no false flags, because a dose counts only towards a series that accepts its [product class](concepts/conformance-vs-coverage.md). A 6-in-1 dose is never pulled into a booster series because of shared antigens.
+The doses are recorded as real records code them: the actual product a manufacturer makes, here Infanrix Hexa and Rotarix. The [product map](concepts/domain-model.md#matching-the-codes-in-real-records) matches such codes, and packs, brands and generic products too, through codelists generated from SNOMED CT. Read the counts as valid doses out of those due, then the series total. MenB is `PARTIAL`, with 2 of 3 doses, but still up to date: its third dose is not due until 12 months, so it is not held against a 6-month-old. The Hib/MenC and Td/IPV boosters show no doses and no false flags, because a dose counts only towards a series that accepts its [product class](concepts/conformance-vs-coverage.md). A 6-in-1 dose is never pulled into a booster series because of shared antigens.
 
 ## Behind for age
 
@@ -72,9 +73,9 @@ The infant series are still complete, but four doses due at one year are missing
 `out-of-schedule-doses` has a second 6-in-1 dose given a week too early and a rotavirus dose given after its cut-off. Both are recorded, neither counts, and each carries its reason:
 
 ```text
-      - OUT-OF-SCHEDULE  2025-12-31  dose 2  (2mo 2d)  [Infanrix Hexa vaccine (product)]
+      - OUT-OF-SCHEDULE  2025-12-31  dose 2  (2mo 2d)  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]
           ! given before earliest_age 10 weeks (2026-01-07) - outside standard schedule
-      - OUT-OF-SCHEDULE  2026-03-01  dose 1  (4mo 1d)  [Rotarix vaccine (product)]
+      - OUT-OF-SCHEDULE  2026-03-01  dose 1  (4mo 1d)  [Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)]
           ! given after latest_age 14 weeks 6 days (2026-02-10) - outside standard schedule
 ```
 
@@ -170,7 +171,7 @@ Two cases that catch out simpler tools:
 ```text
 Duplicate doses:
 ---------------
-  - 2026-01-10  [Infanrix Hexa vaccine (product)]  (likely duplicate of 2025-12-24; same procedure code)
+  - 2026-01-10  [Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)]  (likely duplicate of 2025-12-24; same procedure code)
 ```
 
 `dose-number-mismatch` is a related case: a dose recorded as "dose 2" that the dates show is dose 1. Date order decides, and the recorded number is a cross-check that raises a flag.

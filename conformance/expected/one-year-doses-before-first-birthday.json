@@ -18,8 +18,8 @@
         {
           "date": "2024-12-24",
           "age_at_dose": "1mo 3w 4d",
-          "vaccine_code": "13082601000001103",
-          "display": "Infanrix Hexa vaccine (product)",
+          "vaccine_code": "34765811000001105",
+          "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": true,
           "schedule_notes": [],
@@ -28,8 +28,8 @@
         {
           "date": "2025-01-21",
           "age_at_dose": "2mo 3w 2d",
-          "vaccine_code": "13082601000001103",
-          "display": "Infanrix Hexa vaccine (product)",
+          "vaccine_code": "34765811000001105",
+          "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 2,
           "within_schedule": true,
           "schedule_notes": [],
@@ -38,8 +38,8 @@
         {
           "date": "2025-02-18",
           "age_at_dose": "3mo 2w 6d",
-          "vaccine_code": "13082601000001103",
-          "display": "Infanrix Hexa vaccine (product)",
+          "vaccine_code": "34765811000001105",
+          "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 3,
           "within_schedule": true,
           "schedule_notes": [],
@@ -62,8 +62,8 @@
         {
           "date": "2024-12-24",
           "age_at_dose": "1mo 3w 4d",
-          "vaccine_code": "9558401000001109",
-          "display": "Rotarix vaccine (product)",
+          "vaccine_code": "34609911000001106",
+          "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": true,
           "schedule_notes": [],
@@ -72,8 +72,8 @@
         {
           "date": "2025-01-21",
           "age_at_dose": "2mo 3w 2d",
-          "vaccine_code": "9558401000001109",
-          "display": "Rotarix vaccine (product)",
+          "vaccine_code": "34609911000001106",
+          "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 2,
           "within_schedule": true,
           "schedule_notes": [],
@@ -96,8 +96,8 @@
         {
           "date": "2024-12-24",
           "age_at_dose": "1mo 3w 4d",
-          "vaccine_code": "11978101000001102",
-          "display": "Bexsero vaccine (product)",
+          "vaccine_code": "23584211000001109",
+          "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": true,
           "schedule_notes": [],
@@ -106,8 +106,8 @@
         {
           "date": "2025-02-18",
           "age_at_dose": "3mo 2w 6d",
-          "vaccine_code": "11978101000001102",
-          "display": "Bexsero vaccine (product)",
+          "vaccine_code": "23584211000001109",
+          "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 2,
           "within_schedule": true,
           "schedule_notes": [],
@@ -116,8 +116,8 @@
         {
           "date": "2025-10-24",
           "age_at_dose": "11mo 3w 4d",
-          "vaccine_code": "11978101000001102",
-          "display": "Bexsero vaccine (product)",
+          "vaccine_code": "23584211000001109",
+          "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 3,
           "within_schedule": false,
           "schedule_notes": [
@@ -142,8 +142,8 @@
         {
           "date": "2025-01-21",
           "age_at_dose": "2mo 3w 2d",
-          "vaccine_code": "10582301000001108",
-          "display": "Prevenar 13 vaccine (product)",
+          "vaccine_code": "16649411000001104",
+          "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": true,
           "schedule_notes": [],
@@ -152,8 +152,8 @@
         {
           "date": "2025-10-24",
           "age_at_dose": "11mo 3w 4d",
-          "vaccine_code": "10582301000001108",
-          "display": "Prevenar 13 vaccine (product)",
+          "vaccine_code": "16649411000001104",
+          "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
           "assigned_dose_number": 2,
           "within_schedule": false,
           "schedule_notes": [
@@ -178,8 +178,8 @@
         {
           "date": "2025-10-24",
           "age_at_dose": "11mo 3w 4d",
-          "vaccine_code": "9469401000001101",
-          "display": "Menitorix vaccine (product)",
+          "vaccine_code": "9903711000001109",
+          "display": "Menitorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": false,
           "schedule_notes": [
@@ -204,8 +204,8 @@
         {
           "date": "2025-10-24",
           "age_at_dose": "11mo 3w 4d",
-          "vaccine_code": "9312401000001102",
-          "display": "Priorix vaccine (product)",
+          "vaccine_code": "4621611000001106",
+          "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
           "assigned_dose_number": 1,
           "within_schedule": false,
           "schedule_notes": [

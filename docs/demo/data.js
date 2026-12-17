@@ -364,12 +364,12 @@ window.GREENBOOK = {
     "coding_system": "snomed-uk-dm",
     "coding_system_url": "https://snomed.info/sct",
     "valid_from": "2006-11-01",
-    "last_verified": "2026-06-27",
-    "verification_notes": "Concept IDs checked with sct against UK SNOMED release uk_sct2mo_42.2.0_20260603000001z.",
+    "last_verified": "2026-12-17",
+    "verification_notes": "Generic products checked with sct against UK SNOMED CT release uk_sct2mo_43.2.0_20261118000001z, and codelists generated from it.",
     "product": [
       {
-        "code": "13082601000001103",
-        "display": "Infanrix Hexa (product)",
+        "id": "six-in-one",
+        "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
         "product_class": "6-in-1",
         "antigens": [
           "diphtheria",
@@ -378,11 +378,62 @@ window.GREENBOOK = {
           "polio",
           "hib",
           "hepatitis-b"
-        ]
+        ],
+        "generic_products": [
+          "34771611000001101"
+        ],
+        "codelist": "codelists/uk-snomed-dm-six-in-one.codelist",
+        "members": [
+          {
+            "code": "13082601000001103",
+            "term": "Infanrix Hexa"
+          },
+          {
+            "code": "34765711000001102",
+            "term": "Diphtheria/Tetanus/Pertussis(acellular component)/Hepatitis B(surface antigen)/Poliomyelitis(inactivated)/Haemophilus type b conjugate vaccine (adsorbed) powder and suspension for suspension for injection 0.5ml pfs 1 pre-filled disposable inj"
+          },
+          {
+            "code": "34765811000001105",
+            "term": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "34765911000001100",
+            "term": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "34769511000001105",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Hepatitis B (surface antigen) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) powder and suspension for suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "34771611000001101",
+            "term": "Diphtheria + Tetanus + Pertussis + Hepatitis B + Poliomyelitis + Haemophilus influenzae type B vaccine"
+          },
+          {
+            "code": "39367011000001109",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Hepatitis B (surface antigen) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "39367111000001105",
+            "term": "Vaxelis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)"
+          },
+          {
+            "code": "39367211000001104",
+            "term": "Vaxelis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "39494911000001105",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Hepatitis B (surface antigen) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "92521000001102",
+            "term": "Vaxelis"
+          }
+        ],
+        "code": "34765811000001105"
       },
       {
-        "code": "9300601000001102",
-        "display": "Pediacel (product)",
+        "id": "five-in-one",
+        "display": "Pediacel",
         "product_class": "5-in-1",
         "antigens": [
           "diphtheria",
@@ -391,101 +442,621 @@ window.GREENBOOK = {
           "polio",
           "hib"
         ],
-        "notes": "5-in-1; does not include hepatitis B. Used before 2017 6-in-1 introduction. No conforming series in the 2026 schedule; conforms under historical schedule versions that ask for a 5-in-1 primary course."
-      },
-      {
-        "code": "9463401000001103",
-        "display": "Infanrix-IPV + Hib (product)",
-        "product_class": "5-in-1",
-        "antigens": [
-          "diphtheria",
-          "tetanus",
-          "pertussis",
-          "polio",
-          "hib"
+        "generic_products": [
+          "10170711000001107"
         ],
-        "notes": "5-in-1 product class used in the 2006 schedule."
+        "codelist": "codelists/uk-snomed-dm-five-in-one.codelist",
+        "notes": "Does not include hepatitis B. Used for the primary course before the 6-in-1 replaced it in 2017; conforms under the schedule versions that ask for a 5-in-1 course.",
+        "members": [
+          {
+            "code": "10170711000001107",
+            "term": "Diphtheria + Tetanus + Pertussis + Poliomyelitis + Haemophilus influenzae type B vaccine"
+          },
+          {
+            "code": "10776411000001105",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) powder and suspension for suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "10776511000001109",
+            "term": "Infanrix-IPV + Hib vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "10776611000001108",
+            "term": "Infanrix-IPV + Hib vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "10795711000001100",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) powder and suspension for suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "8088711000001108",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) suspension for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "8088811000001100",
+            "term": "Pediacel vaccine suspension for injection 0.5ml vials (sanofi pasteur MSD Ltd)"
+          },
+          {
+            "code": "8088911000001105",
+            "term": "Pediacel vaccine suspension for injection 0.5ml vials (sanofi pasteur MSD Ltd) 1 vial"
+          },
+          {
+            "code": "8100611000001109",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) / Haemophilus type b conjugate vaccine (adsorbed) suspension for injection 0.5ml vials"
+          },
+          {
+            "code": "9300601000001102",
+            "term": "Pediacel"
+          },
+          {
+            "code": "9463401000001103",
+            "term": "Infanrix-IPV + Hib"
+          }
+        ],
+        "code": "9300601000001102"
       },
       {
-        "code": "11978101000001102",
-        "display": "Bexsero (product)",
+        "id": "menb",
+        "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
         "product_class": "MenB",
         "antigens": [
           "meningococcal-b"
-        ]
+        ],
+        "generic_products": [
+          "23611911000001107"
+        ],
+        "codelist": "codelists/uk-snomed-dm-menb.codelist",
+        "notes": "Listed by the Bexsero VMP, not by the VTM Meningococcal group B vaccine, because that VTM also covers Trumenba. Trumenba is licensed from 10 years old, and the Green Book says it is not interchangeable with Bexsero, so a Trumenba dose must not count towards the infant course.",
+        "members": [
+          {
+            "code": "11978101000001102",
+            "term": "Bexsero"
+          },
+          {
+            "code": "23584111000001103",
+            "term": "Generic Bexsero vaccine suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "23584211000001109",
+            "term": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "23584311000001101",
+            "term": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "23611911000001107",
+            "term": "Generic Bexsero vaccine suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "37430611000001107",
+            "term": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (CST Pharma Ltd)"
+          },
+          {
+            "code": "37430711000001103",
+            "term": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (CST Pharma Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "39043211000001100",
+            "term": "Generic Bexsero vaccine suspension for injection 0.5ml pre-filled syringes 10 pre-filled disposable injection"
+          },
+          {
+            "code": "39043911000001109",
+            "term": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 10 pre-filled disposable injection"
+          }
+        ],
+        "code": "23584211000001109"
       },
       {
-        "code": "9558401000001109",
-        "display": "Rotarix (product)",
+        "id": "rotavirus",
+        "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
         "product_class": "Rotavirus",
         "antigens": [
           "rotavirus"
-        ]
+        ],
+        "generic_products": [
+          "10379911000001105"
+        ],
+        "codelist": "codelists/uk-snomed-dm-rotavirus.codelist",
+        "members": [
+          {
+            "code": "10344211000001104",
+            "term": "Rotavirus vaccine live oral suspension 1ml vials 1 ml"
+          },
+          {
+            "code": "10344411000001100",
+            "term": "Rotarix vaccine live powder and solvent for oral suspension 1ml vials (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "10344611000001102",
+            "term": "Rotarix vaccine live powder and solvent for oral suspension 1ml vials (GlaxoSmithKline UK Ltd) 1 ml"
+          },
+          {
+            "code": "10353511000001102",
+            "term": "Rotavirus vaccine live oral suspension 1ml vials"
+          },
+          {
+            "code": "10379911000001105",
+            "term": "Rotavirus vaccine"
+          },
+          {
+            "code": "17992111000001105",
+            "term": "Rotavirus vaccine live oral suspension 1.5ml pre-filled syringes 1 unit dose"
+          },
+          {
+            "code": "17992311000001107",
+            "term": "Rotarix vaccine live oral suspension 1.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "17992711000001106",
+            "term": "Rotarix vaccine live oral suspension 1.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 unit dose"
+          },
+          {
+            "code": "17996111000001109",
+            "term": "Rotavirus vaccine live oral suspension 1.5ml pre-filled syringes"
+          },
+          {
+            "code": "34609811000001101",
+            "term": "Rotavirus vaccine live oral suspension 1.5ml tube 1 tube"
+          },
+          {
+            "code": "34609911000001106",
+            "term": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "34610011000001101",
+            "term": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd) 1 tube"
+          },
+          {
+            "code": "34617511000001108",
+            "term": "Rotavirus vaccine live oral suspension 1.5ml tube"
+          },
+          {
+            "code": "42317311000001101",
+            "term": "Rotavirus vaccine live oral suspension 1.5ml tube 10 tube"
+          },
+          {
+            "code": "42317911000001100",
+            "term": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd) 10 tube"
+          },
+          {
+            "code": "9558401000001109",
+            "term": "Rotarix"
+          }
+        ],
+        "code": "34609911000001106"
       },
       {
-        "code": "10374501000001104",
-        "display": "Prevenar (product)",
+        "id": "pcv",
+        "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
         "product_class": "PCV",
         "antigens": [
           "pneumococcal"
         ],
-        "notes": "Historic PCV product family used before Prevenar 13."
+        "generic_products": [
+          "3439111000001102",
+          "10245211000001108"
+        ],
+        "codelist": "codelists/uk-snomed-dm-pcv.codelist",
+        "notes": "Listed by VMP, not by the VTM Pneumococcal vaccine, because that VTM also covers the polysaccharide vaccine (PPV23), which is not part of the childhood schedule and must not count as PCV. The VMP for Capvaxive (45708411000001107), an adult-only conjugate vaccine with different serotypes, is left out for the same reason.",
+        "members": [
+          {
+            "code": "10230911000001109",
+            "term": "Pneumococcal polysaccharide conjugated vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "10231211000001106",
+            "term": "Prevenar vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+          },
+          {
+            "code": "10231311000001103",
+            "term": "Prevenar vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "10245211000001108",
+            "term": "Pneumococcal polysaccharide conjugated vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "10374501000001104",
+            "term": "Prevenar"
+          },
+          {
+            "code": "10539701000001106",
+            "term": "Synflorix"
+          },
+          {
+            "code": "13668111000001101",
+            "term": "Pneumococcal polysaccharide conjugated vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 10 pre-filled disposable injection"
+          },
+          {
+            "code": "13668211000001107",
+            "term": "Prevenar vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "16649411000001104",
+            "term": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+          },
+          {
+            "code": "16649511000001100",
+            "term": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "16660211000001102",
+            "term": "Synflorix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "16660311000001105",
+            "term": "Synflorix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "21562911000001100",
+            "term": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "3021011000001107",
+            "term": "Pneumococcal polysaccharide conjugated vaccine (adsorbed) suspension for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "3021111000001108",
+            "term": "Prevenar vaccine suspension for injection 0.5ml vials (Wyeth Pharmaceuticals)"
+          },
+          {
+            "code": "3021211000001102",
+            "term": "Prevenar vaccine suspension for injection 0.5ml vials (Wyeth Pharmaceuticals) 1 vial"
+          },
+          {
+            "code": "3439111000001102",
+            "term": "Pneumococcal polysaccharide conjugated vaccine (adsorbed) suspension for injection 0.5ml vials"
+          },
+          {
+            "code": "40600011000001101",
+            "term": "Prevenar 20 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+          },
+          {
+            "code": "40600111000001100",
+            "term": "Prevenar 20 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "40600211000001106",
+            "term": "Prevenar 20 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "40833011000001106",
+            "term": "Vaxneuvance vaccine suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)"
+          },
+          {
+            "code": "40833111000001107",
+            "term": "Vaxneuvance vaccine suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "482491000001107",
+            "term": "Vaxneuvance"
+          }
+        ],
+        "code": "16649411000001104"
       },
       {
-        "code": "10582301000001108",
-        "display": "Prevenar 13 (product)",
-        "product_class": "PCV",
-        "antigens": [
-          "pneumococcal"
-        ]
-      },
-      {
-        "code": "9585401000001106",
-        "display": "NeisVac-C (product)",
+        "id": "menc",
+        "display": "Meningitec vaccine suspension for injection 0.5ml vials (Wyeth Pharmaceuticals)",
         "product_class": "MenC",
         "antigens": [
           "meningococcal-c"
-        ]
+        ],
+        "generic_products": [
+          "9894811000001106"
+        ],
+        "codelist": "codelists/uk-snomed-dm-menc.codelist",
+        "members": [
+          {
+            "code": "13631611000001105",
+            "term": "Meningitec vaccine suspension for injection 0.5ml pre-filled syringes (Nuron Biotech B.V.)"
+          },
+          {
+            "code": "13631711000001101",
+            "term": "Meningitec vaccine suspension for injection 0.5ml pre-filled syringes (Nuron Biotech B.V.) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "24467311000001100",
+            "term": "Meningococcal C conjugate vaccine suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "24467511000001106",
+            "term": "Meningitec vaccine suspension for injection 0.5ml pre-filled syringes (Nuron Biotech B.V.) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "3491311000001107",
+            "term": "Meningococcal C conjugate vaccine suspension for injection 0.5ml vials 10 vial"
+          },
+          {
+            "code": "3491411000001100",
+            "term": "Meningitec vaccine suspension for injection 0.5ml vials (Wyeth Pharmaceuticals)"
+          },
+          {
+            "code": "3491711000001106",
+            "term": "Meningitec vaccine suspension for injection 0.5ml vials (Wyeth Pharmaceuticals) 10 vial"
+          },
+          {
+            "code": "39718511000001102",
+            "term": "Meningococcal C conjugate vaccine suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "39718611000001103",
+            "term": "Meningococcal C conjugate vaccine suspension for injection 0.5ml vials"
+          },
+          {
+            "code": "4793111000001100",
+            "term": "Meningococcal C conjugate vaccine suspension for injection 0.5ml pre-filled syringes 10 pre-filled disposable injection"
+          },
+          {
+            "code": "4793211000001106",
+            "term": "NeisVac-C vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)"
+          },
+          {
+            "code": "4793311000001103",
+            "term": "NeisVac-C vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "7336411000001102",
+            "term": "Meningococcal C conjugate vaccine powder and solvent for suspension for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "7336511000001103",
+            "term": "Meningococcal C conjugate vaccine powder and solvent for suspension for injection 0.5ml vials 10 vial"
+          },
+          {
+            "code": "7336611000001104",
+            "term": "Menjugate vaccine powder and solvent for suspension for injection 0.5ml vials (Novartis Vaccines and Diagnostics Ltd)"
+          },
+          {
+            "code": "7336711000001108",
+            "term": "Menjugate vaccine powder and solvent for suspension for injection 0.5ml vials (Novartis Vaccines and Diagnostics Ltd) 1 vial"
+          },
+          {
+            "code": "7336811000001100",
+            "term": "Menjugate vaccine powder and solvent for suspension for injection 0.5ml vials (Novartis Vaccines and Diagnostics Ltd) 10 vial"
+          },
+          {
+            "code": "7353311000001101",
+            "term": "Meningococcal C conjugate vaccine powder and solvent for suspension for injection 0.5ml vials"
+          },
+          {
+            "code": "9491501000001100",
+            "term": "Meningitec"
+          },
+          {
+            "code": "9491601000001101",
+            "term": "Menjugate"
+          },
+          {
+            "code": "9585401000001106",
+            "term": "NeisVac-C"
+          },
+          {
+            "code": "9894811000001106",
+            "term": "Meningococcal group C vaccine"
+          }
+        ],
+        "code": "3491411000001100"
       },
       {
-        "code": "9469401000001101",
-        "display": "Menitorix (product)",
+        "id": "hib-menc",
+        "display": "Menitorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
         "product_class": "Hib/MenC",
         "antigens": [
           "hib",
           "meningococcal-c"
-        ]
+        ],
+        "generic_products": [
+          "10201211000001100"
+        ],
+        "codelist": "codelists/uk-snomed-dm-hib-menc.codelist",
+        "members": [
+          {
+            "code": "10201211000001100",
+            "term": "Haemophilus influenzae type b + Meningococcal group C vaccine"
+          },
+          {
+            "code": "9469401000001101",
+            "term": "Menitorix"
+          },
+          {
+            "code": "9903611000001100",
+            "term": "Haemophilus type b / Meningococcal C conjugate vaccine powder and solvent for solution for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "9903711000001109",
+            "term": "Menitorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "9903811000001101",
+            "term": "Menitorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd) 1 vial"
+          },
+          {
+            "code": "9904411000001100",
+            "term": "Haemophilus type b / Meningococcal C conjugate vaccine powder and solvent for solution for injection 0.5ml vials"
+          }
+        ],
+        "code": "9903711000001109"
       },
       {
-        "code": "9312401000001102",
-        "display": "Priorix (product)",
+        "id": "mmr",
+        "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
         "product_class": "MMR",
         "antigens": [
           "measles",
           "mumps",
           "rubella"
-        ]
+        ],
+        "generic_products": [
+          "9895811000001107"
+        ],
+        "codelist": "codelists/uk-snomed-dm-mmr.codelist",
+        "members": [
+          {
+            "code": "12882001000001100",
+            "term": "M-M-R II"
+          },
+          {
+            "code": "13968111000001102",
+            "term": "Measles, Mumps and Rubella vaccine (live) powder and solvent for suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "13968211000001108",
+            "term": "M-M-RVAXPRO vaccine powder and solvent for suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)"
+          },
+          {
+            "code": "13968311000001100",
+            "term": "M-M-RVAXPRO vaccine powder and solvent for suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "14015211000001108",
+            "term": "Measles, Mumps and Rubella vaccine (live) powder and solvent for suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "34924711000001102",
+            "term": "Measles, Mumps and Rubella vaccine (live) powder and solvent for solution for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "34925111000001104",
+            "term": "Priorix vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "34925411000001109",
+            "term": "Priorix vaccine powder and solvent for solution for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "34938511000001103",
+            "term": "Measles, Mumps and Rubella vaccine (live) powder and solvent for solution for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "4621411000001108",
+            "term": "Measles, Mumps and Rubella vaccine (live) powder and solvent for solution for injection 0.5ml vials 1 vial"
+          },
+          {
+            "code": "4621611000001106",
+            "term": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "4621711000001102",
+            "term": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd) 1 vial"
+          },
+          {
+            "code": "4639811000001109",
+            "term": "Measles, Mumps and Rubella vaccine (live) powder and solvent for solution for injection 0.5ml vials"
+          },
+          {
+            "code": "4830211000001107",
+            "term": "M-M-R II vaccine powder and solvent for solution for injection 0.5ml vials (Organon Pharma (UK) Ltd)"
+          },
+          {
+            "code": "4830611000001109",
+            "term": "M-M-R II vaccine powder and solvent for solution for injection 0.5ml vials (Organon Pharma (UK) Ltd) 1 vial"
+          },
+          {
+            "code": "9312401000001102",
+            "term": "Priorix"
+          },
+          {
+            "code": "9895811000001107",
+            "term": "Measles + Mumps + Rubella vaccine"
+          },
+          {
+            "code": "9896101000001109",
+            "term": "M-M-RVAXPRO"
+          }
+        ],
+        "code": "4621611000001106"
       },
       {
-        "code": "9238601000001104",
-        "display": "Cervarix (product)",
+        "id": "hpv",
+        "display": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
         "product_class": "HPV",
         "antigens": [
           "hpv"
         ],
-        "notes": "Historic HPV product used in the girls-only programme."
+        "generic_products": [
+          "10894511000001106"
+        ],
+        "codelist": "codelists/uk-snomed-dm-hpv.codelist",
+        "members": [
+          {
+            "code": "10879911000001108",
+            "term": "Human papillomavirus (type 6, 11, 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "10880211000001104",
+            "term": "Gardasil vaccine suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)"
+          },
+          {
+            "code": "10880311000001107",
+            "term": "Gardasil vaccine suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "10893611000001107",
+            "term": "Human papillomavirus (type 6, 11, 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "10894511000001106",
+            "term": "Human papillomavirus vaccine"
+          },
+          {
+            "code": "12238711000001102",
+            "term": "Human papillomavirus (type 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "12238911000001100",
+            "term": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "12239011000001109",
+            "term": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "12240911000001103",
+            "term": "Human papillomavirus (type 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 10 pre-filled disposable injection"
+          },
+          {
+            "code": "12241111000001107",
+            "term": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 10 pre-filled disposable injection"
+          },
+          {
+            "code": "12299011000001104",
+            "term": "Human papillomavirus (type 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "12836501000001104",
+            "term": "Gardasil 9"
+          },
+          {
+            "code": "33493011000001107",
+            "term": "Human papillomavirus (type 6, 11, 16, 18, 31, 33, 45, 52, 58) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "33493111000001108",
+            "term": "Gardasil 9 vaccine suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd)"
+          },
+          {
+            "code": "33493211000001102",
+            "term": "Gardasil 9 vaccine suspension for injection 0.5ml pre-filled syringes (Merck Sharp & Dohme (UK) Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "33494711000001106",
+            "term": "Human papillomavirus (type 6, 11, 16, 18, 31, 33, 45, 52, 58) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "9238601000001104",
+            "term": "Cervarix"
+          },
+          {
+            "code": "9488401000001108",
+            "term": "Gardasil"
+          }
+        ],
+        "code": "12238911000001100"
       },
       {
-        "code": "12836501000001104",
-        "display": "Gardasil 9 (product)",
-        "product_class": "HPV",
-        "antigens": [
-          "hpv"
-        ]
-      },
-      {
-        "code": "9463501000001104",
-        "display": "Infanrix-IPV (product)",
+        "id": "dtap-ipv",
+        "display": "Repevax vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)",
         "product_class": "DTaP/IPV",
         "antigens": [
           "diphtheria",
@@ -493,42 +1064,119 @@ window.GREENBOOK = {
           "pertussis",
           "polio"
         ],
-        "notes": "Pre-school booster product class."
-      },
-      {
-        "code": "9325101000001106",
-        "display": "Repevax (product)",
-        "product_class": "DTaP/IPV",
-        "antigens": [
-          "diphtheria",
-          "tetanus",
-          "pertussis",
-          "polio"
+        "generic_products": [
+          "10167711000001101"
         ],
-        "notes": "Reduced-dose dTaP/IPV product accepted for the Green Book DTaP/IPV or dTaP/IPV pre-school booster class."
-      },
-      {
-        "code": "12218401000001103",
-        "display": "Boostrix-IPV (product)",
-        "product_class": "DTaP/IPV",
-        "antigens": [
-          "diphtheria",
-          "tetanus",
-          "pertussis",
-          "polio"
+        "codelist": "codelists/uk-snomed-dm-dtap-ipv.codelist",
+        "notes": "Includes the reduced-dose dTaP/IPV products, which the Green Book accepts for the pre-school booster.",
+        "members": [
+          {
+            "code": "10167711000001101",
+            "term": "Diphtheria + Tetanus + Pertussis + Poliomyelitis vaccine"
+          },
+          {
+            "code": "12218401000001103",
+            "term": "Boostrix-IPV"
+          },
+          {
+            "code": "26267211000001100",
+            "term": "Boostrix-IPV suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "26267711000001107",
+            "term": "Boostrix-IPV suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "8149011000001102",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "8153411000001106",
+            "term": "Diphtheria / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "8426011000001105",
+            "term": "Infanrix-IPV vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+          },
+          {
+            "code": "8426111000001106",
+            "term": "Infanrix-IPV vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "8881211000001109",
+            "term": "Diphtheria (low dose) / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "8882411000001103",
+            "term": "Repevax vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)"
+          },
+          {
+            "code": "8882711000001109",
+            "term": "Repevax vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "8888711000001107",
+            "term": "Diphtheria (low dose) / Tetanus / Pertussis (acellular component) / Poliomyelitis (inactivated) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "9325101000001106",
+            "term": "Repevax"
+          },
+          {
+            "code": "9463501000001104",
+            "term": "Infanrix-IPV"
+          }
         ],
-        "notes": "Reduced-dose dTaP/IPV product accepted for the Green Book DTaP/IPV or dTaP/IPV pre-school booster class."
+        "code": "8882411000001103"
       },
       {
-        "code": "9326801000001107",
-        "display": "Revaxis (product)",
+        "id": "td-ipv",
+        "display": "Revaxis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)",
         "product_class": "Td/IPV",
         "antigens": [
           "tetanus",
           "diphtheria",
           "polio"
         ],
-        "notes": "Td/IPV - used for teenage booster."
+        "generic_products": [
+          "9896511000001102"
+        ],
+        "codelist": "codelists/uk-snomed-dm-td-ipv.codelist",
+        "members": [
+          {
+            "code": "11122111000001101",
+            "term": "Revaxis vaccine suspension for injection 0.5ml pre-filled syringes (Waymade Healthcare Plc)"
+          },
+          {
+            "code": "11122311000001104",
+            "term": "Revaxis vaccine suspension for injection 0.5ml pre-filled syringes (Waymade Healthcare Plc) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "7374211000001109",
+            "term": "Diphtheria / Tetanus / Poliomyelitis (inactivated) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes 1 pre-filled disposable injection"
+          },
+          {
+            "code": "7374311000001101",
+            "term": "Revaxis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi)"
+          },
+          {
+            "code": "7374511000001107",
+            "term": "Revaxis vaccine suspension for injection 0.5ml pre-filled syringes (Sanofi) 1 pre-filled disposable injection"
+          },
+          {
+            "code": "7386611000001107",
+            "term": "Diphtheria / Tetanus / Poliomyelitis (inactivated) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+          },
+          {
+            "code": "9326801000001107",
+            "term": "Revaxis"
+          },
+          {
+            "code": "9896511000001102",
+            "term": "Diphtheria + Tetanus + Poliomyelitis vaccine"
+          }
+        ],
+        "code": "7374311000001101"
       }
     ]
   },
@@ -545,64 +1193,64 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2024-12-24",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2024-12-24",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2024-12-24",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-01-21",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-01-21",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-01-21",
-            "vaccine_code": "10582301000001108",
-            "display": "Prevenar 13 vaccine (product)",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-02-18",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-02-18",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
@@ -622,64 +1270,64 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2024-12-24",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-12-24",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-12-24",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-01-21",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-01-21",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-01-21",
-            "vaccine_code": "10582301000001108",
-            "display": "Prevenar 13 vaccine (product)",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-02-18",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-02-18",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
@@ -699,8 +1347,8 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2023-10-29",
-            "vaccine_code": "9312401000001102",
-            "display": "Priorix vaccine (product)",
+            "vaccine_code": "4621611000001106",
+            "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
@@ -720,16 +1368,16 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2025-12-24",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": "170370008",
             "procedure_display": "Administration of first dose of six component vaccine (procedure)"
           },
           {
             "date": "2026-01-10",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": "170370008",
             "procedure_display": "Administration of first dose of six component vaccine (procedure)"
@@ -778,96 +1426,96 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2024-12-24",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2024-12-24",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2024-12-24",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-01-21",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-01-21",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-01-21",
-            "vaccine_code": "10582301000001108",
-            "display": "Prevenar 13 vaccine (product)",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-02-18",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-02-18",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-10-24",
-            "vaccine_code": "9312401000001102",
-            "display": "Priorix vaccine (product)",
+            "vaccine_code": "4621611000001106",
+            "display": "Priorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-10-24",
-            "vaccine_code": "10582301000001108",
-            "display": "Prevenar 13 vaccine (product)",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-10-24",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-10-24",
-            "vaccine_code": "9469401000001101",
-            "display": "Menitorix vaccine (product)",
+            "vaccine_code": "9903711000001109",
+            "display": "Menitorix vaccine powder and solvent for solution for injection 0.5ml vials (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
@@ -887,24 +1535,24 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2025-12-24",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-12-31",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-03-01",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
@@ -924,64 +1572,64 @@ window.GREENBOOK = {
         "immunisations": [
           {
             "date": "2025-12-24",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-12-24",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2025-12-24",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-01-21",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-01-21",
-            "vaccine_code": "9558401000001109",
-            "display": "Rotarix vaccine (product)",
+            "vaccine_code": "34609911000001106",
+            "display": "Rotarix vaccine live oral suspension 1.5ml tube (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-01-21",
-            "vaccine_code": "10582301000001108",
-            "display": "Prevenar 13 vaccine (product)",
+            "vaccine_code": "16649411000001104",
+            "display": "Prevenar 13 vaccine suspension for injection 0.5ml pre-filled syringes (Pfizer Ltd)",
             "dose_number": 1,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-02-18",
-            "vaccine_code": "13082601000001103",
-            "display": "Infanrix Hexa vaccine (product)",
+            "vaccine_code": "34765811000001105",
+            "display": "Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 3,
             "procedure_code": null,
             "procedure_display": null
           },
           {
             "date": "2026-02-18",
-            "vaccine_code": "11978101000001102",
-            "display": "Bexsero vaccine (product)",
+            "vaccine_code": "23584211000001109",
+            "display": "Bexsero vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)",
             "dose_number": 2,
             "procedure_code": null,
             "procedure_display": null

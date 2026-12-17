@@ -1,0 +1,72 @@
+{
+  "comment": "A girl born 1998-11-01 with three Cervarix doses in 2011, checked against rules/schedule-uk-2010-12-01.toml on 2012-01-01. Each dose is coded at a different level, as different systems do: the first with the actual product code that NHS England's sandbox records use (12238911000001100), the second with that product's pack, and the third with the generic product. Expect all three to count towards the HPV series, which is complete. Only HPV doses are recorded, so the infant series are behind and so is the headline status.",
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "hpv-cervarix",
+        "birthDate": "1998-11-01",
+        "gender": "female"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "12238911000001100",
+              "display": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/hpv-cervarix"
+        },
+        "occurrenceDateTime": "2011-01-10"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "12239011000001109",
+              "display": "Cervarix vaccine suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd) 1 pre-filled disposable injection"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/hpv-cervarix"
+        },
+        "occurrenceDateTime": "2011-02-14"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Immunization",
+        "status": "completed",
+        "vaccineCode": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "12299011000001104",
+              "display": "Human papillomavirus (type 16, 18) vaccine (adsorbed) suspension for injection 0.5ml pre-filled syringes"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/hpv-cervarix"
+        },
+        "occurrenceDateTime": "2011-07-18"
+      }
+    }
+  ]
+}

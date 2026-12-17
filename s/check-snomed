@@ -7,12 +7,14 @@
 #
 #   s/check-snomed
 #
-# Each antigen's snomed_concept and each product's code must be an active
-# concept in the release, and its fully specified name must equal the file's
-# snomed_description (for an antigen) or display (for a product). A code that
-# exists but names an unrelated concept fails, which is the point: in December
-# 2026 four antigen codes, first written from memory, resolved to a procedure,
-# two other disorders and nothing.
+# Each antigen's snomed_concept and each product map entry's generic products
+# must be active concepts in the release, and each fully specified name must
+# equal what the file says: the antigen's snomed_description, or the comment
+# after the generic product's code. A code that exists but names an unrelated
+# concept fails, which is the point: in December 2026 four antigen codes, first
+# written from memory, resolved to a procedure, two other disorders and
+# nothing. Then every generated codelist in rules/codelists/ must pass
+# `sct codelist validate`.
 #
 # Checks rules/schedule-*.toml, rules/product-map-*.toml and the antigen
 # registries of conformance/rules/schedule-*.toml. The product codes in
@@ -38,15 +40,15 @@ fi
 # Codes that are known to fail, each with the reason it is still there. A code
 # here is reported on every run instead of failing, and an entry whose code no
 # longer appears in the files fails, so this list cannot go stale.
-declare -A known_exceptions=(
-  [10582301000001108]="inactive Prevenar 13 concept, used by the product map and fixtures; roadmap R24 replaces it (spec/queries.md, question 1)"
-)
+declare -A known_exceptions=()
 
-# One tab-separated line per antigen or product: file, kind, id, code, name.
+# One tab-separated line per antigen or generic product: file, kind, id, code,
+# name. A generic product is a line `"<code>", # <name>` inside the
+# `generic_products = [ ... ]` array of a [[product]] entry.
 extract() {
   awk -v file="$1" '
     function flush() {
-      if (kind != "") print file "\t" kind "\t" id "\t" code "\t" name
+      if (kind == "antigen") print file "\tantigen\t" id "\t" code "\t" name
       kind = id = code = name = ""
     }
     function value() { v = $0; sub(/^[a-z_]+ = "/, "", v); sub(/"[[:space:]]*$/, "", v); return v }
@@ -56,8 +58,15 @@ extract() {
     kind == "antigen" && /^id = "/ { id = value() }
     kind == "antigen" && /^snomed_concept = "/ { code = value() }
     kind == "antigen" && /^snomed_description = "/ { name = value() }
-    kind == "product" && /^code = "/ { code = value(); id = code }
-    kind == "product" && /^display = "/ { name = value() }
+    kind == "product" && /^id = "/ { id = value() }
+    kind == "product" && /^generic_products = \[/ { in_generic = 1; next }
+    in_generic && /^\]/ { in_generic = 0; next }
+    in_generic && match($0, /^[[:space:]]*"[^"]+"/) {
+      g = substr($0, RSTART, RLENGTH); gsub(/[[:space:]"]/, "", g)
+      n = $0; sub(/^[^#]*#[[:space:]]*/, "", n)
+      if (index($0, "#") == 0) n = ""
+      print file "\tgeneric product of " id "\t" g "\t" g "\t" n
+    }
     END { flush() }
   ' "$1"
 }
@@ -126,10 +135,21 @@ for code in "${!known_exceptions[@]}"; do
   fi
 done
 
+codelists=0
+for codelist in rules/codelists/*.codelist; do
+  [ -e "$codelist" ] || continue
+  codelists=$((codelists + 1))
+  if ! report="$(sct codelist validate "$codelist" 2>&1)"; then
+    echo "FAIL  $codelist does not pass sct codelist validate:"
+    printf '%s\n' "$report" | sed 's/^/      /'
+    failed=1
+  fi
+done
+
 default_database="sct's default database"
 database="${SCT_DB:-$default_database}"
 if [ "$failed" -eq 1 ]; then
   echo "Checked against $database." >&2
   exit 1
 fi
-echo "SNOMED CT codes OK against $database: $checked entries, ${#fsn_of[@]} distinct codes, each active and matching its fully specified name, apart from ${#known_exceptions[@]} known exception(s)."
+echo "SNOMED CT codes OK against $database: $checked entries, ${#fsn_of[@]} distinct codes, each active and matching its fully specified name, apart from ${#known_exceptions[@]} known exception(s); $codelists codelists pass sct codelist validate."

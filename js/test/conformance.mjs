@@ -31,6 +31,12 @@ function toml(relPath) {
   return JSON.parse(execFileSync('python3', ['-c', py, join(repo, relPath)], { encoding: 'utf8' }));
 }
 
+// A product map with each entry's codelist attached, read relative to the map.
+function productMap(relPath) {
+  const dir = dirname(join(repo, relPath));
+  return gb.attachCodelists(toml(relPath), (p) => readFileSync(join(dir, p), 'utf8'));
+}
+
 // Canonicalise for an order-independent deep comparison across languages.
 function canon(v) {
   if (Array.isArray(v)) return v.map(canon);
@@ -45,7 +51,7 @@ const cases = JSON.parse(readFileSync(join(repo, 'conformance/cases.json'), 'utf
 let failures = 0;
 for (const c of cases) {
   const schedule = toml(c.schedule);
-  const products = toml(c.products);
+  const products = productMap(c.products);
   const record = gb.parseFhirBundle(readFileSync(join(repo, 'conformance/fixtures', c.fixture), 'utf8'));
   const result = gb.evaluate(record, schedule, products, c.evaluated_at);
   delete result.by_antigen; // JS-only coverage view; not part of the goldens

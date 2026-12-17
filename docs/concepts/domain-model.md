@@ -27,7 +27,13 @@ A series a child is not eligible for is shown as not applicable and does not aff
 
 A product protects against one or more antigens. The product map records which:
 
-> Infanrix Hexa (6-in-1): diphtheria, tetanus, pertussis, polio, Hib and hepatitis B
+> 6-in-1 vaccine (Infanrix Hexa, Vaxelis): diphtheria, tetanus, pertussis, polio, Hib and hepatitis B
+
+## Matching the codes in real records
+
+Records code the same vaccine in different ways: the actual product a manufacturer makes ("Infanrix Hexa vaccine powder and suspension for suspension for injection 0.5ml pre-filled syringes (GlaxoSmithKline UK Ltd)"), its pack, its brand ("Infanrix Hexa"), or the generic product. SNOMED CT ties all of these to one generic product.
+
+So the product map is written at the level of the generic product, and for each entry a codelist, generated with [sct](https://github.com/pacharanero/sct), lists every code that counts as it. A dose recorded at any of those levels matches. A code in none of the codelists is reported as an unknown product for a person to check.
 
 ## Product class
 
@@ -50,7 +56,9 @@ Schedule (jurisdiction, valid_from)
     └── Dose 3   target 16 weeks, earliest 14 weeks, at least 4 weeks after dose 2
 
 Product map (coding system, valid_from)
-└── Infanrix Hexa (SNOMED ...)    class: 6-in-1    antigens: diphtheria, tetanus, pertussis, polio, Hib, hepatitis B
+└── 6-in-1 vaccine    class: 6-in-1    antigens: diphtheria, tetanus, pertussis, polio, Hib, hepatitis B
+    ├── generic product: Diphtheria + Tetanus + Pertussis + Hepatitis B + Poliomyelitis + Hib vaccine
+    └── codelist: 11 codes, including Infanrix Hexa and Vaxelis, their packs and their brands
 ```
 
-A recorded dose of Infanrix Hexa is class `6-in-1`, so it counts towards the 6-in-1 primary series. It also protects against Hib, but that is the separate question of coverage.
+A recorded dose of Infanrix Hexa, coded at any of those levels, is class `6-in-1`, so it counts towards the 6-in-1 primary series. It also protects against Hib, but that is the separate question of coverage.
