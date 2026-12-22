@@ -24,12 +24,13 @@ language = "en-GB"
 [schedule]
 valid_from = "2014-09-01"
 valid_to = "2015-08-31"
-supersedes = "2010-12-01"
+supersedes = "2013-06-01"
 source_document = "Green Book Chapter 11, April 2014, Table 11.1"
 source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20140607041311mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/307609/2902222_Green_Book_Chapter_11_v2_2_final.pdf"
 change_summary = """
-  Adds rotavirus and the teenage MenC booster, removes the 4-month MenC dose,
-  and models the two-dose HPV schedule taking effect on 1 September 2014.
+  HPV becomes two doses, from 1 September 2014. Chapter 11 also records the
+  changes of 2013 in schedule-uk-2013-06-01.toml: the 4-month MenC dose
+  withdrawn, rotavirus added and the teenage MenC booster added.
 """
 
 # ---------- SERIES ----------

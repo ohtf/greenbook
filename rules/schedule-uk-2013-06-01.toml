@@ -1,0 +1,368 @@
+# =============================================================================
+# UK routine immunisation schedule from 1 June 2013
+# =============================================================================
+# Source: Public Health England, "Routine childhood immunisations from June
+# 2013" (A4 poster, published 30 May 2013), in the UK Government Web Archive.
+# Green Book chapter 11 does not describe this schedule: a revised chapter was
+# published on 7 May 2013 and withdrawn on 14 May, and the December 2010
+# chapter stayed in place until April 2014. PHE's "complete routine
+# immunisation schedule 2013/14" gives the same childhood schedule.
+#
+# Also used:
+#
+# - The NHS England, PHE and Department of Health letter "Changes to the
+#   schedule for meningococcal serogroup C conjugate vaccine" (7 May 2013).
+#   From 1 June 2013 the second infant MenC dose, at four months, is removed;
+#   child health systems stopped scheduling it from that date. An adolescent
+#   booster "at around 14 years (school year 10)" is added for the 2013/14
+#   school year, given with Td/IPV.
+# - The letter "Important changes to the national immunisation programme in
+#   2013-14, and introduction of rotavirus vaccination for babies at two and
+#   three months" (30 April 2013): rotavirus vaccine from 1 July 2013 at two and
+#   three months. Vaccine Update 202 (May/June 2013) limits it to babies born on
+#   or after 1 May 2013, who were two months old from 1 July, so the poster's
+#   "(from July)" is modelled as that birth cohort.
+#
+# evaluate-auto decides the teenage booster at 14 years. It expects it of
+# children who turned 14 from 1 June 2013, that is, born on or after
+# 1 June 1999. Those born from September 1998 to May 1999, in school year 10 in
+# 2013/14, were also offered it; evaluate-auto reports a dose they had as an
+# extra dose outside the schedule, and does not expect it of them.
+#
+# HPV stays at three doses, as in schedule-uk-2010-12-01.toml. greenbook times
+# HPV by age, the first dose at 12, but the programme ran by school year 8.
+# Girls born on or after 1 September 2001 turned 12 while this version was in
+# force but reached school year 8 in September 2014, when the course became
+# two doses (schedule-uk-2014-09-01.toml), so doses 2 and 3 here exclude them.
+# See spec/queries.md.
+#
+# Seasonal influenza, shingles and other adult entries are not modelled.
+# =============================================================================
+
+[jurisdiction]
+country = "UK"
+country_name = "United Kingdom"
+schedule_authority = "Public Health England"
+product_coding_system = "snomed-uk-dm"
+language = "en-GB"
+
+[schedule]
+valid_from = "2013-06-01"
+valid_to = "2014-08-31"
+supersedes = "2010-12-01"
+source_document = "Routine childhood immunisations from June 2013, Public Health England"
+source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20130627114258mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/204061/DoH_Imm_schedule_poster_A4_2013_07_accessible.pdf"
+change_summary = """
+  The second infant MenC dose, at 4 months, is withdrawn. Rotavirus vaccine at
+  2 and 3 months for babies born on or after 1 May 2013, and a MenC booster at
+  around 14 years, introduced during the 2013/14 school year.
+"""
+
+# ---------- SERIES ----------
+
+[[series]]
+id = "5in1-primary"
+display_name = "5-in-1"
+description = "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio and Hib."
+programme = "5-in-1"
+accepts = ["5-in-1"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+earliest_age = "6 weeks"
+
+[[series.dose]]
+number = 2
+target_age = "3 months"
+min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 3
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "pcv-primary"
+display_name = "PCV (pneumococcal)"
+description = "Immunisation against pneumococcal disease."
+programme = "pcv"
+accepts = ["PCV"]
+antigens = ["pneumococcal"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+
+[[series.dose]]
+number = 2
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 3
+target_age = "12 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "rotavirus-primary"
+display_name = "Rotavirus"
+description = "Primary immunisation against rotavirus gastroenteritis."
+programme = "rotavirus"
+accepts = ["Rotavirus"]
+antigens = ["rotavirus"]
+
+[series.eligibility]
+population = "all"
+born_on_or_after = "2013-05-01"
+notes = "First dose should not be given to babies older than 15 weeks; second dose should not be given if the child is over 24 weeks. Offered from 1 July 2013 to babies born on or after 1 May 2013."
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+earliest_age = "6 weeks"
+latest_age = "14 weeks 6 days"
+
+[[series.dose]]
+number = 2
+target_age = "3 months"
+min_interval_from_previous = "4 weeks"
+latest_age = "23 weeks 6 days"
+
+
+[[series]]
+id = "menc-primary"
+display_name = "MenC"
+description = "Primary immunisation against meningococcal group C disease."
+programme = "menc"
+accepts = ["MenC"]
+antigens = ["meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 months"
+
+
+[[series]]
+id = "hib-menc-booster"
+display_name = "Hib/MenC booster"
+description = "Booster providing additional protection against Hib and meningococcal group C."
+programme = "hib-menc"
+accepts = ["Hib/MenC"]
+antigens = ["hib", "meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+
+
+[[series]]
+id = "mmr-primary"
+display_name = "MMR (first dose)"
+description = "First dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+
+
+[[series]]
+id = "dtap-ipv-preschool-booster"
+display_name = "DTaP/IPV pre-school booster"
+description = "Pre-school booster against diphtheria, tetanus, pertussis and polio."
+programme = "dtap-ipv"
+accepts = ["DTaP/IPV"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+
+
+[[series]]
+id = "mmr-second"
+display_name = "MMR (second dose)"
+description = "Second dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+min_interval_from_previous = "1 month"
+
+
+[[series]]
+id = "hpv-primary"
+display_name = "HPV"
+description = "Girls-only human papillomavirus vaccination programme."
+programme = "hpv"
+accepts = ["HPV"]
+antigens = ["hpv"]
+
+[series.eligibility]
+population = "female"
+notes = "Three injections. Doses 2 and 3 are for girls born before 1 September 2001: younger girls reached school year 8 from September 2014, when the course became two doses."
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+earliest_age = "11 years 6 months"
+
+[[series.dose]]
+number = 2
+target_age = "12 years 1 month"
+min_interval_from_previous = "1 month"
+
+[series.dose.eligibility]
+born_before = "2001-09-01"
+
+[[series.dose]]
+number = 3
+target_age = "12 years 6 months"
+min_interval_from_previous = "3 months"
+
+[series.dose.eligibility]
+born_before = "2001-09-01"
+
+
+[[series]]
+id = "td-ipv-booster"
+display_name = "Td/IPV booster"
+description = "Teenage booster against tetanus, diphtheria and polio."
+programme = "td-ipv"
+accepts = ["Td/IPV"]
+antigens = ["tetanus", "diphtheria", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "14 years"
+earliest_age = "13 years"
+
+
+[[series]]
+id = "menc-teenage-booster"
+display_name = "MenC teenage booster"
+description = "Teenage booster against meningococcal group C disease."
+programme = "menc"
+accepts = ["MenC"]
+antigens = ["meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+notes = "Introduced during the 2013/14 school year, in school year 10 at first, alongside Td/IPV."
+
+[[series.dose]]
+number = 1
+target_age = "14 years"
+earliest_age = "13 years"
+
+
+# ---------- ANTIGEN REGISTRY ----------
+# SNOMED CT concepts checked with s/check-snomed against the UK release
+# uk_sct2mo_43.2.0_20261118000001z on 2026-12-22.
+
+[[antigen]]
+id = "diphtheria"
+display_name = "Diphtheria"
+snomed_concept = "397430003"
+snomed_description = "Diphtheria caused by Corynebacterium diphtheriae (disorder)"
+
+[[antigen]]
+id = "tetanus"
+display_name = "Tetanus"
+snomed_concept = "76902006"
+snomed_description = "Tetanus (disorder)"
+
+[[antigen]]
+id = "pertussis"
+display_name = "Pertussis (whooping cough)"
+snomed_concept = "27836007"
+snomed_description = "Pertussis (disorder)"
+
+[[antigen]]
+id = "polio"
+display_name = "Poliomyelitis"
+snomed_concept = "398102009"
+snomed_description = "Acute poliomyelitis (disorder)"
+
+[[antigen]]
+id = "hib"
+display_name = "Haemophilus influenzae type b (Hib)"
+snomed_concept = "709410003"
+snomed_description = "Haemophilus influenzae type b infection (disorder)"
+
+[[antigen]]
+id = "rotavirus"
+display_name = "Rotavirus"
+snomed_concept = "18624000"
+snomed_description = "Disease caused by Rotavirus (disorder)"
+
+[[antigen]]
+id = "meningococcal-c"
+display_name = "Meningococcal group C"
+snomed_concept = "1388517009"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
+
+[[antigen]]
+id = "pneumococcal"
+display_name = "Pneumococcal disease"
+snomed_concept = "16814004"
+snomed_description = "Pneumococcal infectious disease (disorder)"
+
+[[antigen]]
+id = "measles"
+display_name = "Measles"
+snomed_concept = "14189004"
+snomed_description = "Measles (disorder)"
+
+[[antigen]]
+id = "mumps"
+display_name = "Mumps"
+snomed_concept = "36989005"
+snomed_description = "Mumps (disorder)"
+
+[[antigen]]
+id = "rubella"
+display_name = "Rubella"
+snomed_concept = "36653000"
+snomed_description = "Rubella (disorder)"
+
+[[antigen]]
+id = "hpv"
+display_name = "Human papillomavirus (HPV)"
+snomed_concept = "240532009"
+snomed_description = "Human papillomavirus infection (disorder)"

@@ -17,8 +17,8 @@ greenbook needs this history as data, because a child's vaccinations are judged 
 | 1 July 2016 | The last vaccine against MenC given to babies, at 12 weeks, is withdrawn. | Babies whose 12-week visit is from that date |
 | 1 September 2015 | MenB vaccine is added for babies. The teenage booster against MenC is replaced by MenACWY. | MenB is for babies born on or after 1 July 2015 |
 | 1 September 2014 | The HPV course becomes two injections instead of three. | Girls aged 12 to 13 |
-| 1 July 2013 | Rotavirus vaccine is added. | All babies |
-| 1 June 2013 | The MenC dose at four months is withdrawn, and a MenC booster for teenagers is added. | All children |
+| 1 July 2013 | Rotavirus vaccine is added. | Babies born on or after 1 May 2013 |
+| 1 June 2013 | The MenC dose at four months is withdrawn, and a MenC booster for teenagers is added during the 2013/14 school year. | Babies who reach four months from that date, and teenagers in school year 10 from September 2013 |
 | Autumn 2013 | An annual flu vaccine for children is introduced in stages. | From two and three year olds, extending to all children aged two to 16 |
 | September 2008 | Girls aged 12 to 13 are offered HPV vaccine in three injections. | Girls aged 12 to 13 |
 
@@ -98,16 +98,18 @@ Source: the footnote in Green Book chapter 11 as it stood in April 2014.
 
 ### 1 July 2013: rotavirus vaccine is added
 
-Babies receive rotavirus vaccine at two and three months. It is given by mouth, in two doses four weeks apart.
+Babies receive rotavirus vaccine at two and three months. It is given by mouth, in two doses four weeks apart. It was offered to babies born on or after 1 May 2013, who were two months old from 1 July.
 
-Source: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf).
+Sources: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf), and [Vaccine Update 202](https://assets.publishing.service.gov.uk/media/5a7c80b1e5274a559005a509/vaccineUpdate202.pdf) of May and June 2013.
 
 ### 1 June 2013: MenC changes
 
-- The MenC dose at four months is withdrawn.
-- A MenC booster is added in the teenage years, in place of the dose that was withdrawn.
+- The MenC dose at four months is withdrawn from 1 June 2013.
+- A MenC booster is added at around 14, given with the teenage Td/IPV booster, in place of the dose that was withdrawn. It started during the 2013/14 school year, in school year 10, with the intention of moving it to school year 9.
 
-Sources: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf), and the update note of 7 May 2013 on [Green Book chapter 11](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11).
+A revised Green Book chapter 11 showing these changes was published on 7 May 2013 and withdrawn a week later. The December 2010 chapter stayed in place until April 2014, so the schedule for this period comes from Public Health England's poster of the routine schedule from June 2013.
+
+Sources: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf), the MenC letter of 7 May 2013, [Routine childhood immunisations from June 2013](https://webarchive.nationalarchives.gov.uk/ukgwa/20130627114258mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/204061/DoH_Imm_schedule_poster_A4_2013_07_accessible.pdf), and the update notes of May 2013 on [Green Book chapter 11](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11).
 
 ### Autumn 2013: children's flu vaccine begins
 
@@ -143,13 +145,13 @@ Changes before 2006 are not recorded here. greenbook does not yet hold documents
 
 ## What greenbook has captured as data
 
-greenbook holds ten schedule files in `rules/`. Together they do not yet cover this history.
+greenbook holds eleven schedule files in `rules/`. Together they do not yet cover this history.
 
 | Change | Captured in a schedule file |
 | --- | --- |
 | The schedule as printed in 2006 | Yes, `schedule-uk-2006-11-01.toml` |
-| HPV vaccine for girls, from 2008 | Yes, `schedule-uk-2010-12-01.toml` |
-| Rotavirus vaccine and the MenC changes, from 2013 | Yes, `schedule-uk-2014-09-01.toml` |
+| HPV vaccine for girls, from 2008 | Only from December 2010, in `schedule-uk-2010-12-01.toml`; not yet from September 2008 |
+| Rotavirus vaccine and the MenC changes, from 2013 | Yes, `schedule-uk-2013-06-01.toml` |
 | HPV in two injections, from 2014 | Yes, `schedule-uk-2014-09-01.toml` |
 | MenB and MenACWY from September 2015 | Yes, `schedule-uk-2015-09-01.toml` |
 | The baby dose of MenC withdrawn, July 2016 | Yes, `schedule-uk-2016-07-01.toml` |
@@ -161,6 +163,6 @@ greenbook holds ten schedule files in `rules/`. Together they do not yet cover t
 | MMRV and varicella from 1 January 2026 | Yes, `schedule-uk-2026-01-01.toml` |
 | The children's flu vaccine | No; it is an annual seasonal programme, deferred |
 
-The schedules from September 2015 to September 2019 are written from Public Health England's complete routine immunisation schedule of each date, with the letter that announced each change. The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
+The schedule from 1 June 2013 is written from Public Health England's poster of the routine schedule from June 2013, with the letters of 30 April and 7 May 2013. The schedules from September 2015 to September 2019 are written from Public Health England's complete routine immunisation schedule of each date, with the letter that announced each change. The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
 
-There are two periods with no schedule file at all: from 7 May 2013 to 31 August 2014, and from 1 January 2020 to 31 August 2023.
+From November 2006 there is one period with no schedule file at all, from 1 January 2020 to 31 August 2023. HPV vaccine from September 2008 to November 2010 is not yet captured: the 2006 schedule file runs to 30 November 2010 without it.

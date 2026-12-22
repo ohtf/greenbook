@@ -55,6 +55,7 @@ source = "UK Government Web Archive capture of GOV.UK PDF"
 capture_timestamp = "20130627114320"
 url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20130627114320mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/198714/Chapter_11_The_UK_immunisation_schedule.pdf"
 govuk_change_note = "Updated the immunisation schedule to reflect the removal of the MenC vaccination at four months of age and the introduction of a booster vaccination around 14 years of age."
+notes = "The revised chapter was removed from GOV.UK on 14 May 2013 (change note: \"Latest version of chapter removed. To be republished at a later date.\"). This capture of 27 June 2013 is the December 2010 chapter, which stayed in place until 30 April 2014."
 
 [[document]]
 id = "green-book-chapter-11-2014-04-30"

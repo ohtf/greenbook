@@ -633,3 +633,79 @@ fn hpv_for_the_first_boys_offered_it_is_one_series_of_two_doses() {
         NaiveDate::from_ymd_opt(2006, 9, 1)
     );
 }
+
+fn series_dose_ages(historical: &greenbook::HistoricalSchedule, id: &str) -> Vec<(u32, String)> {
+    historical
+        .schedule
+        .series
+        .iter()
+        .filter(|s| s.id == id)
+        .flat_map(|s| s.dose.iter())
+        .map(|d| (d.number, d.target_age.to_string()))
+        .collect()
+}
+
+#[test]
+fn children_born_around_the_2013_changes_follow_their_cohort() {
+    // The second infant MenC dose, at 4 months, went from 1 June 2013.
+    assert_eq!(
+        series_dose_ages(&uk_schedule_for("2013-01-31", "2014-06-01"), "menc-primary"),
+        [(1, "3 months".to_string()), (2, "4 months".to_string())]
+    );
+    assert_eq!(
+        series_dose_ages(&uk_schedule_for("2013-02-01", "2014-06-01"), "menc-primary"),
+        [(1, "3 months".to_string())]
+    );
+
+    // Rotavirus from 1 July 2013, for babies born on or after 1 May 2013.
+    assert!(series_dose_ages(
+        &uk_schedule_for("2013-04-30", "2014-06-01"),
+        "rotavirus-primary"
+    )
+    .is_empty());
+    assert_eq!(
+        series_dose_ages(
+            &uk_schedule_for("2013-05-01", "2014-06-01"),
+            "rotavirus-primary"
+        ),
+        [(1, "2 months".to_string()), (2, "3 months".to_string())]
+    );
+}
+
+#[test]
+fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
+    // Girls born on or after 1 September 2001 reached school year 8 in
+    // September 2014, when HPV became two doses, but turned 12 while the
+    // three-dose 2013 version was in force. Their infant doses fall before
+    // the 2006 version, so the test moves its start back to reach them.
+    let dir = temp_rules_dir("hpv-2014");
+    for entry in fs::read_dir(repo_path("rules")).unwrap() {
+        let path = entry.unwrap().path();
+        let name = path.file_name().unwrap().to_str().unwrap().to_string();
+        if name.starts_with("schedule-uk-") && name.ends_with(".toml") {
+            let text = fs::read_to_string(&path)
+                .unwrap()
+                .replace("valid_from = \"2006-11-01\"", "valid_from = \"1990-01-01\"");
+            fs::write(dir.join(name), text).unwrap();
+        }
+    }
+    let hpv = |dob: &str| {
+        let historical = load_effective_schedule_for_date(
+            &dir,
+            "UK",
+            dob.parse().unwrap(),
+            "2017-12-01".parse().unwrap(),
+        )
+        .unwrap();
+        series_dose_ages(&historical, "hpv-primary")
+    };
+    let three = vec![
+        (1, "12 years".to_string()),
+        (2, "12 years 1 month".to_string()),
+        (3, "12 years 6 months".to_string()),
+    ];
+    let two = vec![(1, "12 years".to_string()), (2, "13 years".to_string())];
+    assert_eq!(hpv("2001-08-31"), three);
+    assert_eq!(hpv("2001-09-01"), two);
+    assert_eq!(hpv("2002-02-15"), two);
+}

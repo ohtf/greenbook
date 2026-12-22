@@ -110,7 +110,8 @@ cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
 ```text
 Schedule versions:
 2006-11-01  effective_to=2010-12-01  rules/schedule-uk-2006-11-01.toml  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
-2010-12-01  effective_to=2013-05-07  rules/schedule-uk-2010-12-01.toml  Green Book Chapter 11, December 2010, Table 11.1
+2010-12-01  effective_to=2013-06-01  rules/schedule-uk-2010-12-01.toml  Green Book Chapter 11, December 2010, Table 11.1
+2013-06-01  effective_to=2014-09-01  rules/schedule-uk-2013-06-01.toml  Routine childhood immunisations from June 2013, Public Health England
 2014-09-01  effective_to=2015-09-01  rules/schedule-uk-2014-09-01.toml  Green Book Chapter 11, April 2014, Table 11.1
 2015-09-01  effective_to=2016-07-01  rules/schedule-uk-2015-09-01.toml  The routine immunisation schedule from summer 2015, Public Health England
 2016-07-01  effective_to=2017-08-01  rules/schedule-uk-2016-07-01.toml  The routine immunisation schedule from summer 2016, Public Health England

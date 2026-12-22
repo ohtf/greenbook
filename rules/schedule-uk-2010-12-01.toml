@@ -5,8 +5,10 @@
 # Derived from Table 11.1 "Schedule for the UK's routine childhood
 # immunisations" in the December 2010 Chapter 11 PDF later published on GOV.UK.
 #
-# This slice is explicitly bounded before the May 2013 schedule update. Later
-# MenC/rotavirus/HPV changes need their own source-derived schedule files.
+# Ends on 31 May 2013: the second infant MenC dose was withdrawn from 1 June
+# 2013, in schedule-uk-2013-06-01.toml. A revised chapter 11 published on
+# 7 May 2013 was withdrawn a week later, and this chapter stayed in place until
+# April 2014.
 # =============================================================================
 
 [jurisdiction]
@@ -18,7 +20,7 @@ language = "en-GB"
 
 [schedule]
 valid_from = "2010-12-01"
-valid_to = "2013-05-06"
+valid_to = "2013-05-31"
 supersedes = "2006-11-01"
 source_document = "Green Book Chapter 11, December 2010, Table 11.1"
 source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20130504233315mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/147874/Green-Book-Chapter-11.pdf"
