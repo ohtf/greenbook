@@ -7,7 +7,7 @@ use crate::versions::{covers, effective_ends, RangeProblem};
 use chrono::NaiveDate;
 use serde::Deserialize;
 use serde::Serialize;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -257,34 +257,33 @@ pub fn effective_schedule_for_versions(
     effective.series.clear();
     effective.antigen.clear();
 
+    let chosen = choose_dose_slots(versions, country, dob, evaluated_at)?;
+
     let mut index_by_id: HashMap<String, usize> = HashMap::new();
     let mut antigen_by_id: BTreeMap<String, Antigen> = BTreeMap::new();
     let mut used_counts: HashMap<NaiveDate, usize> = HashMap::new();
 
-    for version in versions {
-        for series in &version.schedule.series {
-            let mut selected = Vec::new();
-            for dose in &series.dose {
-                let due_at = dose_due_at(dose, dob);
-                let selector_date = due_at.min(evaluated_at);
-                let selected_version = version_for_date(versions, country, selector_date)?;
-                if selected_version.schedule.schedule.valid_from
-                    == version.schedule.schedule.valid_from
-                {
-                    selected.push(dose.clone());
-                    *used_counts
-                        .entry(version.schedule.schedule.valid_from)
-                        .or_default() += 1;
-                }
-            }
-
+    for (vi, version) in versions.iter().enumerate() {
+        for (si, series) in version.schedule.series.iter().enumerate() {
+            let selected: Vec<Dose> = series
+                .dose
+                .iter()
+                .enumerate()
+                .filter(|(di, _)| chosen.contains(&(vi, si, *di)))
+                .map(|(_, dose)| dose.clone())
+                .collect();
             if selected.is_empty() {
                 continue;
             }
+            *used_counts
+                .entry(version.schedule.schedule.valid_from)
+                .or_default() += selected.len();
 
-            selected.sort_by_key(|dose| dose.target_age.to_date(dob));
             let mut selected_series = series.clone();
             selected_series.dose = selected;
+            selected_series
+                .dose
+                .sort_by_key(|dose| dose.target_age.to_date(dob));
             for antigen in &version.schedule.antigen {
                 antigen_by_id
                     .entry(antigen.id.clone())
@@ -319,7 +318,7 @@ pub fn effective_schedule_for_versions(
             country: country.to_string(),
             dob,
             evaluated_at,
-            rule: "dose slots are selected from the schedule version in force when each dose first became due; not-yet-due slots are projected from the version in force on evaluated_at".into(),
+            rule: "each dose (series and dose number) is taken from the schedule version in force on the earliest date any version scheduled it before that version ended; not-yet-due doses are projected from the version in force on evaluated_at".into(),
             versions: versions_used,
         },
     })
@@ -360,6 +359,87 @@ fn version_for_date<'a>(
             country: country.to_string(),
             date: date.to_string(),
         })
+}
+
+/// A dose slot: indices of the version, the series within it, and the dose
+/// within that series.
+type SlotIndex = (usize, usize, usize);
+
+/// The dose slots that make up one child's effective schedule.
+///
+/// A dose is identified across versions by its series id and dose number. When
+/// versions schedule it at different ages, taking each version's slot only if
+/// that version was in force on the slot's own date gives a child the dose
+/// twice or not at all wherever the change date falls between the two dates.
+/// So each dose is decided once, on the earliest date that any version
+/// scheduled it for this child, counting only versions still in force on the
+/// date they scheduled it (a 2014 slot at 8 weeks says nothing about a baby
+/// born in 2025). Only versions known on the evaluation date count, so doses
+/// not yet due are projected from the version in force then, as before. The
+/// version in force on the decision date supplies the dose, or leaves it out
+/// if it has none. For the change of 1 July 2025 this puts a
+/// baby's 12- and 16-week doses on the same side of the change, decided by
+/// the 12-week appointment, as the letter of 30 April 2025 does.
+///
+/// Doses for a birth cohort that excludes the child are ignored. Any slot
+/// date, up to the evaluation date, that no version covers is an error.
+fn choose_dose_slots(
+    versions: &[ScheduleVersion],
+    country: &str,
+    dob: NaiveDate,
+    evaluated_at: NaiveDate,
+) -> Result<HashSet<SlotIndex>, ScheduleError> {
+    let mut slots: BTreeMap<(&str, u32), Vec<(SlotIndex, NaiveDate)>> = BTreeMap::new();
+    for (vi, version) in versions.iter().enumerate() {
+        for (si, series) in version.schedule.series.iter().enumerate() {
+            let eligibility = &series.eligibility;
+            if !in_birth_cohort(dob, eligibility.born_on_or_after, eligibility.born_before) {
+                continue;
+            }
+            for (di, dose) in series.dose.iter().enumerate() {
+                if !dose.applies_to(dob) {
+                    continue;
+                }
+                let scheduled = dose.target_age.to_date(dob);
+                for date in [dose_due_at(dose, dob), scheduled] {
+                    version_for_date(versions, country, date.min(evaluated_at))?;
+                }
+                slots
+                    .entry((series.id.as_str(), dose.number))
+                    .or_default()
+                    .push(((vi, si, di), scheduled));
+            }
+        }
+    }
+
+    let mut chosen = HashSet::new();
+    for candidates in slots.values() {
+        // Only what was known on the evaluation date counts: a version that
+        // starts later is ignored, and one still in force then has no end yet.
+        let decided_on = candidates
+            .iter()
+            .filter(|((vi, _, _), scheduled)| {
+                let version = &versions[*vi];
+                version.schedule.schedule.valid_from <= evaluated_at
+                    && version
+                        .effective_to
+                        .is_none_or(|end| end > evaluated_at || *scheduled < end)
+            })
+            .map(|(_, scheduled)| *scheduled)
+            .min();
+        let Some(decided_on) = decided_on else {
+            continue;
+        };
+        let in_force = version_for_date(versions, country, decided_on.min(evaluated_at))?;
+        let valid_from = in_force.schedule.schedule.valid_from;
+        chosen.extend(
+            candidates
+                .iter()
+                .filter(|((vi, _, _), _)| versions[*vi].schedule.schedule.valid_from == valid_from)
+                .map(|(slot, _)| *slot),
+        );
+    }
+    Ok(chosen)
 }
 
 fn dose_due_at(dose: &Dose, dob: NaiveDate) -> NaiveDate {

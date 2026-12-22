@@ -657,10 +657,14 @@ The automatic historical evaluator builds an **effective schedule** for one pati
 
 1. Parse patient DOB from the FHIR bundle.
 2. Load all `rules/schedule-<country>-*.toml` files for the jurisdiction.
-3. For each dose slot in each schedule version, calculate when that dose first became due for this patient (`earliest_age`, or `target_age` if no earliest age is set).
-4. Select the dose slot from the schedule version that was in force on that due date.
-5. If the dose is not yet due on the evaluation date, project it from the schedule version in force on the evaluation date. This keeps "what is next?" behaviour possible without pretending to know future schedule changes.
-6. Evaluate the patient's record against the resulting effective schedule using the normal conformance engine.
+3. Ignore dose slots for a birth cohort, at series or dose level, that excludes the patient.
+4. Identify each dose across versions by its series and dose number. For each version that has the dose, calculate the date it was scheduled for this patient (`target_age`).
+5. Decide each dose on the earliest of those dates, counting only versions still in force on the date they scheduled it. Use only what was known on the evaluation date: ignore versions that start after it, and treat a version still in force on it as not yet ended. Take the dose from the version in force on the decision date, or leave it out if that version does not have it.
+6. If that date is after the evaluation date, take the dose from the version in force on the evaluation date instead. This keeps "what is next?" behaviour possible without pretending to know future schedule changes.
+7. If any remaining slot's date, by `earliest_age` or `target_age` and up to the evaluation date, falls where no version is in force, report the gap.
+8. Evaluate the patient's record against the resulting effective schedule using the normal conformance engine.
+
+Deciding each dose once matters when a new version changes the age for a dose. Selecting each version's slot on its own date gives a child the dose twice or not at all whenever the change date falls between the two dates. On 1 July 2025 the first PCV dose moved from 12 to 16 weeks and the second MenB dose from 16 to 12 weeks; for a baby whose 12-week appointment came before that date and 16-week appointment after it, both doses are decided on the 12-week date, so the baby stays on the old timing, as the letter of 30 April 2025 says. Counting only versions still in force on their own date keeps a version that ended years earlier, such as one with PCV at 8 weeks, from deciding doses for a child born long after it.
 
 This answers the default user question: **"is this person up to date for age on <date>?"** where `<date>` defaults to today. The rarer medicolegal question "were they up to date on some past date using only knowledge available then?" uses the same evaluation date mechanism, but may need stricter provenance reporting later.
 

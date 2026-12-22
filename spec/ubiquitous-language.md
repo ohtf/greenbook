@@ -77,7 +77,7 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 - A **Product class** may serve more than one **Series** - e.g. `MMR` maps to both the MMR first-dose and MMR second-dose series.
 - A **Recorded dose** is matched to at most one **Series** by **Product class**; if none matches, it is an **Unmatched dose**.
 - **Conformance** is determined per **Series**; **Coverage** is determined per **Antigen**.
-- In historical evaluation, each expected **Dose** is selected from the **Schedule version** in force when that dose first became due for the **Patient**. Future not-yet-due doses are projected from the version in force on the evaluation date.
+- In historical evaluation, each expected **Dose** is selected from the **Schedule version** in force when that dose was scheduled for the **Patient**. A dose that versions schedule at different ages is decided once, on the earliest date a version still in force then scheduled it, so the child has it exactly once. Future not-yet-due doses are projected from the version in force on the evaluation date.
 
 ## Example dialogue
 

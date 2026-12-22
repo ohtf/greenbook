@@ -195,3 +195,191 @@ fn effective_schedule_reports_gap_when_no_version_covers_due_date() {
         other => panic!("unexpected error: {other}"),
     }
 }
+
+fn write_timing_schedule(
+    dir: &Path,
+    date: &str,
+    valid_to: Option<&str>,
+    menb_dose_2: &str,
+    pcv_dose_1: &str,
+) {
+    let valid_to_line = valid_to
+        .map(|d| format!("valid_to = \"{d}\"\n"))
+        .unwrap_or_default();
+    let schedule = format!(
+        r#"
+[jurisdiction]
+country = "UK"
+schedule_authority = "Test"
+product_coding_system = "test"
+language = "en-GB"
+
+[schedule]
+valid_from = "{date}"
+{valid_to_line}source_document = "Synthetic {date}"
+source_url = "https://example.test/{date}"
+
+[[series]]
+id = "menb-primary"
+display_name = "MenB"
+description = "Synthetic MenB course."
+programme = "menb"
+accepts = ["MenB"]
+antigens = ["example"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "8 weeks"
+
+[[series.dose]]
+number = 2
+target_age = "{menb_dose_2}"
+
+[[series.dose]]
+number = 3
+target_age = "12 months"
+
+[[series]]
+id = "pcv-primary"
+display_name = "PCV"
+description = "Synthetic PCV course."
+programme = "pcv"
+accepts = ["PCV"]
+antigens = ["example"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "{pcv_dose_1}"
+
+[[series.dose]]
+number = 2
+target_age = "12 months"
+
+[[antigen]]
+id = "example"
+display_name = "Example"
+snomed_concept = "1"
+"#
+    );
+    fs::write(dir.join(format!("schedule-uk-{date}.toml")), schedule).unwrap();
+}
+
+fn dose_ages(historical: &greenbook::HistoricalSchedule, programme: &str) -> Vec<(u32, String)> {
+    let mut ages: Vec<(u32, String)> = historical
+        .schedule
+        .series
+        .iter()
+        .filter(|s| s.programme == programme)
+        .flat_map(|s| s.dose.iter())
+        .map(|d| (d.number, d.target_age.to_string()))
+        .collect();
+    ages.sort();
+    ages
+}
+
+#[test]
+fn a_dose_whose_timing_changes_is_taken_once_from_one_version() {
+    // On 1 July 2025 the second MenB dose moved from 16 to 12 weeks and the
+    // first PCV dose from 12 to 16 weeks. The 2014 version, with PCV at 8
+    // weeks, ended long before and must not affect a baby born in 2025.
+    let dir = temp_rules_dir("timing-change");
+    write_timing_schedule(
+        &dir,
+        "2014-09-01",
+        Some("2016-09-19"),
+        "16 weeks",
+        "8 weeks",
+    );
+    write_timing_schedule(&dir, "2023-09-01", None, "16 weeks", "12 weeks");
+    write_timing_schedule(&dir, "2025-07-01", None, "12 weeks", "16 weeks");
+    let evaluated_at = NaiveDate::from_ymd_opt(2026, 6, 1).unwrap();
+
+    let old_timing = (
+        vec![
+            (1, "8 weeks".to_string()),
+            (2, "16 weeks".to_string()),
+            (3, "12 months".to_string()),
+        ],
+        vec![(1, "12 weeks".to_string()), (2, "12 months".to_string())],
+    );
+    let new_timing = (
+        vec![
+            (1, "8 weeks".to_string()),
+            (2, "12 weeks".to_string()),
+            (3, "12 months".to_string()),
+        ],
+        vec![(1, "16 weeks".to_string()), (2, "12 months".to_string())],
+    );
+
+    for (dob, expected) in [
+        // 12 and 16 weeks both before 1 July 2025.
+        ("2025-03-01", &old_timing),
+        // 12 weeks on 24 June, before the change; 16 weeks on 22 July, after.
+        // The 12-week appointment decides: the old timing throughout, not
+        // two PCV doses and no second MenB dose.
+        ("2025-04-01", &old_timing),
+        // 12 weeks on 3 July, after the change.
+        ("2025-04-10", &new_timing),
+    ] {
+        let dob: NaiveDate = dob.parse().unwrap();
+        let historical = load_effective_schedule_for_date(&dir, "UK", dob, evaluated_at).unwrap();
+        assert_eq!(
+            (
+                dose_ages(&historical, "menb"),
+                dose_ages(&historical, "pcv")
+            ),
+            *expected,
+            "born {dob}"
+        );
+    }
+}
+
+#[test]
+fn a_dose_for_another_birth_cohort_is_ignored() {
+    // The 2026 version limits the series to children born before 2024-07-01;
+    // the 2023 version has it for everyone. A child born after the cohort
+    // ends, whose dose falls due after the change, has no such dose.
+    let dir = temp_rules_dir("cohort-change");
+    write_schedule(&dir, "2023-09-01", None, "Hib/MenC");
+    write_schedule(&dir, "2026-01-01", None, "Hib/MenC");
+    let path = dir.join("schedule-uk-2026-01-01.toml");
+    let text = fs::read_to_string(&path).unwrap().replace(
+        "population = \"all\"",
+        "population = \"all\"\nborn_before = \"2024-07-01\"",
+    );
+    fs::write(&path, text).unwrap();
+
+    let evaluated_at = NaiveDate::from_ymd_opt(2026, 12, 1).unwrap();
+    let in_cohort = load_effective_schedule_for_date(
+        &dir,
+        "UK",
+        NaiveDate::from_ymd_opt(2024, 6, 1).unwrap(),
+        evaluated_at,
+    )
+    .unwrap();
+    assert_eq!(in_cohort.schedule.series[0].dose.len(), 3);
+
+    // Born 2025-09-20: 8 weeks on 2025-11-15 (2023 version), 12 weeks on
+    // 2025-12-13 (2023 version), 16 weeks on 2026-01-10 (2026 version, which
+    // excludes the child). Doses 1 and 2 come from 2023 because the 2026
+    // version, though it lists them, never applied to this child.
+    let after_cohort = load_effective_schedule_for_date(
+        &dir,
+        "UK",
+        NaiveDate::from_ymd_opt(2025, 9, 20).unwrap(),
+        evaluated_at,
+    )
+    .unwrap();
+    let numbers: Vec<u32> = after_cohort.schedule.series[0]
+        .dose
+        .iter()
+        .map(|d| d.number)
+        .collect();
+    assert_eq!(numbers, [1, 2]);
+}

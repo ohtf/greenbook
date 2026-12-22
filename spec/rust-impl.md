@@ -39,7 +39,8 @@ Bundle (Patient + [Immunization])
     - load schedule TOML for the relevant version
     - for v1: load current schedule only
     - for historical: build an effective schedule from the version in force
-      when each dose slot first became due for the patient
+      when each dose was scheduled for the patient, deciding each dose
+      (series and dose number) once across versions
 
   |
   v
@@ -239,8 +240,8 @@ pub fn load_schedule_versions(
 ) -> Result<Vec<ScheduleVersion>, ScheduleError>;
 
 /// Build the effective historical schedule for a patient/evaluation date by
-/// selecting each dose slot from the schedule version in force when that dose
-/// first became due.
+/// taking each dose (series and dose number) from the schedule version in
+/// force on the earliest date any version still in force then scheduled it.
 pub fn load_effective_schedule_for_date(
     rules_dir: &Path,
     country: &str,
@@ -287,7 +288,7 @@ Evaluates a patient's vaccination history against one explicit schedule file. Th
 greenbook evaluate-auto <rules-dir> <fhir-bundle> [--product-map <file>] [--country UK] [--evaluated-at YYYY-MM-DD] [--format report|json|status] [--verbose]
 ```
 
-Uses the product map version in force on the evaluation date from `rules-dir`, unless `--product-map` names a file. Builds the effective historical schedule from every schedule file in `rules-dir`, selecting dose slots by the version in force when each slot first became due. `--verbose` includes the schedule-selection rationale in report output.
+Uses the product map version in force on the evaluation date from `rules-dir`, unless `--product-map` names a file. Builds the effective historical schedule from every schedule file in `rules-dir`, taking each dose from the version in force when it was scheduled, as [standard.md](standard.md#historical-versioning) describes. `--verbose` includes the schedule-selection rationale in report output.
 
 ```
 greenbook render <schedule-file> [--format text|markdown|json]
