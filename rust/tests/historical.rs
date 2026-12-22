@@ -473,3 +473,91 @@ fn a_child_with_doses_due_before_september_2023_is_not_evaluated() {
     .unwrap_err();
     assert!(matches!(err, ScheduleError::NoScheduleForDate { .. }));
 }
+
+#[test]
+fn a_dose_introduced_for_a_birth_cohort_is_kept_when_a_later_version_schedules_it_earlier() {
+    // MenB began on 1 September 2015 at 2 months for babies born on or after
+    // 1 July 2015; from 1 July 2016 the schedule gave infant ages in weeks.
+    // For a baby born on 1 July 2015, 8 weeks (26 August 2015) is before MenB
+    // began, so deciding the dose on that date alone would lose it.
+    let dir = temp_rules_dir("cohort-introduction");
+    for (date, valid_to, menb_dose_1) in [
+        ("2014-09-01", Some("2015-08-31"), None),
+        ("2015-09-01", Some("2016-06-30"), Some("2 months")),
+        ("2016-07-01", None, Some("8 weeks")),
+    ] {
+        let valid_to_line = valid_to
+            .map(|d| format!("valid_to = \"{d}\"\n"))
+            .unwrap_or_default();
+        let menb = menb_dose_1
+            .map(|age| {
+                format!(
+                    r#"
+[[series]]
+id = "menb-primary"
+display_name = "MenB"
+description = "Synthetic MenB course."
+programme = "menb"
+accepts = ["MenB"]
+antigens = ["example"]
+
+[series.eligibility]
+population = "all"
+born_on_or_after = "2015-07-01"
+
+[[series.dose]]
+number = 1
+target_age = "{age}"
+"#
+                )
+            })
+            .unwrap_or_default();
+        let schedule = format!(
+            r#"
+[jurisdiction]
+country = "UK"
+schedule_authority = "Test"
+product_coding_system = "test"
+language = "en-GB"
+
+[schedule]
+valid_from = "{date}"
+{valid_to_line}source_document = "Synthetic {date}"
+source_url = "https://example.test/{date}"
+
+[[series]]
+id = "mmr-primary"
+display_name = "MMR"
+description = "Synthetic MMR dose."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["example"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+{menb}
+[[antigen]]
+id = "example"
+display_name = "Example"
+snomed_concept = "1"
+"#
+        );
+        fs::write(dir.join(format!("schedule-uk-{date}.toml")), schedule).unwrap();
+    }
+
+    let historical = load_effective_schedule_for_date(
+        &dir,
+        "UK",
+        NaiveDate::from_ymd_opt(2015, 7, 1).unwrap(),
+        NaiveDate::from_ymd_opt(2016, 12, 1).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(
+        dose_ages(&historical, "menb"),
+        [(1, "2 months".to_string())]
+    );
+}

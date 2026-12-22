@@ -381,6 +381,14 @@ type SlotIndex = (usize, usize, usize);
 /// baby's 12- and 16-week doses on the same side of the change, decided by
 /// the 12-week appointment, as the letter of 30 April 2025 does.
 ///
+/// The decision date can come from a version that schedules the dose earlier
+/// than the version itself started, and fall where the version in force had
+/// no such dose for this child: a dose introduced for a new birth cohort, such
+/// as MenB for babies born from 1 July 2015, given at 2 months when it began
+/// and at 8 weeks in later versions. A version that has not started cannot
+/// withdraw a dose, so the dose is then decided on the earliest date a version
+/// in force on that date scheduled it.
+///
 /// Doses for a birth cohort that excludes the child are ignored. Any slot
 /// date, up to the evaluation date, that no version covers is an error.
 fn choose_dose_slots(
@@ -416,7 +424,7 @@ fn choose_dose_slots(
     for candidates in slots.values() {
         // Only what was known on the evaluation date counts: a version that
         // starts later is ignored, and one still in force then has no end yet.
-        let decided_on = candidates
+        let counted: Vec<&(SlotIndex, NaiveDate)> = candidates
             .iter()
             .filter(|((vi, _, _), scheduled)| {
                 let version = &versions[*vi];
@@ -425,13 +433,35 @@ fn choose_dose_slots(
                         .effective_to
                         .is_none_or(|end| end > evaluated_at || *scheduled < end)
             })
-            .map(|(_, scheduled)| *scheduled)
-            .min();
-        let Some(decided_on) = decided_on else {
+            .collect();
+        let Some(decided_on) = counted.iter().map(|(_, scheduled)| *scheduled).min() else {
             continue;
         };
-        let in_force = version_for_date(versions, country, decided_on.min(evaluated_at))?;
-        let valid_from = in_force.schedule.schedule.valid_from;
+        let has_candidate = |valid_from: NaiveDate| {
+            candidates
+                .iter()
+                .any(|((vi, _, _), _)| versions[*vi].schedule.schedule.valid_from == valid_from)
+        };
+        let mut valid_from = version_for_date(versions, country, decided_on.min(evaluated_at))?
+            .schedule
+            .schedule
+            .valid_from;
+        if !has_candidate(valid_from) {
+            let in_own_time = counted
+                .iter()
+                .filter(|((vi, _, _), scheduled)| {
+                    versions[*vi].schedule.schedule.valid_from <= *scheduled
+                })
+                .map(|(_, scheduled)| *scheduled)
+                .min();
+            let Some(decided_on) = in_own_time else {
+                continue;
+            };
+            valid_from = version_for_date(versions, country, decided_on.min(evaluated_at))?
+                .schedule
+                .schedule
+                .valid_from;
+        }
         chosen.extend(
             candidates
                 .iter()
@@ -455,6 +485,7 @@ fn insert_effective_series(
 ) {
     if let Some(i) = index_by_id.get(&series.id).copied() {
         if compatible_series(&out[i], &series) {
+            out[i].eligibility = series.eligibility;
             out[i].dose.append(&mut series.dose);
             out[i].dose.sort_by_key(|dose| dose.target_age.to_date(dob));
             return;
@@ -469,15 +500,22 @@ fn insert_effective_series(
     out.push(series);
 }
 
+/// Whether two versions' series with the same id are one series for this
+/// child: the same name, programme, product classes and antigens.
+///
+/// Eligibility is not compared, and the merged series takes the later
+/// version's. choose_dose_slots only takes series whose birth cohort includes
+/// the child, so a series that gains a cohort bound, like the 5-in-1 limited
+/// to babies born before 1 August 2017, is still one series. A series that
+/// widens to more people, like HPV for boys from September 2019, is one series
+/// under its newer definition: the first boys offered it were 12 or 13, and
+/// their first dose, scheduled at 12 while HPV was for girls only, was given
+/// once the programme reached them.
 fn compatible_series(a: &Series, b: &Series) -> bool {
     a.display_name == b.display_name
         && a.programme == b.programme
         && a.accepts == b.accepts
         && a.antigens == b.antigens
-        && a.eligibility.population == b.eligibility.population
-        && a.eligibility.male_born_on_or_after == b.eligibility.male_born_on_or_after
-        && a.eligibility.born_on_or_after == b.eligibility.born_on_or_after
-        && a.eligibility.born_before == b.eligibility.born_before
 }
 
 fn validate_referential_integrity(schedule: &Schedule) -> Result<(), ScheduleError> {
