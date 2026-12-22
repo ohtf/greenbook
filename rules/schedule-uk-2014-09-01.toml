@@ -5,6 +5,10 @@
 # Green Book Chapter 11, April 2014. Derived from Table 11.1 "Schedule for the
 # UK's routine immunisations (excluding catch-up campaigns)".
 #
+# Ends on 31 August 2015: MenB and MenACWY began on 1 September 2015, in
+# schedule-uk-2015-09-01.toml. Chapter 11 itself was next revised on
+# 20 September 2016.
+#
 # Seasonal influenza and adult pneumococcal/shingles entries from Table 11.1
 # are not modelled here; this project currently covers the childhood and
 # adolescent routine schedule.
@@ -19,7 +23,7 @@ language = "en-GB"
 
 [schedule]
 valid_from = "2014-09-01"
-valid_to = "2016-09-19"
+valid_to = "2015-08-31"
 supersedes = "2010-12-01"
 source_document = "Green Book Chapter 11, April 2014, Table 11.1"
 source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20140607041311mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/307609/2902222_Green_Book_Chapter_11_v2_2_final.pdf"

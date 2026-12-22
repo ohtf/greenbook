@@ -34,7 +34,7 @@ For a real child on a real date, the questions are: which schedule version appli
 
 The schedule is a series of versions, each with the date it took effect. Checking the record of a child born in 2003 needs the schedule as it stood in 2003 and in the years after, not the schedule as it stands today.
 
-greenbook keeps one file per schedule version, named by the date it took effect. The `evaluate-auto` command builds a schedule for one child by taking each expected dose from the version in force when that dose fell due. Product maps, which say what each vaccine product is, are versioned the same way. Six schedule versions are in `rules/` so far, and more are being added from past editions of the Green Book.
+greenbook keeps one file per schedule version, named by the date it took effect. The `evaluate-auto` command builds a schedule for one child by taking each expected dose from the version in force when that dose fell due. Product maps, which say what each vaccine product is, are versioned the same way. Ten schedule versions are in `rules/` so far, and more are being added from past editions of the Green Book.
 
 ## Turning the pipeline round
 

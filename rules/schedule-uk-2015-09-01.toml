@@ -1,0 +1,392 @@
+# =============================================================================
+# UK routine immunisation schedule from 1 September 2015
+# =============================================================================
+# Source: Public Health England, "The routine immunisation schedule from summer
+# 2015", in the UK Government Web Archive copy of 8 October 2015 (the edition
+# reformatted on 22 September 2015). It agrees with schedule-uk-2014-09-01.toml
+# except for two changes, both from the 2015/16 school year:
+#
+# - MenB at 2 and 4 months and a booster at 12 months. The letter "Introduction
+#   of MenB immunisation for infants" (NHS England and PHE, 22 June 2015) starts
+#   it on 1 September 2015 and offers it routinely to babies born on or after
+#   1 July 2015. The table's footnote says "only for infants born on or after
+#   1 May 2015" because it includes a one-off catch-up for babies born from
+#   1 May to 30 June 2015, at whichever of their 2-, 3- and 4-month visits were
+#   still to come. greenbook models routine doses, not catch-up campaigns.
+# - MenACWY at 14 years. The letter "Meningococcal ACWY conjugate vaccination"
+#   (22 June 2015) adds it to the routine schools programme "from Autumn 2015,
+#   as a direct replacement for the MenC vaccination". Its catch-up campaigns
+#   for school years 10 and 13 are not modelled.
+#
+# Green Book chapter 11 of April 2014 stayed in force until 20 September 2016
+# and does not show either change. Unchanged series are copied from
+# schedule-uk-2014-09-01.toml exactly, so that evaluate-auto merges them across
+# the two versions.
+#
+# The next change, the withdrawal of the infant MenC dose from 1 July 2016, is
+# in schedule-uk-2016-07-01.toml.
+# =============================================================================
+
+[jurisdiction]
+country = "UK"
+country_name = "United Kingdom"
+schedule_authority = "Public Health England"
+product_coding_system = "snomed-uk-dm"
+language = "en-GB"
+
+[schedule]
+valid_from = "2015-09-01"
+supersedes = "2014-09-01"
+source_document = "The routine immunisation schedule from summer 2015, Public Health England"
+source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20151008090732mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/465866/9406_PHE_2015_Complete_Immunisation_Schedule_A4_20.pdf"
+change_summary = """
+  MenB at 2 and 4 months and a booster at 12 months, for babies born on or
+  after 1 July 2015. MenACWY replaces the teenage MenC booster at 14 years.
+"""
+
+# ---------- SERIES ----------
+
+[[series]]
+id = "5in1-primary"
+display_name = "5-in-1"
+description = "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio and Hib."
+programme = "5-in-1"
+accepts = ["5-in-1"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+earliest_age = "6 weeks"
+
+[[series.dose]]
+number = 2
+target_age = "3 months"
+min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 3
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "pcv-primary"
+display_name = "PCV (pneumococcal)"
+description = "Immunisation against pneumococcal disease."
+programme = "pcv"
+accepts = ["PCV"]
+antigens = ["pneumococcal"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+
+[[series.dose]]
+number = 2
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 3
+target_age = "12 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "rotavirus-primary"
+display_name = "Rotavirus"
+description = "Primary immunisation against rotavirus gastroenteritis."
+programme = "rotavirus"
+accepts = ["Rotavirus"]
+antigens = ["rotavirus"]
+
+[series.eligibility]
+population = "all"
+notes = "First dose should not be given to babies older than 15 weeks; second dose should not be given if the child is over 24 weeks."
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+earliest_age = "6 weeks"
+latest_age = "14 weeks 6 days"
+
+[[series.dose]]
+number = 2
+target_age = "3 months"
+min_interval_from_previous = "4 weeks"
+latest_age = "23 weeks 6 days"
+
+
+[[series]]
+id = "menb-primary"
+display_name = "MenB"
+description = "Immunisation against meningococcal group B disease."
+programme = "menb"
+accepts = ["MenB"]
+antigens = ["meningococcal-b"]
+
+[series.eligibility]
+population = "all"
+born_on_or_after = "2015-07-01"
+notes = "Routine for babies born on or after 1 July 2015. A one-off catch-up for babies born from 1 May to 30 June 2015 is not modelled."
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+
+[[series.dose]]
+number = 2
+target_age = "4 months"
+
+[[series.dose]]
+number = 3
+target_age = "12 months"
+
+
+[[series]]
+id = "menc-primary"
+display_name = "MenC"
+description = "Primary immunisation against meningococcal group C disease."
+programme = "menc"
+accepts = ["MenC"]
+antigens = ["meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 months"
+
+
+[[series]]
+id = "hib-menc-booster"
+display_name = "Hib/MenC booster"
+description = "Booster providing additional protection against Hib and meningococcal group C."
+programme = "hib-menc"
+accepts = ["Hib/MenC"]
+antigens = ["hib", "meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+
+
+[[series]]
+id = "mmr-primary"
+display_name = "MMR (first dose)"
+description = "First dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+
+
+[[series]]
+id = "dtap-ipv-preschool-booster"
+display_name = "DTaP/IPV pre-school booster"
+description = "Pre-school booster against diphtheria, tetanus, pertussis and polio."
+programme = "dtap-ipv"
+accepts = ["DTaP/IPV"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+
+
+[[series]]
+id = "mmr-second"
+display_name = "MMR (second dose)"
+description = "Second dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+min_interval_from_previous = "1 month"
+
+
+[[series]]
+id = "hpv-primary"
+display_name = "HPV"
+description = "Girls-only human papillomavirus vaccination programme."
+programme = "hpv"
+accepts = ["HPV"]
+antigens = ["hpv"]
+
+[series.eligibility]
+population = "female"
+notes = "Two injections at least six months apart. The two-dose HPV schedule takes effect on 1 September 2014."
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+earliest_age = "11 years 6 months"
+
+[[series.dose]]
+number = 2
+target_age = "13 years"
+min_interval_from_previous = "6 months"
+
+
+[[series]]
+id = "td-ipv-booster"
+display_name = "Td/IPV booster"
+description = "Teenage booster against tetanus, diphtheria and polio."
+programme = "td-ipv"
+accepts = ["Td/IPV"]
+antigens = ["tetanus", "diphtheria", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "14 years"
+earliest_age = "13 years"
+
+
+[[series]]
+id = "menacwy-teenage"
+display_name = "MenACWY"
+description = "Teenage dose against meningococcal groups A, C, W and Y, in place of the MenC booster."
+programme = "menacwy"
+accepts = ["MenACWY"]
+antigens = ["meningococcal-a", "meningococcal-c", "meningococcal-w", "meningococcal-y"]
+
+[series.eligibility]
+population = "all"
+notes = "Given in school year 9 or 10."
+
+[[series.dose]]
+number = 1
+target_age = "14 years"
+earliest_age = "13 years"
+
+
+# ---------- ANTIGEN REGISTRY ----------
+# SNOMED CT concepts checked with s/check-snomed against the UK release
+# uk_sct2mo_43.2.0_20261118000001z on 2026-12-22.
+
+[[antigen]]
+id = "diphtheria"
+display_name = "Diphtheria"
+snomed_concept = "397430003"
+snomed_description = "Diphtheria caused by Corynebacterium diphtheriae (disorder)"
+
+[[antigen]]
+id = "tetanus"
+display_name = "Tetanus"
+snomed_concept = "76902006"
+snomed_description = "Tetanus (disorder)"
+
+[[antigen]]
+id = "pertussis"
+display_name = "Pertussis (whooping cough)"
+snomed_concept = "27836007"
+snomed_description = "Pertussis (disorder)"
+
+[[antigen]]
+id = "polio"
+display_name = "Poliomyelitis"
+snomed_concept = "398102009"
+snomed_description = "Acute poliomyelitis (disorder)"
+
+[[antigen]]
+id = "hib"
+display_name = "Haemophilus influenzae type b (Hib)"
+snomed_concept = "709410003"
+snomed_description = "Haemophilus influenzae type b infection (disorder)"
+
+[[antigen]]
+id = "rotavirus"
+display_name = "Rotavirus"
+snomed_concept = "18624000"
+snomed_description = "Disease caused by Rotavirus (disorder)"
+
+[[antigen]]
+id = "meningococcal-a"
+display_name = "Meningococcal group A"
+snomed_concept = "1388519007"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup A (disorder)"
+
+[[antigen]]
+id = "meningococcal-b"
+display_name = "Meningococcal group B"
+snomed_concept = "1354584007"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup B (disorder)"
+
+[[antigen]]
+id = "meningococcal-c"
+display_name = "Meningococcal group C"
+snomed_concept = "1388517009"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
+
+[[antigen]]
+id = "meningococcal-w"
+display_name = "Meningococcal group W"
+snomed_concept = "1388518004"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup W (disorder)"
+
+[[antigen]]
+id = "meningococcal-y"
+display_name = "Meningococcal group Y"
+snomed_concept = "1388520001"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup Y (disorder)"
+
+[[antigen]]
+id = "pneumococcal"
+display_name = "Pneumococcal disease"
+snomed_concept = "16814004"
+snomed_description = "Pneumococcal infectious disease (disorder)"
+
+[[antigen]]
+id = "measles"
+display_name = "Measles"
+snomed_concept = "14189004"
+snomed_description = "Measles (disorder)"
+
+[[antigen]]
+id = "mumps"
+display_name = "Mumps"
+snomed_concept = "36989005"
+snomed_description = "Mumps (disorder)"
+
+[[antigen]]
+id = "rubella"
+display_name = "Rubella"
+snomed_concept = "36653000"
+snomed_description = "Rubella (disorder)"
+
+[[antigen]]
+id = "hpv"
+display_name = "Human papillomavirus (HPV)"
+snomed_concept = "240532009"
+snomed_description = "Human papillomavirus infection (disorder)"

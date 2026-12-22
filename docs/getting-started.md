@@ -48,7 +48,7 @@ Run every command below from the root of the repository, so that the data paths 
       --verbose
     ```
 
-    `evaluate-auto` stops with an error if any of the child's doses fell due in a period no schedule file covers. At present that includes 20 September 2016 to 31 August 2023, so children born before about July 2023; see [how the schedule has changed](green-book/how-the-schedule-has-changed.md).
+    `evaluate-auto` stops with an error if any of the child's doses fell due in a period no schedule file covers. At present those periods are before November 2006, 7 May 2013 to 31 August 2014, and 1 January 2020 to 31 August 2023, so on today's date it can evaluate children born from about August 2014 to August 2016, or from August 2023, and few others; see [how the schedule has changed](green-book/how-the-schedule-has-changed.md).
 
 === ":material-language-javascript: JavaScript"
 

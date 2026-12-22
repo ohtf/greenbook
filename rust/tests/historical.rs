@@ -561,3 +561,75 @@ snomed_concept = "1"
         [(1, "2 months".to_string())]
     );
 }
+
+#[test]
+fn children_born_around_the_2015_to_2017_changes_follow_their_cohort() {
+    // MenB for babies born on or after 1 July 2015, at 2 and 4 months then.
+    assert_eq!(
+        dose_ages(&uk_schedule_for("2015-07-01", "2016-12-01"), "menb"),
+        [
+            (1, "2 months".to_string()),
+            (2, "4 months".to_string()),
+            (3, "12 months".to_string())
+        ]
+    );
+    assert!(dose_ages(&uk_schedule_for("2015-06-30", "2016-12-01"), "menb").is_empty());
+
+    // The infant MenC dose went by visit date: 3 months on 2016-06-16, before
+    // the withdrawal on 1 July 2016, and on 2016-08-01, after it.
+    assert_eq!(
+        dose_ages(&uk_schedule_for("2016-03-16", "2017-06-01"), "menc"),
+        [(1, "3 months".to_string())]
+    );
+    assert!(dose_ages(&uk_schedule_for("2016-05-01", "2017-06-01"), "menc").is_empty());
+
+    // A 5-in-1 course either side of 1 August 2017 stays one series, although
+    // the 2017 version limits it to babies born before that date.
+    let may_2017 = uk_schedule_for("2017-05-15", "2018-07-01");
+    let five_in_one: Vec<&str> = may_2017
+        .schedule
+        .series
+        .iter()
+        .filter(|s| s.programme == "5-in-1")
+        .map(|s| s.id.as_str())
+        .collect();
+    assert_eq!(five_in_one, ["5in1-primary"]);
+    assert_eq!(dose_ages(&may_2017, "5-in-1").len(), 3);
+    assert!(dose_ages(&may_2017, "6-in-1").is_empty());
+
+    let august_2017 = uk_schedule_for("2017-08-01", "2018-09-01");
+    assert!(dose_ages(&august_2017, "5-in-1").is_empty());
+    assert_eq!(
+        dose_ages(&august_2017, "6-in-1"),
+        [
+            (1, "8 weeks".to_string()),
+            (2, "12 weeks".to_string()),
+            (3, "16 weeks".to_string())
+        ]
+    );
+}
+
+#[test]
+fn hpv_for_the_first_boys_offered_it_is_one_series_of_two_doses() {
+    // Born 2007-01-01: 12 on 2019-01-01, while HPV was for girls only, and in
+    // school year 8 when boys were added on 1 September 2019.
+    let hpv = |at: &str| {
+        uk_schedule_for("2007-01-01", at)
+            .schedule
+            .series
+            .into_iter()
+            .filter(|s| s.programme == "hpv")
+            .collect::<Vec<_>>()
+    };
+    let before = hpv("2019-06-01");
+    assert_eq!(before.len(), 1);
+    assert_eq!(before[0].eligibility.population, "female");
+
+    let after = hpv("2019-12-15");
+    assert_eq!(after.len(), 1);
+    assert_eq!(after[0].dose.len(), 2);
+    assert_eq!(
+        after[0].eligibility.male_born_on_or_after,
+        NaiveDate::from_ymd_opt(2006, 9, 1)
+    );
+}
