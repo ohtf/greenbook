@@ -141,7 +141,7 @@ Changes before 2006 are not recorded here. greenbook does not yet hold documents
 
 ## What greenbook has captured as data
 
-greenbook holds five schedule files in `rules/`. Together they do not yet cover this history.
+greenbook holds six schedule files in `rules/`. Together they do not yet cover this history.
 
 | Change | Captured in a schedule file |
 | --- | --- |
@@ -149,13 +149,13 @@ greenbook holds five schedule files in `rules/`. Together they do not yet cover 
 | HPV vaccine for girls, from 2008 | Yes, `schedule-uk-2010-12-01.toml` |
 | Rotavirus vaccine and the MenC changes, from 2013 | Yes, `schedule-uk-2014-09-01.toml` |
 | HPV in two injections, from 2014 | Yes, `schedule-uk-2014-09-01.toml` |
-| MenB from 2015, the 6-in-1 from 2017, HPV for boys from 2019, and pneumococcal vaccine in two doses from 2020 | Only as they stand from July 2025, in `schedule-uk-2025-07-01.toml`; not yet for the years they began |
-| MenACWY for teenagers and the pre-school booster | From July 2025 only |
-| HPV in one injection, from September 2023 | From July 2025 only |
+| MenB from 2015, the 6-in-1 from 2017, HPV for boys from 2019, and pneumococcal vaccine in two doses from 2020 | Only as they stand from September 2023, in `schedule-uk-2023-09-01.toml`; not yet for the years they began |
+| MenACWY for teenagers and the pre-school booster | From September 2023 only |
+| HPV in one injection, from September 2023 | Yes, `schedule-uk-2023-09-01.toml` |
 | The changes of 1 July 2025 | Yes, `schedule-uk-2025-07-01.toml` |
 | MMRV and varicella from 1 January 2026 | Yes, `schedule-uk-2026-01-01.toml` |
 | The children's flu vaccine | No; it is an annual seasonal programme, deferred |
 
-The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
+The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
 
-There are two periods with no schedule file at all: from 7 May 2013 to 31 August 2014, and from 20 September 2016 to 30 June 2025.
+There are two periods with no schedule file at all: from 7 May 2013 to 31 August 2014, and from 20 September 2016 to 31 August 2023.

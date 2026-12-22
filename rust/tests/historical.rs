@@ -383,3 +383,93 @@ fn a_dose_for_another_birth_cohort_is_ignored() {
         .collect();
     assert_eq!(numbers, [1, 2]);
 }
+
+fn uk_schedule_for(dob: &str, evaluated_at: &str) -> greenbook::HistoricalSchedule {
+    load_effective_schedule_for_date(
+        &repo_path("rules"),
+        "UK",
+        dob.parse().unwrap(),
+        evaluated_at.parse().unwrap(),
+    )
+    .unwrap()
+}
+
+#[test]
+fn babies_either_side_of_the_july_2025_change_have_each_infant_dose_once() {
+    let ages = |pairs: &[(u32, &str)]| -> Vec<(u32, String)> {
+        pairs.iter().map(|(n, a)| (*n, a.to_string())).collect()
+    };
+    let old_menb = ages(&[(1, "8 weeks"), (2, "16 weeks"), (3, "12 months")]);
+    let old_pcv = ages(&[(1, "12 weeks"), (2, "12 months")]);
+    let new_menb = ages(&[(1, "8 weeks"), (2, "12 weeks"), (3, "12 months")]);
+    let new_pcv = ages(&[(1, "16 weeks"), (2, "12 months")]);
+
+    for (dob, menb, pcv) in [
+        ("2025-03-01", &old_menb, &old_pcv),
+        // 12 weeks on 2025-06-24, before the change; 16 weeks after it.
+        ("2025-04-01", &old_menb, &old_pcv),
+        // 12 weeks on 2025-07-03, after the change.
+        ("2025-04-10", &new_menb, &new_pcv),
+        ("2025-09-01", &new_menb, &new_pcv),
+    ] {
+        let schedule = uk_schedule_for(dob, "2026-12-01");
+        assert_eq!(&dose_ages(&schedule, "menb"), menb, "MenB, born {dob}");
+        assert_eq!(&dose_ages(&schedule, "pcv"), pcv, "PCV, born {dob}");
+    }
+}
+
+#[test]
+fn children_born_either_side_of_1_july_2024_follow_their_cohort() {
+    // Born before 1 July 2024: Hib/MenC at one year, three 6-in-1 doses, the
+    // second MMR dose at 3 years 4 months, and one varicella dose (MMRV) then.
+    let before = uk_schedule_for("2024-03-01", "2026-12-01");
+    assert_eq!(
+        dose_ages(&before, "hib-menc"),
+        [(1, "12 months".to_string())]
+    );
+    assert_eq!(dose_ages(&before, "6-in-1").len(), 3);
+    assert_eq!(
+        dose_ages(&before, "mmr"),
+        [
+            (1, "12 months".to_string()),
+            (2, "3 years 4 months".to_string())
+        ]
+    );
+    assert_eq!(
+        dose_ages(&before, "varicella"),
+        [(1, "3 years 4 months".to_string())]
+    );
+
+    // Born on or after: no Hib/MenC, a fourth 6-in-1 dose and the second MMR
+    // dose at 18 months, and varicella at 18 months and 3 years 4 months.
+    let after = uk_schedule_for("2024-09-01", "2026-12-01");
+    assert!(dose_ages(&after, "hib-menc").is_empty());
+    assert_eq!(
+        dose_ages(&after, "6-in-1").last(),
+        Some(&(4, "18 months".to_string()))
+    );
+    assert_eq!(
+        dose_ages(&after, "mmr"),
+        [(1, "12 months".to_string()), (2, "18 months".to_string())]
+    );
+    assert_eq!(
+        dose_ages(&after, "varicella"),
+        [
+            (1, "18 months".to_string()),
+            (2, "3 years 4 months".to_string())
+        ]
+    );
+}
+
+#[test]
+fn a_child_with_doses_due_before_september_2023_is_not_evaluated() {
+    // Rotavirus dose 1 counts from 6 weeks, 2023-07-13, which no version covers.
+    let err = load_effective_schedule_for_date(
+        &repo_path("rules"),
+        "UK",
+        "2023-06-01".parse().unwrap(),
+        "2026-12-01".parse().unwrap(),
+    )
+    .unwrap_err();
+    assert!(matches!(err, ScheduleError::NoScheduleForDate { .. }));
+}

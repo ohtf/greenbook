@@ -17,8 +17,8 @@
 #
 # The change at 12 and 16 weeks applies by visit, not by birth date: a baby who
 # had the 12-week PCV dose before 1 July 2025 stays on the old timing (PCV at
-# 12 weeks, second MenB at 16 weeks). greenbook chooses each dose from the
-# version in force when it falls due, which approximates that.
+# 12 weeks, second MenB at 16 weeks). evaluate-auto decides both doses on the
+# date of the baby's scheduled 12-week appointment, which approximates that.
 #
 # earliest_age is both the age a dose counts from and the age a child becomes
 # due for it. For doses whose timing changed in 2025 it is set where children

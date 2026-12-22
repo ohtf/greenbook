@@ -112,6 +112,7 @@ Schedule versions:
 2006-11-01  effective_to=2010-12-01  rules/schedule-uk-2006-11-01.toml  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
 2010-12-01  effective_to=2013-05-07  rules/schedule-uk-2010-12-01.toml  Green Book Chapter 11, December 2010, Table 11.1
 2014-09-01  effective_to=2016-09-20  rules/schedule-uk-2014-09-01.toml  Green Book Chapter 11, April 2014, Table 11.1
+2023-09-01  effective_to=2025-07-01  rules/schedule-uk-2023-09-01.toml  Complete routine immunisation schedule from 1 September 2023, UKHSA (published 8 September 2023)
 2025-07-01  effective_to=2026-01-01  rules/schedule-uk-2025-07-01.toml  Green Book chapter 11, 28 May 2025 (published 3 June 2025), Table 11.1
 2026-01-01  effective_to=open  rules/schedule-uk-2026-01-01.toml  Green Book chapter 11, 30 March 2026, Table 1
 
