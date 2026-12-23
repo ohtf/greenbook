@@ -59,9 +59,9 @@ Sources: the [letter of 29 June 2023](https://www.gov.uk/government/publications
 
 ### 1 January 2020: pneumococcal vaccine becomes two doses
 
-Children born on or after 1 January 2020 receive pneumococcal vaccine twice, at 12 weeks and at one year. Before this change there were three doses, at eight weeks, 16 weeks and one year.
+Children born on or after 1 January 2020 receive pneumococcal vaccine twice, at 12 weeks and at one year. Before this change there were three doses, at eight weeks, 16 weeks and one year, and babies born on or before 31 December 2019 stayed on them.
 
-Sources: the [update note of 2 January 2020](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) on Green Book chapter 11, and the chapter as it stood in December 2019.
+Sources: the [letter of 20 December 2019](https://assets.publishing.service.gov.uk/media/5dfb989ced915d1f29e1d6a0/Letter_NHSEI_PHE_PCV13_schedule_change.pdf), the complete routine immunisation schedule from January 2020, the [update note of 2 January 2020](https://www.gov.uk/government/publications/immunisation-schedule-the-green-book-chapter-11) on Green Book chapter 11, and the chapter as it stood in December 2019.
 
 ### September 2019: HPV vaccine offered to boys
 
@@ -145,7 +145,7 @@ Changes before 2006 are not recorded here. greenbook does not yet hold documents
 
 ## What greenbook has captured as data
 
-greenbook holds eleven schedule files in `rules/`. Together they do not yet cover this history.
+greenbook holds twelve schedule files in `rules/`. Together they do not yet cover this history.
 
 | Change | Captured in a schedule file |
 | --- | --- |
@@ -157,12 +157,12 @@ greenbook holds eleven schedule files in `rules/`. Together they do not yet cove
 | The baby dose of MenC withdrawn, July 2016 | Yes, `schedule-uk-2016-07-01.toml` |
 | The 6-in-1 from 2017 | Yes, `schedule-uk-2017-08-01.toml` |
 | HPV for boys from September 2019 | Yes, `schedule-uk-2019-09-01.toml` |
-| Pneumococcal vaccine in two doses from 2020 | Not until September 2023, in `schedule-uk-2023-09-01.toml`; not yet from January 2020 |
+| Pneumococcal vaccine in two doses from 2020 | Yes, `schedule-uk-2020-01-01.toml` |
 | HPV in one injection, from September 2023 | Yes, `schedule-uk-2023-09-01.toml` |
 | The changes of 1 July 2025 | Yes, `schedule-uk-2025-07-01.toml` |
 | MMRV and varicella from 1 January 2026 | Yes, `schedule-uk-2026-01-01.toml` |
 | The children's flu vaccine | No; it is an annual seasonal programme, deferred |
 
-The schedule from 1 June 2013 is written from Public Health England's poster of the routine schedule from June 2013, with the letters of 30 April and 7 May 2013. The schedules from September 2015 to September 2019 are written from Public Health England's complete routine immunisation schedule of each date, with the letter that announced each change. The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
+The schedule from 1 June 2013 is written from Public Health England's poster of the routine schedule from June 2013, with the letters of 30 April and 7 May 2013. The schedules from September 2015 to January 2020 are written from Public Health England's complete routine immunisation schedule of each date, with the letter that announced each change. The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
 
-From November 2006 there is one period with no schedule file at all, from 1 January 2020 to 31 August 2023. HPV vaccine from September 2008 to November 2010 is not yet captured: the 2006 schedule file runs to 30 November 2010 without it.
+From November 2006 every date is covered by a schedule file. HPV vaccine from September 2008 to November 2010 is not yet captured: the 2006 schedule file runs to 30 November 2010 without it.

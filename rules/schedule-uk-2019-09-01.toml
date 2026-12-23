@@ -16,11 +16,6 @@
 #
 # The 5-in-1 series stays for completeness, but every child born before
 # 1 August 2017 was past 16 weeks by this version's start.
-#
-# valid_to is set because the next change, pneumococcal vaccine in two doses
-# for babies born on or after 1 January 2020, is not yet written as a version.
-# Until it is, evaluate-auto reports a gap for any dose due from 1 January 2020
-# to 31 August 2023.
 # =============================================================================
 
 [jurisdiction]
@@ -32,7 +27,6 @@ language = "en-GB"
 
 [schedule]
 valid_from = "2019-09-01"
-valid_to = "2019-12-31"
 supersedes = "2017-08-01"
 source_document = "The routine immunisation schedule from autumn 2019, Public Health England"
 source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20190801150550mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/817311/Complete_Immunisation_Schedule_Autumn_2019.pdf"

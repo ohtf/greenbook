@@ -462,12 +462,12 @@ fn children_born_either_side_of_1_july_2024_follow_their_cohort() {
 }
 
 #[test]
-fn a_child_with_doses_due_before_september_2023_is_not_evaluated() {
-    // Rotavirus dose 1 counts from 6 weeks, 2023-07-13, which no version covers.
+fn a_child_with_doses_due_before_november_2006_is_not_evaluated() {
+    // 5-in-1 dose 1 counts from 6 weeks, 2006-07-13, which no version covers.
     let err = load_effective_schedule_for_date(
         &repo_path("rules"),
         "UK",
-        "2023-06-01".parse().unwrap(),
+        "2006-06-01".parse().unwrap(),
         "2026-12-01".parse().unwrap(),
     )
     .unwrap_err();
@@ -717,6 +717,55 @@ fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
     assert_eq!(hpv("2002-02-15"), two);
 }
 
+#[test]
+fn hpv_for_boys_follows_the_school_year_they_start_year_8() {
+    // Boys born on or after 1 September 2006 started year 8 in September 2019,
+    // when HPV was extended to boys; a boy born a day earlier started it in
+    // September 2018 and was not offered it.
+    let dir = uk_rules_from_1990("hpv-boys");
+    let hpv_population = |dob: &str| {
+        let historical = load_effective_schedule_for_date(
+            &dir,
+            "UK",
+            dob.parse().unwrap(),
+            "2021-06-01".parse().unwrap(),
+        )
+        .unwrap();
+        let series: Vec<_> = historical
+            .schedule
+            .series
+            .into_iter()
+            .filter(|s| s.programme == "hpv")
+            .collect();
+        assert_eq!(series.len(), 1);
+        (
+            series[0].eligibility.population.clone(),
+            series[0].eligibility.male_born_on_or_after,
+        )
+    };
+    assert_eq!(hpv_population("2006-08-31"), ("female".to_string(), None));
+    assert_eq!(
+        hpv_population("2006-09-01"),
+        ("all".to_string(), NaiveDate::from_ymd_opt(2006, 9, 1))
+    );
+}
+
+#[test]
+fn pcv_follows_the_birth_cohort_either_side_of_1_january_2020() {
+    assert_eq!(
+        dose_ages(&uk_schedule_for("2019-12-31", "2021-06-01"), "pcv"),
+        [
+            (1, "8 weeks".to_string()),
+            (2, "16 weeks".to_string()),
+            (3, "12 months".to_string())
+        ]
+    );
+    assert_eq!(
+        dose_ages(&uk_schedule_for("2020-01-01", "2021-06-01"), "pcv"),
+        [(1, "12 weeks".to_string()), (2, "12 months".to_string())]
+    );
+}
+
 /// A bundle for a girl born on `dob` with a Gardasil dose on each date.
 fn hpv_record(dob: &str, dates: &[&str]) -> greenbook::VaccinationRecord {
     let mut entries = vec![format!(
@@ -732,6 +781,40 @@ fn hpv_record(dob: &str, dates: &[&str]) -> greenbook::VaccinationRecord {
         entries.join(",")
     );
     parse_fhir_bundle(&bundle).unwrap()
+}
+
+#[test]
+fn a_second_hpv_dose_is_not_expected_from_september_2023() {
+    // Born 2008-01-15: school year 8 from September 2020, under the two-dose
+    // version. From 1 September 2023 HPV is one dose, also for teenagers who
+    // had started two.
+    let products =
+        load_product_map(&repo_path("rules/product-map-uk-snomed-dm-2006-11-01.toml")).unwrap();
+    let hpv = |dates: &[&str], at: &str| {
+        let record = hpv_record("2008-01-15", dates);
+        let at: NaiveDate = at.parse().unwrap();
+        let historical = uk_schedule_for("2008-01-15", &at.to_string());
+        let status = evaluate(&record, &historical.schedule, &products, at).unwrap();
+        status
+            .by_series
+            .into_iter()
+            .find(|s| s.series_id == "hpv-primary")
+            .unwrap()
+    };
+
+    let before = hpv(&["2020-11-02"], "2023-06-01");
+    assert_eq!((before.doses_expected, before.doses_due), (2, 2));
+    assert!(!before.up_to_date_for_age);
+
+    let after = hpv(&["2020-11-02"], "2026-12-23");
+    assert_eq!((after.doses_expected, after.doses_valid), (1, 1));
+    assert!(after.up_to_date_for_age);
+    assert_eq!(after.notes.len(), 1, "{:?}", after.notes);
+
+    // A second dose that was given still counts.
+    let both = hpv(&["2020-11-02", "2021-11-01"], "2026-12-23");
+    assert_eq!((both.doses_expected, both.doses_valid), (2, 2));
+    assert!(both.notes.is_empty());
 }
 
 #[test]

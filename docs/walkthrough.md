@@ -117,6 +117,7 @@ Schedule versions:
 2016-07-01  effective_to=2017-08-01  rules/schedule-uk-2016-07-01.toml  The routine immunisation schedule from summer 2016, Public Health England
 2017-08-01  effective_to=2019-09-01  rules/schedule-uk-2017-08-01.toml  The routine immunisation schedule from autumn 2017, Public Health England
 2019-09-01  effective_to=2020-01-01  rules/schedule-uk-2019-09-01.toml  The routine immunisation schedule from autumn 2019, Public Health England
+2020-01-01  effective_to=2023-09-01  rules/schedule-uk-2020-01-01.toml  The routine immunisation schedule from January 2020, Public Health England
 2023-09-01  effective_to=2025-07-01  rules/schedule-uk-2023-09-01.toml  Complete routine immunisation schedule from 1 September 2023, UKHSA (published 8 September 2023)
 2025-07-01  effective_to=2026-01-01  rules/schedule-uk-2025-07-01.toml  Green Book chapter 11, 28 May 2025 (published 3 June 2025), Table 11.1
 2026-01-01  effective_to=open  rules/schedule-uk-2026-01-01.toml  Green Book chapter 11, 30 March 2026, Table 1
