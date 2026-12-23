@@ -5,9 +5,8 @@
 # Derived from Immunisation against infectious disease 2006, Chapter 11,
 # Table 11.1 "Schedule for the UK's routine childhood immunisations".
 #
-# This is the first curated non-current schedule slice. It is intentionally
-# bounded: later policy changes, including HPV introduction, need their own
-# source-derived schedule files rather than being silently covered by this one.
+# Ends on 31 August 2008: HPV vaccine for girls in school year 8 began with the
+# 2008/09 school year, in schedule-uk-2008-09-01.toml.
 # =============================================================================
 
 [jurisdiction]
@@ -19,13 +18,12 @@ language = "en-GB"
 
 [schedule]
 valid_from = "2006-11-01"
-valid_to = "2010-11-30"
+valid_to = "2008-08-31"
 source_document = "Immunisation against infectious disease 2006, Chapter 11, Table 11.1"
 source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20080817104105mp_/http://www.dh.gov.uk/en/Publicationsandstatistics/Publications/PublicationsPolicyAndGuidance/DH_079917?IdcService=GET_FILE&dID=115974&Rendition=Web"
 change_summary = """
   First curated historical schedule slice. Source says the 2006 edition reflects
-  policy current at the time of going to press in November 2006. The slice is
-  explicitly bounded before the December 2010 Chapter 11 schedule snapshot.
+  policy current at the time of going to press in November 2006.
 """
 
 # ---------- SERIES ----------

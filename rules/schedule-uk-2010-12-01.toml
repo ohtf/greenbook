@@ -21,13 +21,16 @@ language = "en-GB"
 [schedule]
 valid_from = "2010-12-01"
 valid_to = "2013-05-31"
-supersedes = "2006-11-01"
+supersedes = "2008-09-01"
 source_document = "Green Book Chapter 11, December 2010, Table 11.1"
 source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20130504233315mp_/https://www.gov.uk/government/uploads/system/uploads/attachment_data/file/147874/Green-Book-Chapter-11.pdf"
 change_summary = """
-  Adds the girls-only HPV programme to the routine childhood schedule. The
-  infant primary course remains DTaP/IPV/Hib at 2, 3, and 4 months, with PCV
-  at 2 and 4 months and MenC at 3 and 4 months.
+  The Hib/MenC and PCV boosters and the first MMR dose are given at one visit
+  between 12 and 13 months, in place of Hib/MenC at 12 months and PCV and MMR
+  at 13 months (Department of Health letter "Vaccinations at 12 and 13 months
+  of age", 17 November 2010). The infant primary course remains DTaP/IPV/Hib
+  at 2, 3, and 4 months, with PCV at 2 and 4 months and MenC at 3 and 4
+  months. HPV for girls is unchanged from September 2008.
 """
 
 # ---------- SERIES ----------

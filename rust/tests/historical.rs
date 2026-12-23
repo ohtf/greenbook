@@ -691,6 +691,31 @@ fn uk_rules_from_1990(test_name: &str) -> PathBuf {
 }
 
 #[test]
+fn hpv_starts_with_girls_who_started_year_8_in_september_2008() {
+    // The first girls offered HPV were born from 1 September 1995, in year 8
+    // in 2008/09. A girl born a day earlier started year 8 in September 2007.
+    let dir = uk_rules_from_1990("hpv-2008");
+    let hpv = |dob: &str| {
+        let historical = load_effective_schedule_for_date(
+            &dir,
+            "UK",
+            dob.parse().unwrap(),
+            "2012-12-01".parse().unwrap(),
+        )
+        .unwrap();
+        series_dose_ages(&historical, "hpv-primary")
+    };
+    let three = vec![
+        (1, "12 years".to_string()),
+        (2, "12 years 1 month".to_string()),
+        (3, "12 years 6 months".to_string()),
+    ];
+    assert!(hpv("1995-08-31").is_empty());
+    assert_eq!(hpv("1995-09-01"), three);
+    assert_eq!(hpv("1998-08-31"), three);
+}
+
+#[test]
 fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
     // HPV is given in school year 8. Girls born on or after 1 September 2001
     // turned 12 while the three-dose 2013 version was in force, but started

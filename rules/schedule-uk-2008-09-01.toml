@@ -1,0 +1,304 @@
+# =============================================================================
+# UK routine childhood immunisation schedule from 1 September 2008
+# =============================================================================
+# The 2006 schedule (schedule-uk-2006-11-01.toml) with HPV vaccine for girls
+# in school year 8, which began with the 2008/09 school year.
+#
+# Source: the Chief Medical Officer's letter "Introduction of human
+# papillomavirus vaccine into the national immunisation programme"
+# (PL/CMO/2008/4, 2 May 2008). The first girls offered it were those born from
+# 1 September 1995 to 31 August 1996, in school year 8 in 2008/09, as a course
+# of three doses over about six months.
+#
+# Dose timing is from Green Book chapter 18a, "Human papillomavirus (HPV)", as
+# updated on 5 November 2008 and still listed in January 2012, in the UK
+# Government Web Archive. Cervarix, the vaccine used until August 2012, is
+# given at 0, 1-2 and 6 months. The chapter allows the third dose three months
+# after the second when the usual schedule cannot be kept, and one month after
+# it as a last resort. The one-month interval is not modelled, so such a dose
+# is reported outside the standard schedule for a person to check.
+#
+# Chapter 11 was not revised: the Green Book index of October 2008 still lists
+# the 2006 chapter, so the other series are unchanged from the 2006 version.
+#
+# Not modelled: the catch-up for older girls from September 2009, born from
+# 1 September 1991 to 31 August 1995 in the letter.
+# =============================================================================
+
+[jurisdiction]
+country = "UK"
+country_name = "United Kingdom"
+schedule_authority = "Department of Health"
+product_coding_system = "snomed-uk-dm"
+language = "en-GB"
+
+[schedule]
+valid_from = "2008-09-01"
+valid_to = "2010-11-30"
+supersedes = "2006-11-01"
+source_document = "PL/CMO/2008/4, Introduction of human papillomavirus vaccine into the national immunisation programme, 2 May 2008"
+source_url = "https://webarchive.nationalarchives.gov.uk/ukgwa/20091105195137mp_/http://www.dh.gov.uk/prod_consum_dh/groups/dh_digitalassets/documents/digitalasset/dh_084546.pdf"
+change_summary = """
+  Adds HPV vaccine for girls in school year 8, three doses, from the 2008/09
+  school year. The infant and pre-school schedule is unchanged from November
+  2006.
+"""
+
+# ---------- SERIES ----------
+
+[[series]]
+id = "5in1-primary"
+display_name = "5-in-1"
+description = "Primary immunisation against diphtheria, tetanus, pertussis (whooping cough), polio and Hib."
+programme = "5-in-1"
+accepts = ["5-in-1"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio", "hib"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+earliest_age = "6 weeks"
+
+[[series.dose]]
+number = 2
+target_age = "3 months"
+min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 3
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "pcv-primary"
+display_name = "PCV (pneumococcal)"
+description = "Immunisation against pneumococcal disease."
+programme = "pcv"
+accepts = ["PCV"]
+antigens = ["pneumococcal"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "2 months"
+
+[[series.dose]]
+number = 2
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+[[series.dose]]
+number = 3
+target_age = "13 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "menc-primary"
+display_name = "MenC"
+description = "Primary immunisation against meningococcal group C disease."
+programme = "menc"
+accepts = ["MenC"]
+antigens = ["meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 months"
+
+[[series.dose]]
+number = 2
+target_age = "4 months"
+min_interval_from_previous = "4 weeks"
+
+
+[[series]]
+id = "hib-menc-booster"
+display_name = "Hib/MenC booster"
+description = "Booster providing additional protection against Hib and meningococcal group C."
+programme = "hib-menc"
+accepts = ["Hib/MenC"]
+antigens = ["hib", "meningococcal-c"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "12 months"
+
+
+[[series]]
+id = "mmr-primary"
+display_name = "MMR (first dose)"
+description = "First dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "13 months"
+
+
+[[series]]
+id = "dtap-ipv-preschool-booster"
+display_name = "DTaP/IPV pre-school booster"
+description = "Pre-school booster against diphtheria, tetanus, pertussis and polio."
+programme = "dtap-ipv"
+accepts = ["DTaP/IPV"]
+antigens = ["diphtheria", "tetanus", "pertussis", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+
+
+[[series]]
+id = "mmr-second"
+display_name = "MMR (second dose)"
+description = "Second dose of measles, mumps and rubella vaccine."
+programme = "mmr"
+accepts = ["MMR"]
+antigens = ["measles", "mumps", "rubella"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 2
+target_age = "3 years 4 months"
+earliest_age = "3 years 4 months"
+min_interval_from_previous = "1 month"
+
+
+[[series]]
+id = "hpv-primary"
+display_name = "HPV"
+description = "Girls-only human papillomavirus vaccination programme."
+programme = "hpv"
+accepts = ["HPV"]
+antigens = ["hpv"]
+school_year = 8
+
+[series.eligibility]
+population = "female"
+notes = "PL/CMO/2008/4: girls aged 12 to 13 (school year 8), three doses over about six months, from the 2008/09 school year."
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+earliest_age = "11 years 6 months"
+
+[[series.dose]]
+number = 2
+target_age = "12 years 1 month"
+min_interval_from_previous = "1 month"
+
+[[series.dose]]
+number = 3
+target_age = "12 years 6 months"
+min_interval_from_previous = "3 months"
+
+
+[[series]]
+id = "td-ipv-booster"
+display_name = "Td/IPV booster"
+description = "Teenage booster against tetanus, diphtheria and polio."
+programme = "td-ipv"
+accepts = ["Td/IPV"]
+antigens = ["tetanus", "diphtheria", "polio"]
+
+[series.eligibility]
+population = "all"
+
+[[series.dose]]
+number = 1
+target_age = "14 years"
+earliest_age = "13 years"
+
+
+# ---------- ANTIGEN REGISTRY ----------
+# SNOMED CT concepts checked with s/check-snomed against the UK release
+# uk_sct2mo_43.0.1_20260923000001z on 2026-12-15.
+
+[[antigen]]
+id = "diphtheria"
+display_name = "Diphtheria"
+snomed_concept = "397430003"
+snomed_description = "Diphtheria caused by Corynebacterium diphtheriae (disorder)"
+
+[[antigen]]
+id = "tetanus"
+display_name = "Tetanus"
+snomed_concept = "76902006"
+snomed_description = "Tetanus (disorder)"
+
+[[antigen]]
+id = "pertussis"
+display_name = "Pertussis (whooping cough)"
+snomed_concept = "27836007"
+snomed_description = "Pertussis (disorder)"
+
+[[antigen]]
+id = "polio"
+display_name = "Poliomyelitis"
+snomed_concept = "398102009"
+snomed_description = "Acute poliomyelitis (disorder)"
+
+[[antigen]]
+id = "hib"
+display_name = "Haemophilus influenzae type b (Hib)"
+snomed_concept = "709410003"
+snomed_description = "Haemophilus influenzae type b infection (disorder)"
+
+[[antigen]]
+id = "meningococcal-c"
+display_name = "Meningococcal group C"
+snomed_concept = "1388517009"
+snomed_description = "Meningococcal infectious disease caused by Neisseria meningitidis serogroup C (disorder)"
+
+[[antigen]]
+id = "pneumococcal"
+display_name = "Pneumococcal disease"
+snomed_concept = "16814004"
+snomed_description = "Pneumococcal infectious disease (disorder)"
+
+[[antigen]]
+id = "measles"
+display_name = "Measles"
+snomed_concept = "14189004"
+snomed_description = "Measles (disorder)"
+
+[[antigen]]
+id = "mumps"
+display_name = "Mumps"
+snomed_concept = "36989005"
+snomed_description = "Mumps (disorder)"
+
+[[antigen]]
+id = "rubella"
+display_name = "Rubella"
+snomed_concept = "36653000"
+snomed_description = "Rubella (disorder)"
+
+[[antigen]]
+id = "hpv"
+display_name = "Human papillomavirus (HPV)"
+snomed_concept = "240532009"
+snomed_description = "Human papillomavirus infection (disorder)"

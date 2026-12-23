@@ -109,7 +109,8 @@ cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
 
 ```text
 Schedule versions:
-2006-11-01  effective_to=2010-12-01  rules/schedule-uk-2006-11-01.toml  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
+2006-11-01  effective_to=2008-09-01  rules/schedule-uk-2006-11-01.toml  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
+2008-09-01  effective_to=2010-12-01  rules/schedule-uk-2008-09-01.toml  PL/CMO/2008/4, Introduction of human papillomavirus vaccine into the national immunisation programme, 2 May 2008
 2010-12-01  effective_to=2013-06-01  rules/schedule-uk-2010-12-01.toml  Green Book Chapter 11, December 2010, Table 11.1
 2013-06-01  effective_to=2014-09-01  rules/schedule-uk-2013-06-01.toml  Routine childhood immunisations from June 2013, Public Health England
 2014-09-01  effective_to=2015-09-01  rules/schedule-uk-2014-09-01.toml  Green Book Chapter 11, April 2014, Table 11.1
@@ -126,7 +127,7 @@ Product map versions (snomed-uk-dm):
 2006-11-01  effective_to=open  rules/product-map-uk-snomed-dm-2006-11-01.toml
 ```
 
-(The full output also prints each version's summary of changes.) There are gaps between some versions, and [how the schedule has changed](green-book/how-the-schedule-has-changed.md) lists what is missing.
+(The full output also prints each version's summary of changes.) The versions cover every date from November 2006. Nothing earlier is covered yet, and [how the schedule has changed](green-book/how-the-schedule-has-changed.md) lists what is missing.
 
 `evaluate-auto` builds a schedule for one child by taking each expected dose from the schedule version in force when that dose fell due. This is what makes it practical to review an older record.
 
@@ -144,7 +145,7 @@ Schedule version:  2006-11-01
 Product map:       rules/product-map-uk-snomed-dm-2006-11-01.toml (valid from 2006-11-01)
 Schedule rule:     each dose (series and dose number) is taken from the schedule version in force on the earliest date any version scheduled it before that version ended, by target age or, for a series offered in a school year, the start of that year; not-yet-due doses are projected from the version in force on evaluated_at; a later version that replaces outstanding doses withdraws those it does not have unless a valid dose fills them
 Schedule versions:
-  - 2006-11-01 to 2010-12-01  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
+  - 2006-11-01 to 2008-09-01  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
 Up-to-date status: BEHIND_FOR_AGE
 Fully vaccinated:  no (strict: every eligible series complete)
 

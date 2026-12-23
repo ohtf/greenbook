@@ -20,7 +20,8 @@ greenbook needs this history as data, because a child's vaccinations are judged 
 | 1 July 2013 | Rotavirus vaccine is added. | Babies born on or after 1 May 2013 |
 | 1 June 2013 | The MenC dose at four months is withdrawn, and a MenC booster for teenagers is added during the 2013/14 school year. | Babies who reach four months from that date, and teenagers in school year 10 from September 2013 |
 | Autumn 2013 | An annual flu vaccine for children is introduced in stages. | From two and three year olds, extending to all children aged two to 16 |
-| September 2008 | Girls aged 12 to 13 are offered HPV vaccine in three injections. | Girls aged 12 to 13 |
+| December 2010 | The 12-month and 13-month vaccines are given at one visit, between 12 and 13 months. | Children who reach one year from then |
+| September 2008 | Girls aged 12 to 13 are offered HPV vaccine in three injections. | Girls in school year 8, born on or after 1 September 1995. Older girls were offered a catch-up from September 2009 |
 
 ## The changes in detail
 
@@ -117,11 +118,17 @@ An annual flu vaccine for children is introduced in stages. It starts with child
 
 Sources: the [letter of 30 April 2013](https://assets.publishing.service.gov.uk/media/5a74ba3840f0b619c8659f13/Immunisation_schedule_planned_changes_for_2013_to_2014_WD.pdf), and Green Book chapter 11 as it stood in April 2014.
 
+### December 2010: one visit between 12 and 13 months
+
+The Hib/MenC booster had been given at 12 months, and the pneumococcal booster and the first MMR at 13 months. From late 2010 all three are given at one visit between 12 and 13 months, that is within a month after the first birthday, and not before 12 months. The letter asked for the change as soon as practicable; greenbook applies it from 1 December 2010, the date of the Green Book chapter that shows it.
+
+Sources: the Department of Health letter [Vaccinations at 12 and 13 months of age](https://assets.publishing.service.gov.uk/media/5a7cb268ed915d6822361fb0/dh_121840.pdf) of 17 November 2010, and Green Book chapter 11 of December 2010.
+
 ### September 2008: HPV vaccine for girls
 
-Girls aged 12 to 13 are offered HPV vaccine, in three injections.
+Girls in school year 8, aged 12 to 13, are offered HPV vaccine in three injections over about six months. The first girls offered it were born from 1 September 1995 to 31 August 1996. A two-year catch-up from September 2009 offered it to older girls up to 18.
 
-Sources: the GOV.UK [HPV vaccination programme](https://www.gov.uk/government/publications/hpv-vaccination-programme) collection, and Green Book chapter 11 as it stood in December 2010.
+Sources: the Chief Medical Officer's letter [Introduction of human papillomavirus vaccine into the national immunisation programme](https://webarchive.nationalarchives.gov.uk/ukgwa/20091105195137mp_/http://www.dh.gov.uk/prod_consum_dh/groups/dh_digitalassets/documents/digitalasset/dh_084546.pdf) (PL/CMO/2008/4, 2 May 2008), and [Green Book chapter 18a](https://webarchive.nationalarchives.gov.uk/ukgwa/20120104173616mp_/http://www.dh.gov.uk/prod_consum_dh/groups/dh_digitalassets/@dh/@en/documents/digitalasset/dh_087787.pdf) as updated on 5 November 2008.
 
 ## The schedule in 2006
 
@@ -145,12 +152,13 @@ Changes before 2006 are not recorded here. greenbook does not yet hold documents
 
 ## What greenbook has captured as data
 
-greenbook holds twelve schedule files in `rules/`. Together they do not yet cover this history.
+greenbook holds thirteen schedule files in `rules/`. Together they do not yet cover this history.
 
 | Change | Captured in a schedule file |
 | --- | --- |
 | The schedule as printed in 2006 | Yes, `schedule-uk-2006-11-01.toml` |
-| HPV vaccine for girls, from 2008 | Only from December 2010, in `schedule-uk-2010-12-01.toml`; not yet from September 2008 |
+| HPV vaccine for girls, from September 2008 | Yes, `schedule-uk-2008-09-01.toml` |
+| One visit between 12 and 13 months, from December 2010 | Yes, `schedule-uk-2010-12-01.toml` |
 | Rotavirus vaccine and the MenC changes, from 2013 | Yes, `schedule-uk-2013-06-01.toml` |
 | HPV in two injections, from 2014 | Yes, `schedule-uk-2014-09-01.toml` |
 | MenB and MenACWY from September 2015 | Yes, `schedule-uk-2015-09-01.toml` |
@@ -163,6 +171,6 @@ greenbook holds twelve schedule files in `rules/`. Together they do not yet cove
 | MMRV and varicella from 1 January 2026 | Yes, `schedule-uk-2026-01-01.toml` |
 | The children's flu vaccine | No; it is an annual seasonal programme, deferred |
 
-The schedule from 1 June 2013 is written from Public Health England's poster of the routine schedule from June 2013, with the letters of 30 April and 7 May 2013. The schedules from September 2015 to January 2020 are written from Public Health England's complete routine immunisation schedule of each date, with the letter that announced each change. The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
+The schedule from 1 September 2008 is the 2006 schedule with HPV added, written from the Chief Medical Officer's letter of 2 May 2008 and Green Book chapter 18a. The schedule from 1 June 2013 is written from Public Health England's poster of the routine schedule from June 2013, with the letters of 30 April and 7 May 2013. The schedules from September 2015 to January 2020 are written from Public Health England's complete routine immunisation schedule of each date, with the letter that announced each change. The schedule from 1 September 2023 is written from UKHSA's complete routine immunisation schedule of that date and the HPV letter of 29 June 2023; the childhood schedule then stayed the same until 1 July 2025, apart from brands. The schedule from 1 July 2025 is written from Green Book chapter 11 dated 28 May 2025, and the schedule from 1 January 2026 from the chapter dated 30 March 2026 and the MMRV programme letter of 31 October 2025. The 18-month appointment needs no version of its own: it applies to children born on or after 1 July 2024, who reach 18 months from 1 January 2026.
 
-From November 2006 every date is covered by a schedule file. HPV vaccine from September 2008 to November 2010 is not yet captured: the 2006 schedule file runs to 30 November 2010 without it.
+From November 2006 every date is covered by a schedule file. The HPV catch-up for older girls from September 2009 is not modelled, like the other catch-up campaigns.
