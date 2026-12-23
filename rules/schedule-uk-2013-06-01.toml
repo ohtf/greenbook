@@ -35,6 +35,11 @@
 # turned 12 while this version was in force but started year 8 in September
 # 2014, when the course became two doses (schedule-uk-2014-09-01.toml).
 #
+# The teenage MenC booster accepts MenACWY as well as MenC. The MenACWY letter
+# of 22 June 2015 calls MenACWY "a direct replacement for the MenC
+# vaccination" in school year 9 or 10 from autumn 2015, so teenagers who turned
+# 14 before then but were in year 10 in 2015/16 may have had MenACWY instead.
+#
 # Seasonal influenza, shingles and other adult entries are not modelled.
 # =============================================================================
 
@@ -272,12 +277,12 @@ id = "menc-teenage-booster"
 display_name = "MenC teenage booster"
 description = "Teenage booster against meningococcal group C disease."
 programme = "menc"
-accepts = ["MenC"]
+accepts = ["MenC", "MenACWY"]
 antigens = ["meningococcal-c"]
 
 [series.eligibility]
 population = "all"
-notes = "Introduced during the 2013/14 school year, in school year 10 at first, alongside Td/IPV."
+notes = "Introduced during the 2013/14 school year, in school year 10 at first, alongside Td/IPV. A MenACWY dose counts: from autumn 2015 MenACWY replaced this booster, and some teenagers who turned 14 before then had it instead."
 
 [[series.dose]]
 number = 1

@@ -892,3 +892,37 @@ snomed_concept = "1"
     let both = hpv(&["2020-11-02", "2021-11-01"], "2026-12-23");
     assert_eq!((both.doses_expected, both.doses_valid), (2, 2));
 }
+
+#[test]
+fn menacwy_counts_for_the_menc_teenage_booster() {
+    // Born 2001-01-01: 14 on 2015-01-01, under the MenC booster, and in school
+    // year 9 in 2015/16, when MenACWY replaced it.
+    let dir = uk_rules_from_1990("menacwy-for-menc");
+    let products =
+        load_product_map(&repo_path("rules/product-map-uk-snomed-dm-2006-11-01.toml")).unwrap();
+    let dose = |code: &str, date: &str| {
+        format!(
+            r#"{{"resource": {{"resourceType": "Immunization", "status": "completed", "vaccineCode": {{"coding": [{{"system": "http://snomed.info/sct", "code": "{code}"}}]}}, "occurrenceDateTime": "{date}"}}}}"#
+        )
+    };
+    let bundle = format!(
+        r#"{{"resourceType": "Bundle", "type": "collection", "entry": [{{"resource": {{"resourceType": "Patient", "id": "p", "birthDate": "2001-01-01", "gender": "male"}}}}, {}, {}, {}]}}"#,
+        dose("4793211000001106", "2001-04-01"),
+        dose("4793211000001106", "2001-05-01"),
+        dose("10544501000001100", "2015-10-01"),
+    );
+    let record = parse_fhir_bundle(&bundle).unwrap();
+    let at = NaiveDate::from_ymd_opt(2016, 6, 1).unwrap();
+    let historical = load_effective_schedule_for_date(&dir, "UK", record.dob, at).unwrap();
+    let status = evaluate(&record, &historical.schedule, &products, at).unwrap();
+    let booster = status
+        .by_series
+        .iter()
+        .find(|s| s.series_id == "menc-teenage-booster")
+        .unwrap();
+    assert_eq!(
+        booster.status,
+        greenbook::evaluate::SeriesCompletionStatus::Complete
+    );
+    assert!(status.unmatched_doses.is_empty());
+}
