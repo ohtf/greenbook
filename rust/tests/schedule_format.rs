@@ -147,3 +147,17 @@ fn rejects_an_unknown_key_on_a_dose_condition() {
         other => panic!("unexpected error: {other}"),
     }
 }
+
+#[test]
+fn rejects_a_school_year_after_year_13() {
+    let path = write_temp(
+        "school-year",
+        &schedule_with("programme = \"example\"\naccepts = [\"A\"]\nschool_year = 14"),
+    );
+    match load_schedule(&path).unwrap_err() {
+        ScheduleError::InvalidSeries { reason, .. } => {
+            assert!(reason.contains("school_year"), "{reason}")
+        }
+        other => panic!("unexpected error: {other}"),
+    }
+}

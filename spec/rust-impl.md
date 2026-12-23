@@ -127,6 +127,8 @@ pub struct Series {
     pub programme: String,         // series in one programme share their doses (see standard.md "Programmes")
     pub accepts: Vec<String>,      // conformance: doses of these product classes match
     pub antigens: Vec<String>,     // references Antigen.id; coverage view only
+    pub school_year: Option<u32>,  // evaluate-auto decides the doses at the start of this school year
+    pub replaces_outstanding: bool, // withdraws earlier versions' outstanding doses this series lacks
     pub eligibility: Eligibility,
     pub dose: Vec<Dose>,
 }
@@ -148,6 +150,7 @@ pub struct Dose {
     pub latest_age: Option<AgeOffset>,
     pub min_interval_from_previous: Option<Interval>,
     pub eligibility: Option<DoseEligibility>, // birth cohort for this one dose
+    pub withdrawn_from: Option<NaiveDate>,    // set by evaluate-auto, not read from the file
 }
 
 #[derive(Debug, Clone, Deserialize)]

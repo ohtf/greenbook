@@ -125,6 +125,7 @@ fn conditions(series: &Series, dose: &Dose) -> Vec<String> {
         _ => {}
     }
     out.extend(cohort(*born_on_or_after, *born_before));
+    out.extend(series.school_year.map(|year| format!("school year {year}")));
     if let Some(e) = &dose.eligibility {
         out.extend(cohort(e.born_on_or_after, e.born_before));
     }

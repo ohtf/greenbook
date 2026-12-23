@@ -10,12 +10,9 @@
 # 1 September 2006 to 31 August 2007, with the second dose 6 to 24 months
 # after the first. There was no catch-up for older boys.
 #
-# The first cohort of boys reached 12, the target age for the first dose, from
-# September 2018 to August 2019, before the programme reached them; their
-# first dose was given in school year 8, when they were 12 or 13. evaluate-auto
-# takes their first dose from the girls-only series of the 2017 version and
-# the second from this one, and makes them one series under this version's
-# eligibility, so it expects both doses of them.
+# HPV is given in school year 8, so evaluate-auto takes a child's whole course
+# from the version in force when they start year 8. The first boys offered it
+# turned 12 before this version began but started year 8 under it.
 #
 # The 5-in-1 series stays for completeness, but every child born before
 # 1 August 2017 was past 16 weeks by this version's start.
@@ -253,6 +250,7 @@ description = "Human papillomavirus vaccination in school year 8, for girls and,
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
+school_year = 8
 
 [series.eligibility]
 population = "all"

@@ -4,10 +4,10 @@
 use crate::age::AgeOffset;
 use crate::error::ScheduleError;
 use crate::versions::{covers, effective_ends, RangeProblem};
-use chrono::NaiveDate;
+use chrono::{Datelike, NaiveDate};
 use serde::Deserialize;
 use serde::Serialize;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -60,6 +60,21 @@ pub struct Series {
     /// See spec/conformance-vs-coverage.md and the product map's `product_class`.
     pub accepts: Vec<String>,
     pub antigens: Vec<String>,
+    /// The school year the series is offered in, for a programme that runs by
+    /// school year rather than by age, such as HPV in school year 8.
+    /// evaluate-auto decides which schedule version each of its doses comes
+    /// from on the date the child starts that school year, so a whole course
+    /// follows the version in force when it began. The doses' ages still set
+    /// when they count and fall due. See [`school_year_start`].
+    #[serde(default)]
+    pub school_year: Option<u32>,
+    /// From this version's start, a dose of this series that an earlier
+    /// version scheduled and this version does not have is no longer expected
+    /// unless a valid recorded dose fills it. For a change that applies to
+    /// doses already missed, such as HPV becoming one dose from 1 September
+    /// 2023 for teenagers who had started two.
+    #[serde(default)]
+    pub replaces_outstanding: bool,
     pub eligibility: Eligibility,
     pub dose: Vec<Dose>,
 }
@@ -94,6 +109,12 @@ pub struct Dose {
     /// series' total.
     #[serde(default)]
     pub eligibility: Option<DoseEligibility>,
+    /// Set by evaluate-auto, never read from a schedule file: the start of a
+    /// later version whose series replaces outstanding doses and does not have
+    /// this one. From then the dose is expected only if a valid recorded dose
+    /// fills it.
+    #[serde(skip)]
+    pub withdrawn_from: Option<NaiveDate>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -113,6 +134,24 @@ impl Dose {
             .is_none_or(|e| in_birth_cohort(dob, e.born_on_or_after, e.born_before))
     }
 }
+
+/// The date a child born on `dob` starts school year `year`, as school years
+/// run in England and Wales: year N starts on 1 September of the school year in
+/// which the child turns N + 5. Scotland and Northern Ireland use other
+/// cut-off dates.
+pub fn school_year_start(dob: NaiveDate, year: u32) -> NaiveDate {
+    let turns = dob.year() + year as i32 + 5;
+    let starts = if (dob.month(), dob.day()) >= (9, 1) {
+        turns
+    } else {
+        turns - 1
+    };
+    NaiveDate::from_ymd_opt(starts, 9, 1).expect("1 September exists in every year")
+}
+
+/// The largest school year a series may name: year 13, the last year of
+/// secondary education in England and Wales.
+const LAST_SCHOOL_YEAR: u32 = 13;
 
 /// Whether `dob` falls in the half-open birth cohort `[on_or_after, before)`.
 /// A missing bound is unbounded on that side.
@@ -269,8 +308,12 @@ pub fn effective_schedule_for_versions(
                 .dose
                 .iter()
                 .enumerate()
-                .filter(|(di, _)| chosen.contains(&(vi, si, *di)))
-                .map(|(_, dose)| dose.clone())
+                .filter_map(|(di, dose)| {
+                    let withdrawn_from = chosen.get(&(vi, si, di))?;
+                    let mut dose = dose.clone();
+                    dose.withdrawn_from = *withdrawn_from;
+                    Some(dose)
+                })
                 .collect();
             if selected.is_empty() {
                 continue;
@@ -318,7 +361,7 @@ pub fn effective_schedule_for_versions(
             country: country.to_string(),
             dob,
             evaluated_at,
-            rule: "each dose (series and dose number) is taken from the schedule version in force on the earliest date any version scheduled it before that version ended; not-yet-due doses are projected from the version in force on evaluated_at".into(),
+            rule: "each dose (series and dose number) is taken from the schedule version in force on the earliest date any version scheduled it before that version ended, by target age or, for a series offered in a school year, the start of that year; not-yet-due doses are projected from the version in force on evaluated_at; a later version that replaces outstanding doses withdraws those it does not have unless a valid dose fills them".into(),
             versions: versions_used,
         },
     })
@@ -389,14 +432,23 @@ type SlotIndex = (usize, usize, usize);
 /// withdraw a dose, so the dose is then decided on the earliest date a version
 /// in force on that date scheduled it.
 ///
+/// A series offered in a school year is scheduled on the date the child starts
+/// that year, not at its doses' ages: HPV is given in school year 8, and the
+/// 12th birthday, its first dose's age, falls in year 7. So a change from the
+/// start of a school year applies to the children in that year group, and
+/// every dose of a course comes from the version in force when it began.
+///
 /// Doses for a birth cohort that excludes the child are ignored. Any slot
 /// date, up to the evaluation date, that no version covers is an error.
+///
+/// Each chosen slot maps to the date a later version withdrew it, if one did;
+/// see [`withdrawn_from`].
 fn choose_dose_slots(
     versions: &[ScheduleVersion],
     country: &str,
     dob: NaiveDate,
     evaluated_at: NaiveDate,
-) -> Result<HashSet<SlotIndex>, ScheduleError> {
+) -> Result<HashMap<SlotIndex, Option<NaiveDate>>, ScheduleError> {
     let mut slots: BTreeMap<(&str, u32), Vec<(SlotIndex, NaiveDate)>> = BTreeMap::new();
     for (vi, version) in versions.iter().enumerate() {
         for (si, series) in version.schedule.series.iter().enumerate() {
@@ -408,8 +460,11 @@ fn choose_dose_slots(
                 if !dose.applies_to(dob) {
                     continue;
                 }
-                let scheduled = dose.target_age.to_date(dob);
-                for date in [dose_due_at(dose, dob), scheduled] {
+                let at_age = dose.target_age.to_date(dob);
+                let scheduled = series
+                    .school_year
+                    .map_or(at_age, |year| school_year_start(dob, year));
+                for date in [dose_due_at(dose, dob), at_age, scheduled] {
                     version_for_date(versions, country, date.min(evaluated_at))?;
                 }
                 slots
@@ -420,8 +475,8 @@ fn choose_dose_slots(
         }
     }
 
-    let mut chosen = HashSet::new();
-    for candidates in slots.values() {
+    let mut chosen = HashMap::new();
+    for ((id, number), candidates) in &slots {
         // Only what was known on the evaluation date counts: a version that
         // starts later is ignored, and one still in force then has no end yet.
         let counted: Vec<&(SlotIndex, NaiveDate)> = candidates
@@ -462,14 +517,50 @@ fn choose_dose_slots(
                 .schedule
                 .valid_from;
         }
+        let withdrawn = withdrawn_from(versions, id, *number, valid_from, dob, evaluated_at);
         chosen.extend(
             candidates
                 .iter()
                 .filter(|((vi, _, _), _)| versions[*vi].schedule.schedule.valid_from == valid_from)
-                .map(|(slot, _)| *slot),
+                .map(|(slot, _)| (*slot, withdrawn)),
         );
     }
     Ok(chosen)
+}
+
+/// The start of the first version after `decided_by`, known on the evaluation
+/// date, that withdraws dose `number` of series `id` for this child: its
+/// series of that id has `replaces_outstanding` set, includes the child's
+/// birth cohort, and has no such dose for the child.
+fn withdrawn_from(
+    versions: &[ScheduleVersion],
+    id: &str,
+    number: u32,
+    decided_by: NaiveDate,
+    dob: NaiveDate,
+    evaluated_at: NaiveDate,
+) -> Option<NaiveDate> {
+    versions
+        .iter()
+        .filter(|v| {
+            let from = v.schedule.schedule.valid_from;
+            from > decided_by && from <= evaluated_at
+        })
+        .filter_map(|v| {
+            let series = v
+                .schedule
+                .series
+                .iter()
+                .find(|s| s.id == id && s.replaces_outstanding)?;
+            let e = &series.eligibility;
+            let includes_child = in_birth_cohort(dob, e.born_on_or_after, e.born_before);
+            let has_dose = series
+                .dose
+                .iter()
+                .any(|d| d.number == number && d.applies_to(dob));
+            (includes_child && !has_dose).then_some(v.schedule.schedule.valid_from)
+        })
+        .min()
 }
 
 fn dose_due_at(dose: &Dose, dob: NaiveDate) -> NaiveDate {
@@ -506,11 +597,7 @@ fn insert_effective_series(
 /// Eligibility is not compared, and the merged series takes the later
 /// version's. choose_dose_slots only takes series whose birth cohort includes
 /// the child, so a series that gains a cohort bound, like the 5-in-1 limited
-/// to babies born before 1 August 2017, is still one series. A series that
-/// widens to more people, like HPV for boys from September 2019, is one series
-/// under its newer definition: the first boys offered it were 12 or 13, and
-/// their first dose, scheduled at 12 while HPV was for girls only, was given
-/// once the programme reached them.
+/// to babies born before 1 August 2017, is still one series.
 fn compatible_series(a: &Series, b: &Series) -> bool {
     a.display_name == b.display_name
         && a.programme == b.programme
@@ -532,6 +619,15 @@ fn validate_referential_integrity(schedule: &Schedule) -> Result<(), ScheduleErr
             return Err(ScheduleError::InvalidSeries {
                 series: series.id.clone(),
                 reason: "accepts lists no product class".into(),
+            });
+        }
+        if series
+            .school_year
+            .is_some_and(|year| year > LAST_SCHOOL_YEAR)
+        {
+            return Err(ScheduleError::InvalidSeries {
+                series: series.id.clone(),
+                reason: format!("school_year is after year {LAST_SCHOOL_YEAR}"),
             });
         }
         check_cohort_bounds(
@@ -569,4 +665,23 @@ fn validate_referential_integrity(schedule: &Schedule) -> Result<(), ScheduleErr
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn date(s: &str) -> NaiveDate {
+        s.parse().unwrap()
+    }
+
+    #[test]
+    fn school_year_starts_on_1_september_of_the_year_the_child_turns_n_plus_5() {
+        // Born 1 September 2001 to 31 August 2002: year 8 in 2014/15.
+        assert_eq!(school_year_start(date("2001-09-01"), 8), date("2014-09-01"));
+        assert_eq!(school_year_start(date("2002-08-31"), 8), date("2014-09-01"));
+        assert_eq!(school_year_start(date("2001-08-31"), 8), date("2013-09-01"));
+        assert_eq!(school_year_start(date("2006-09-01"), 8), date("2019-09-01"));
+        assert_eq!(school_year_start(date("2004-02-29"), 9), date("2017-09-01"));
+    }
 }

@@ -29,12 +29,11 @@
 # 2013/14, were also offered it; evaluate-auto reports a dose they had as an
 # extra dose outside the schedule, and does not expect it of them.
 #
-# HPV stays at three doses, as in schedule-uk-2010-12-01.toml. greenbook times
-# HPV by age, the first dose at 12, but the programme ran by school year 8.
-# Girls born on or after 1 September 2001 turned 12 while this version was in
-# force but reached school year 8 in September 2014, when the course became
-# two doses (schedule-uk-2014-09-01.toml), so doses 2 and 3 here exclude them.
-# See spec/queries.md.
+# HPV stays at three doses, as in schedule-uk-2010-12-01.toml. It is given in
+# school year 8, so evaluate-auto takes a girl's whole course from the version
+# in force when she starts year 8. Girls born on or after 1 September 2001
+# turned 12 while this version was in force but started year 8 in September
+# 2014, when the course became two doses (schedule-uk-2014-09-01.toml).
 #
 # Seasonal influenza, shingles and other adult entries are not modelled.
 # =============================================================================
@@ -229,10 +228,11 @@ description = "Girls-only human papillomavirus vaccination programme."
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
+school_year = 8
 
 [series.eligibility]
 population = "female"
-notes = "Three injections. Doses 2 and 3 are for girls born before 1 September 2001: younger girls reached school year 8 from September 2014, when the course became two doses."
+notes = "Three injections, in school year 8."
 
 [[series.dose]]
 number = 1
@@ -244,16 +244,10 @@ number = 2
 target_age = "12 years 1 month"
 min_interval_from_previous = "1 month"
 
-[series.dose.eligibility]
-born_before = "2001-09-01"
-
 [[series.dose]]
 number = 3
 target_age = "12 years 6 months"
 min_interval_from_previous = "3 months"
-
-[series.dose.eligibility]
-born_before = "2001-09-01"
 
 
 [[series]]

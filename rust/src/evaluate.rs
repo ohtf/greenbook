@@ -326,13 +326,15 @@ fn evaluate_programme(
     // belongs to (index into `group`).
     struct Slot<'a> {
         gi: usize,
+        /// Index into `applicable[gi]`.
+        ai: usize,
         dose: &'a Dose,
     }
     let mut slots: Vec<Slot> = Vec::new();
     for (gi, doses) in applicable.iter().enumerate() {
         if eligs[gi].eligible {
-            for dose in doses {
-                slots.push(Slot { gi, dose });
+            for (ai, dose) in doses.iter().enumerate() {
+                slots.push(Slot { gi, ai, dose });
             }
         }
     }
@@ -345,6 +347,7 @@ fn evaluate_programme(
     // Walk the programme's doses in date order, assigning each to the next slot.
     let mut recorded_by_gi: Vec<Vec<RecordedDose>> = vec![Vec::new(); group.len()];
     let mut last_valid_date: Option<NaiveDate> = None;
+    let mut filled = vec![false; slots.len()];
 
     for (i, imm) in programme_doses.iter().enumerate() {
         let mut schedule_notes: Vec<String> = Vec::new();
@@ -448,8 +451,36 @@ fn evaluate_programme(
 
         if within_schedule {
             last_valid_date = Some(imm.date);
+            if let Some(f) = filled.get_mut(i) {
+                *f = true;
+            }
         }
     }
+
+    // A dose a later schedule version withdrew (see `Dose::withdrawn_from`) is
+    // expected only if a valid recorded dose fills its slot.
+    let is_withdrawn = |dose: &Dose| dose.withdrawn_from.is_some_and(|d| d <= evaluated_at);
+    let mut kept: Vec<Vec<bool>> = applicable
+        .iter()
+        .map(|doses| doses.iter().map(|d| !is_withdrawn(d)).collect())
+        .collect();
+    for (slot, filled) in slots.iter().zip(&filled) {
+        if *filled {
+            kept[slot.gi][slot.ai] = true;
+        }
+    }
+    let expected: Vec<Vec<&Dose>> = applicable
+        .iter()
+        .zip(&kept)
+        .map(|(doses, kept)| {
+            doses
+                .iter()
+                .zip(kept)
+                .filter(|(_, k)| **k)
+                .map(|(d, _)| *d)
+                .collect()
+        })
+        .collect();
 
     // Build a SeriesStatus for each series in the group.
     group
@@ -457,9 +488,21 @@ fn evaluate_programme(
         .enumerate()
         .map(|(gi, s)| {
             let elig = &eligs[gi];
-            let notes: Vec<String> = elig.note.clone().into_iter().collect();
-            let doses_expected = applicable[gi].len() as u32;
-            let doses_due = doses_due_for(&applicable[gi], record.dob, evaluated_at);
+            let mut notes: Vec<String> = elig.note.clone().into_iter().collect();
+            for (dose, _) in applicable[gi]
+                .iter()
+                .zip(&kept[gi])
+                .filter(|(_, k)| !**k)
+            {
+                if let Some(from) = dose.withdrawn_from {
+                    notes.push(format!(
+                        "dose {} is no longer expected: the schedule version from {from} does not have it",
+                        dose.number
+                    ));
+                }
+            }
+            let doses_expected = expected[gi].len() as u32;
+            let doses_due = doses_due_for(&expected[gi], record.dob, evaluated_at);
 
             if !elig.eligible {
                 return SeriesStatus {
@@ -504,7 +547,7 @@ fn evaluate_programme(
         .collect()
 }
 
-/// How many of a series' applicable doses are *due* by the evaluation date. A
+/// How many of a series' expected doses are *due* by the evaluation date. A
 /// dose is due once its `earliest_age` (or `target_age`, if no earliest is set)
 /// is reached.
 fn doses_due_for(doses: &[&Dose], dob: NaiveDate, evaluated_at: NaiveDate) -> u32 {

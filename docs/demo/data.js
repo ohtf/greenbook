@@ -317,6 +317,7 @@ window.GREENBOOK = {
         "antigens": [
           "hpv"
         ],
+        "school_year": 8,
         "eligibility": {
           "population": "all",
           "notes": "Girls, and boys born on or after 1 September 2006, aged 12 to 13 (school year 8). Eligible up to their 25th birthday.",

@@ -253,6 +253,7 @@ description = "Immunisation against human papillomavirus types causing cervical 
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
+school_year = 8
 
 [series.eligibility]
 population = "all"

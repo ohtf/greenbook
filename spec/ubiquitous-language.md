@@ -12,6 +12,8 @@ The shared vocabulary of greenbook. Terms are **bold** on first use elsewhere in
 | **Dose** | A single *expected* administration within a series, carrying target / earliest / latest age and a minimum interval. | appointment, jab |
 | **Eligibility** | The conditions deciding whether a patient is in scope for a series or a single dose: birth cohort, sex, and the male birth cohort for HPV. All must hold. | applicability |
 | **Birth cohort** | The children born in a date range, `born_on_or_after` to `born_before`. Used when a schedule change applies by date of birth. | age group |
+| **School year** | The year group a child is in at school. In England and Wales year N starts on 1 September of the school year in which the child turns N + 5. A series offered in a school year, such as HPV in year 8, names it in `school_year`. | year group |
+| **Withdrawn dose** | A dose an earlier schedule version scheduled for a child that a later version, whose series applies to doses already missed (`replaces_outstanding`), no longer has. It is expected only if a valid dose was given. | cancelled dose |
 | **Jurisdiction** | The country and authority whose schedule this is (e.g. UK / UKHSA). The UK code is the ISO 3166 exceptionally-reserved `UK`, used over the primary alpha-2 `GB` so the UK-wide scope (incl. Northern Ireland) is unambiguous. | region, locale |
 
 ## Products and antigens

@@ -141,7 +141,7 @@ cargo run --manifest-path rust/Cargo.toml --quiet --bin greenbook -- \
 ```text
 Schedule version:  2006-11-01
 Product map:       rules/product-map-uk-snomed-dm-2006-11-01.toml (valid from 2006-11-01)
-Schedule rule:     each dose (series and dose number) is taken from the schedule version in force on the earliest date any version scheduled it before that version ended; not-yet-due doses are projected from the version in force on evaluated_at
+Schedule rule:     each dose (series and dose number) is taken from the schedule version in force on the earliest date any version scheduled it before that version ended, by target age or, for a series offered in a school year, the start of that year; not-yet-due doses are projected from the version in force on evaluated_at; a later version that replaces outstanding doses withdraws those it does not have unless a valid dose fills them
 Schedule versions:
   - 2006-11-01 to 2010-12-01  Immunisation against infectious disease 2006, Chapter 11, Table 11.1
 Up-to-date status: BEHIND_FOR_AGE

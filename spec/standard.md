@@ -259,6 +259,7 @@ description = """
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
+school_year = 8              # offered in school year 8; see "Historical Versioning"
 
 [series.eligibility]
 population = "all"
@@ -658,18 +659,25 @@ The automatic historical evaluator builds an **effective schedule** for one pati
 1. Parse patient DOB from the FHIR bundle.
 2. Load all `rules/schedule-<country>-*.toml` files for the jurisdiction.
 3. Ignore dose slots for a birth cohort, at series or dose level, that excludes the patient.
-4. Identify each dose across versions by its series and dose number. For each version that has the dose, calculate the date it was scheduled for this patient (`target_age`).
+4. Identify each dose across versions by its series and dose number. For each version that has the dose, calculate the date it was scheduled for this patient: its `target_age`, or for a series with a `school_year`, the date the patient starts that school year.
 5. Decide each dose on the earliest of those dates, counting only versions still in force on the date they scheduled it. Use only what was known on the evaluation date: ignore versions that start after it, and treat a version still in force on it as not yet ended. Take the dose from the version in force on the decision date, or leave it out if that version does not have it. The exception is a decision date that comes from a version scheduling the dose before that version started: a version that has not started cannot withdraw a dose, so if the version in force then does not have it, decide the dose instead on the earliest date a version in force on that date scheduled it.
 6. If that date is after the evaluation date, take the dose from the version in force on the evaluation date instead. This keeps "what is next?" behaviour possible without pretending to know future schedule changes.
 7. If any remaining slot's date, by `earliest_age` or `target_age` and up to the evaluation date, falls where no version is in force, report the gap.
-8. Make the doses one series wherever the versions they come from agree on the series' name, programme, product classes and antigens. The series takes the eligibility of the latest of those versions.
-9. Evaluate the patient's record against the resulting effective schedule using the normal conformance engine.
+8. Withdraw a dose when a later version, known on the evaluation date, has a series of the same id with `replaces_outstanding = true` that includes the patient but not that dose. From that version's start the dose is expected only if a valid recorded dose fills it; otherwise it is neither due nor counted, and the series notes that it was withdrawn.
+9. Make the doses one series wherever the versions they come from agree on the series' name, programme, product classes and antigens. The series takes the eligibility of the latest of those versions.
+10. Evaluate the patient's record against the resulting effective schedule using the normal conformance engine.
 
 Deciding each dose once matters when a new version changes the age for a dose. Selecting each version's slot on its own date gives a child the dose twice or not at all whenever the change date falls between the two dates. On 1 July 2025 the first PCV dose moved from 12 to 16 weeks and the second MenB dose from 16 to 12 weeks; for a baby whose 12-week appointment came before that date and 16-week appointment after it, both doses are decided on the 12-week date, so the baby stays on the old timing, as the letter of 30 April 2025 says. Counting only versions still in force on their own date keeps a version that ended years earlier, such as one with PCV at 8 weeks, from deciding doses for a child born long after it.
 
 The exception in step 5 covers doses introduced for a birth cohort. MenB began on 1 September 2015 at 2 months for babies born on or after 1 July 2015, and later versions give it at 8 weeks. For a baby born on 1 July 2015, 8 weeks fell on 26 August 2015, before MenB began, so without the exception the version in force that day, which had no MenB, would leave the dose out.
 
-Step 8 keeps a series whole when its eligibility changes between versions. The 5-in-1 gained a birth-cohort bound in August 2017, when the 6-in-1 replaced it for younger babies, and a baby whose 5-in-1 doses span that date still has one 5-in-1 series. HPV was extended to boys from 1 September 2019; the first boys offered it were 12 or 13 and had their first dose in school year 8, after the date their first dose was scheduled at 12. Taking the later eligibility expects both doses of them.
+Step 4 uses the school year for programmes that run by school year rather than by age. HPV is given in school year 8, but its first dose's `target_age` is 12, and the 12th birthday falls in school year 7. A change that starts with a school year applies to the children in that year group, so deciding HPV doses at 12 would give the first cohort the previous version's course. From September 2014 HPV was two doses instead of three for girls starting year 8, born on or after 1 September 2001, who turned 12 a year earlier under the three-dose schedule. With `school_year = 8` every dose of the course is decided on the date the child starts year 8. The doses' ages still set when they count and fall due.
+
+School years follow England and Wales: year N starts on 1 September of the school year in which the child turns N + 5, so year 8 starts on the first 1 September after the 12th birthday. Scotland and Northern Ireland use other cut-off dates, which greenbook does not yet model. A `school_year` after year 13 is rejected.
+
+Step 8 is for a change that applies to doses already missed. HPV became one dose from 1 September 2023, and the [letter of 29 June 2023](https://www.gov.uk/government/publications/hpv-vaccination-programme-changes-from-september-2023-letter/hpv-vaccination-programme-changes-from-september-2023-letter) counts a teenager who had one dose of the two-dose course as fully vaccinated. The 2023 HPV series sets `replaces_outstanding = true`, so from that date a second dose scheduled by an earlier version is no longer expected. A second dose that was given still counts, rather than being reported as an extra dose.
+
+Step 9 keeps a series whole when its eligibility changes between versions. The 5-in-1 gained a birth-cohort bound in August 2017, when the 6-in-1 replaced it for younger babies, and a baby whose 5-in-1 doses span that date still has one 5-in-1 series.
 
 This answers the default user question: **"is this person up to date for age on <date>?"** where `<date>` defaults to today. The rarer medicolegal question "were they up to date on some past date using only knowledge available then?" uses the same evaluation date mechanism, but may need stricter provenance reporting later.
 

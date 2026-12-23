@@ -611,8 +611,8 @@ fn children_born_around_the_2015_to_2017_changes_follow_their_cohort() {
 
 #[test]
 fn hpv_for_the_first_boys_offered_it_is_one_series_of_two_doses() {
-    // Born 2007-01-01: 12 on 2019-01-01, while HPV was for girls only, and in
-    // school year 8 when boys were added on 1 September 2019.
+    // Born 2007-01-01: 12 on 2019-01-01, while HPV was for girls only, and
+    // starting school year 8 when boys were added on 1 September 2019.
     let hpv = |at: &str| {
         uk_schedule_for("2007-01-01", at)
             .schedule
@@ -672,13 +672,11 @@ fn children_born_around_the_2013_changes_follow_their_cohort() {
     );
 }
 
-#[test]
-fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
-    // Girls born on or after 1 September 2001 reached school year 8 in
-    // September 2014, when HPV became two doses, but turned 12 while the
-    // three-dose 2013 version was in force. Their infant doses fall before
-    // the 2006 version, so the test moves its start back to reach them.
-    let dir = temp_rules_dir("hpv-2014");
+/// A copy of the UK rules with the 2006 version starting in 1990, so that
+/// teenagers born before November 2006, whose infant doses no version covers,
+/// can be evaluated.
+fn uk_rules_from_1990(test_name: &str) -> PathBuf {
+    let dir = temp_rules_dir(test_name);
     for entry in fs::read_dir(repo_path("rules")).unwrap() {
         let path = entry.unwrap().path();
         let name = path.file_name().unwrap().to_str().unwrap().to_string();
@@ -689,6 +687,15 @@ fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
             fs::write(dir.join(name), text).unwrap();
         }
     }
+    dir
+}
+
+#[test]
+fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
+    // HPV is given in school year 8. Girls born on or after 1 September 2001
+    // turned 12 while the three-dose 2013 version was in force, but started
+    // year 8 in September 2014, when HPV became two doses.
+    let dir = uk_rules_from_1990("hpv-2014");
     let hpv = |dob: &str| {
         let historical = load_effective_schedule_for_date(
             &dir,
@@ -708,4 +715,97 @@ fn the_first_girls_offered_two_doses_of_hpv_are_expected_two() {
     assert_eq!(hpv("2001-08-31"), three);
     assert_eq!(hpv("2001-09-01"), two);
     assert_eq!(hpv("2002-02-15"), two);
+}
+
+/// A bundle for a girl born on `dob` with a Gardasil dose on each date.
+fn hpv_record(dob: &str, dates: &[&str]) -> greenbook::VaccinationRecord {
+    let mut entries = vec![format!(
+        r#"{{"resource": {{"resourceType": "Patient", "id": "p", "birthDate": "{dob}", "gender": "female"}}}}"#
+    )];
+    for date in dates {
+        entries.push(format!(
+            r#"{{"resource": {{"resourceType": "Immunization", "status": "completed", "vaccineCode": {{"coding": [{{"system": "http://snomed.info/sct", "code": "10880211000001104"}}]}}, "occurrenceDateTime": "{date}"}}}}"#
+        ));
+    }
+    let bundle = format!(
+        r#"{{"resourceType": "Bundle", "type": "collection", "entry": [{}]}}"#,
+        entries.join(",")
+    );
+    parse_fhir_bundle(&bundle).unwrap()
+}
+
+#[test]
+fn a_version_that_replaces_outstanding_doses_withdraws_those_it_lacks() {
+    // Two doses in school year 8 until 31 August 2023, then one dose, also for
+    // children who had started two. Born 2008-01-15: year 8 from September
+    // 2020, second dose at 13 on 2021-01-15.
+    let dir = temp_rules_dir("replaces-outstanding");
+    for (date, valid_to, replaces, second_dose) in [
+        ("2020-01-01", "valid_to = \"2023-08-31\"\n", "", true),
+        ("2023-09-01", "", "replaces_outstanding = true\n", false),
+    ] {
+        let second = if second_dose {
+            "\n[[series.dose]]\nnumber = 2\ntarget_age = \"13 years\"\nmin_interval_from_previous = \"6 months\"\n"
+        } else {
+            ""
+        };
+        let schedule = format!(
+            r#"
+[jurisdiction]
+country = "UK"
+schedule_authority = "Test"
+product_coding_system = "test"
+language = "en-GB"
+
+[schedule]
+valid_from = "{date}"
+{valid_to}source_document = "Synthetic {date}"
+source_url = "https://example.test/{date}"
+
+[[series]]
+id = "hpv-primary"
+display_name = "HPV"
+description = "Synthetic HPV course."
+programme = "hpv"
+accepts = ["HPV"]
+antigens = ["hpv"]
+school_year = 8
+{replaces}
+[series.eligibility]
+population = "female"
+
+[[series.dose]]
+number = 1
+target_age = "12 years"
+{second}
+[[antigen]]
+id = "hpv"
+display_name = "HPV"
+snomed_concept = "1"
+"#
+        );
+        fs::write(dir.join(format!("schedule-uk-{date}.toml")), schedule).unwrap();
+    }
+    let products =
+        load_product_map(&repo_path("rules/product-map-uk-snomed-dm-2006-11-01.toml")).unwrap();
+    let hpv = |dates: &[&str], at: &str| {
+        let record = hpv_record("2008-01-15", dates);
+        let at: NaiveDate = at.parse().unwrap();
+        let historical = load_effective_schedule_for_date(&dir, "UK", record.dob, at).unwrap();
+        let status = evaluate(&record, &historical.schedule, &products, at).unwrap();
+        status.by_series.into_iter().next().unwrap()
+    };
+
+    let before = hpv(&["2020-11-02"], "2023-06-01");
+    assert_eq!((before.doses_expected, before.doses_due), (2, 2));
+    assert!(!before.up_to_date_for_age);
+
+    let after = hpv(&["2020-11-02"], "2023-09-01");
+    assert_eq!((after.doses_expected, after.doses_valid), (1, 1));
+    assert!(after.up_to_date_for_age);
+    assert_eq!(after.notes.len(), 1, "{:?}", after.notes);
+
+    // A second dose that was given still counts.
+    let both = hpv(&["2020-11-02", "2021-11-01"], "2026-12-23");
+    assert_eq!((both.doses_expected, both.doses_valid), (2, 2));
 }

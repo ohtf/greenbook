@@ -18,8 +18,10 @@
 # REPEVAX for the pre-school booster from January 2025) and adult programmes.
 #
 # The HPV letter applies one dose retrospectively: a teenager who had one dose
-# under the two-dose schedule is fully vaccinated from 1 September 2023. While
-# no version covers the years before, that does not arise; see spec/queries.md.
+# under the two-dose schedule is fully vaccinated from 1 September 2023. The
+# HPV series sets replaces_outstanding, so from that date evaluate-auto no
+# longer expects a second dose that an earlier version scheduled. A second dose
+# that was given still counts.
 #
 # earliest_age follows schedule-uk-2025-07-01.toml for the doses that file
 # keeps. PCV dose 1 at 12 weeks counts from 10 weeks and MenB dose 2 at 16 weeks
@@ -230,6 +232,8 @@ description = "Immunisation against human papillomavirus types causing cervical 
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
+school_year = 8
+replaces_outstanding = true
 
 [series.eligibility]
 population = "all"

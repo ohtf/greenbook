@@ -225,6 +225,7 @@ description = "Girls-only human papillomavirus vaccination programme."
 programme = "hpv"
 accepts = ["HPV"]
 antigens = ["hpv"]
+school_year = 8
 
 [series.eligibility]
 population = "female"
