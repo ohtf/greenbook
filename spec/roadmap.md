@@ -78,7 +78,7 @@ Out of scope for now. The format and engine must not rule them out.
 - Historical versions: selection by due date, `evaluate-auto`, `versions`, the source corpus, and schedule versions for 2006, 2010 and 2014.
 - House-style audit items HS-1 to HS-15: licensing and REUSE, CI hardening, SAFETY.md, Dependabot, docs, scripts and agent instructions.
 - HS-16: the CLI resets SIGPIPE, so piping its output into `head` no longer panics.
-Once we've settled tt   ne, c   uld we g     ck t       ur  ne, which is bring the current schedule up t     tend   ur three lf f   ur, lf five. R sixnd R seven s   tt were essentlly crting verifbly c    rrectnd c   mpleterchive    f c mpuble b    ut cciti    n schedules, which in itselfnd setely is semi-useful t   sll number     f pe    ple.- HS-17: the README opens with CI, docs, release and licence badges, each linking to its source.
+- HS-17: the README opens with CI, docs, release and licence badges, each linking to its source.
 - HS-19: `s/check-docs-nav`, run in CI, checks every docs page is in the nav or excluded.
 - R19: conformance case `historical-pediacel-2006`, a 5-in-1 dose checked against the 2006 schedule.
 - R18: conformance cases `sex-unknown-hpv` and `male-born-before-hpv-cohort`, on synthetic rules, cover every eligibility rule that depends on sex, including the `eligibility_uncertain` flag.
