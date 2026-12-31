@@ -23,3 +23,6 @@
 /playwright-report
 /blob-report
 /test-results
+
+# Local Claude settings, including in subprojects.
+**/.claude/settings*.json
